@@ -13,6 +13,7 @@
     wave: `<svg viewBox="0 0 24 24" aria-hidden="true"><path ${P} d="M3 14 C5.5 9 7.5 9 9.5 13 S13.5 17 15.5 12 S19.5 8 21 11"/></svg>`,
     heart: `<svg viewBox="0 0 24 24" aria-hidden="true"><path ${P} d="M12 20 C12 20 4 15 4 9.5 A4 4 0 0 1 12 7.5 A4 4 0 0 1 20 9.5 C20 15 12 20 12 20 Z"/></svg>`,
     read: `<svg viewBox="0 0 24 24" aria-hidden="true"><path ${P} d="M4 6 C7 5 10 5.5 12 7 C14 5.5 17 5 20 6 V18 C17 17 14 17.5 12 19 C10 17.5 7 17 4 18 Z M12 7 V19"/></svg>`,
+    chat: `<svg viewBox="0 0 24 24" aria-hidden="true"><path ${P} d="M5 5 H19 A2 2 0 0 1 21 7 V15 A2 2 0 0 1 19 17 H11 L7 20 V17 H5 A2 2 0 0 1 3 15 V7 A2 2 0 0 1 5 5 Z M7.5 9.5 H16.5 M7.5 12.5 H13"/></svg>`,
     back: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14.5 5 L8 12 L14.5 19"/></svg>`
   };
 
@@ -24,7 +25,9 @@
     { id: "reach", route: "reach-out", icon: "heart", title: "Reach Out", for: "Loneliness · 1–2 min",
       desc: "A moment of kindness, then help with the words to message someone." },
     { id: "stories", route: "stories", icon: "read", title: "Walk through it", for: "Worry, low days, doubt · 3–5 min",
-      desc: "Short steps through a reading, shaped by what you choose." }
+      desc: "Short steps through a reading, shaped by what you choose." },
+    { id: "match", route: "match", icon: "chat", title: "Feelings match", for: "Demo · type how you feel",
+      desc: "See which feeling Steady matches your words to, and what it would suggest." }
   ];
 
   function esc(s) {
@@ -83,7 +86,7 @@
         <section class="hero">
           <span class="label">Self-care tools · Demo</span>
           <h1>A little space to breathe.</h1>
-          <p>Four short tools for different moments. Pick the one that fits right now.</p>
+          <p>Four short tools for different moments, and a demo of how Steady understands how you feel.</p>
         </section>
         <nav class="tool-list" aria-label="Tools">
           ${cards.map(c => `

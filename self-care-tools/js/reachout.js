@@ -130,7 +130,8 @@
     root.querySelector("#other-need").onclick = (e) => { e.currentTarget.setAttribute("aria-checked", "true"); box.hidden = false; root.querySelector("#other-text").focus(); };
     root.querySelector("#other-go").onclick = () => {
       const t = root.querySelector("#other-text").value.trim();
-      if (window.SteadyStories && window.SteadyStories.isCrisis(t)) { location.hash = "#/need-help"; return; }
+      const crisis = Steady.emotion ? Steady.emotion.understand(t).kind === "crisis" : window.SteadyStories && window.SteadyStories.isCrisis(t);
+      if (crisis) { location.hash = "#/need-help"; return; }
       s.need = "other"; s.edited = t; renderMessage();
     };
     root.querySelector("#back").onclick = renderMoment;

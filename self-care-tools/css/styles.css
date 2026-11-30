@@ -27,6 +27,7 @@
   --untangle: #DCE5EF; --untangle-ink: #3D5A80;
   --reach: #E6E1F3;    --reach-ink: #5B4A8C;
   --walk: #F1E6D6;     --walk-ink: #7A5A2E;
+  --match: #E3EBEE;    --match-ink: #3F6470;
   --accent: var(--chip); --accent-ink: var(--chip-ink);
 
   --font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -49,6 +50,7 @@ body[data-tool="breathe"]  { --accent: var(--breathe);  --accent-ink: var(--brea
 body[data-tool="untangle"] { --accent: var(--untangle); --accent-ink: var(--untangle-ink); }
 body[data-tool="reach"]    { --accent: var(--reach);    --accent-ink: var(--reach-ink); }
 body[data-tool="stories"]  { --accent: var(--walk);     --accent-ink: var(--walk-ink); }
+body[data-tool="match"]    { --accent: var(--match);    --accent-ink: var(--match-ink); }
 
 h1, h2, h3 { font-family: var(--font); font-weight: 500; margin: 0 0 12px; color: var(--ink); text-wrap: balance; }
 h1 { font-size: 32px; line-height: 40px; }
@@ -139,6 +141,7 @@ main { flex: 1; width: 100%; outline: none; }
 .row-untangle { --c: var(--untangle); --ci: var(--untangle-ink); }
 .row-reach { --c: var(--reach); --ci: var(--reach-ink); }
 .row-stories { --c: var(--walk); --ci: var(--walk-ink); }
+.row-match { --c: var(--match); --ci: var(--match-ink); }
 
 .colophon { padding: 20px 0 8px; }
 .colophon .swatches { display: none; }
@@ -285,3 +288,31 @@ textarea { min-height: 110px; }
 .story-orb.out { transform: scale(.7); transition-duration: 6s; }
 .story-phase { font-weight: 500; font-size: 20px; min-height: 1.6em; margin: 0; }
 @media (prefers-reduced-motion: reduce) { .story-orb { transition: none !important; } }
+
+/* ───────── Feelings match (demo) ───────── */
+.said { display: grid; gap: 2px; background: var(--surface); border-radius: var(--r-row); padding: 14px 16px; margin-bottom: 16px; font-size: 18px; font-weight: 500; }
+.said .lbl { font-size: 13px; color: var(--muted); font-weight: 400; }
+.match-card { background: var(--accent); color: var(--accent-ink); border-radius: var(--r-card); padding: 20px; margin-bottom: 8px; }
+.match-card .lbl, .match-card .based { color: var(--accent-ink); opacity: .85; }
+.match-card .match-name { color: var(--ink); margin: 4px 0 6px; }
+.match-card p { margin: 0 0 10px; color: var(--ink); }
+.sure { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ink); }
+.meter { display: inline-block; flex: none; width: 96px; height: 8px; border-radius: 999px; background: rgba(43, 58, 52, .12); overflow: hidden; }
+.meter > span { display: block; height: 100%; border-radius: 999px; background: var(--primary); }
+.rank-list { display: grid; gap: 8px; margin-bottom: 8px; }
+.rank-row { display: grid; grid-template-columns: 28px 1fr auto 44px; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 10px 16px; border: 0; border-radius: var(--r-row); background: var(--surface); color: var(--ink); font: 500 17px/22px var(--font); text-align: left; cursor: pointer; }
+.rank-row:hover { opacity: .9; }
+.rank-n { width: 28px; height: 28px; border-radius: 50%; background: var(--chip); color: var(--chip-ink); display: grid; place-items: center; font-size: 14px; }
+.rank-p { font-size: 15px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.crisis-card { background: var(--surface); border-radius: var(--r-card); padding: 20px; border: 2px solid var(--emergency); margin-bottom: 8px; }
+.crisis-card > .lbl { color: var(--emergency); font-weight: 700; }
+.crisis-card .help-card { text-decoration: none; background: var(--bg); }
+.how { margin-top: 20px; }
+.how summary { cursor: pointer; font-weight: 500; min-height: 44px; display: flex; align-items: center; color: var(--primary); }
+.how ul { padding-left: 1.1em; margin: 8px 0 14px; }
+.how li { margin-bottom: 8px; }
+.d-block { display: block; margin-top: 4px; font-weight: 400; }
+.summary { margin: 12px 0; }
+.heavy-line { background: var(--surface); border-left: 4px solid var(--primary); border-radius: var(--r-row); padding: 12px 16px; margin: 4px 0 12px; }
+.heavy-line p { margin: 0 0 4px; }
+.heavy-line a { font-weight: 500; }

@@ -202,7 +202,8 @@
       root.querySelector("#next").onclick = () => {
         const v = ta.value.trim();
         s.draft = "";
-        if (v && isCrisis(v)) { location.hash = "#/need-help"; return; }
+        // The stronger check when Feelings match is loaded: the exact phrases plus the model's safety net.
+        if (v && (Steady.emotion ? Steady.emotion.understand(v).kind === "crisis" : isCrisis(v))) { location.hash = "#/need-help"; return; }
         if (v) s.typed = v;
         go(n.input.to);
       };
