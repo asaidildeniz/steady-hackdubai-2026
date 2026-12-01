@@ -3,6 +3,13 @@
 **Status:** draft plan for team review (2026-12-01). Nothing in this file is built yet.
 **For:** whoever builds the "Talk to a pastor or counsellor" matching. Read section 1 first.
 
+## Decided for the demo (2026-12-01)
+
+- **Backend:** Supabase (database, helper sign-in, server functions). A teammate has used it before.
+- **Helper login and calendar:** Google only. Sign in with Google, Google Calendar free/busy. Microsoft and Apple come later.
+- **Qualification check:** a demo version (section 4.1). It shows the step exists; a real check comes later.
+- Students still have no account.
+
 ---
 
 ## 1. Read this first: it breaks today's hard rules
@@ -58,6 +65,19 @@ Onboarding, one screen each:
 7. **Agreement:** safeguarding code of conduct, "I am not an emergency service", data handling.
 
 **Verification gate.** This mirrors the "never show an unverified number" rule. A helper is **never shown to a student** until a verifier approves them. The verifier sees credentials (licence number for counsellors, church letter for pastors) and ticks "verified" with the date. Verification lapses after 12 months (configurable) and the helper is hidden until it's renewed.
+
+### 4.1 Demo version of the qualification check
+
+For the demo, the check is **simulated** and labelled as such everywhere ("Demo check, not a real verification"):
+
+1. The helper fills in a **Qualifications** step: role, licence or ordination number, issuing body, and an optional upload (any file; it isn't read).
+2. Their status shows as **Pending check**, and they can't be matched yet.
+3. A **Verifier** page (Supabase admin role) lists pending helpers with **Approve** and **Reject** buttons. Approving sets `verified = true`, `verified_by`, `verified_at`, `expires_at`.
+4. Only then can the matcher return them (filter F1).
+
+Seed the demo with fictional helpers only, with obviously made-up names, churches and licence numbers like `DEMO-0001`. No real people.
+
+**Later, for real:** check the licence against the issuing authority's register (I'm not certain which UAE bodies publish one, so the team must confirm), a signed letter from the church for pastors, a background check, two verifiers for each approval, and yearly renewal.
 
 ---
 
@@ -241,9 +261,10 @@ Keep it to this list and nothing more.
 
 ## 11. Building it
 
-**Suggested stack** (needs team lead approval; every item is a new dependency):
+**Stack (decided 2026-12-01):**
 
-- A hosted database with auth, for example Supabase (Postgres + Google/Microsoft sign-in). One managed service keeps it simple for a small team. Firebase is a reasonable alternative.
+- **Supabase:** Postgres tables (section 10), Google sign-in for helpers, Row Level Security so a helper only sees their own bookings, and an Edge Function for matching and booking. The Google Calendar token is stored on the server only, never in the student app. Adding the Supabase client library to the app is a new dependency, approved by the developer for this feature.
+- **Google only for the demo:** Google sign-in asks for the calendar free/busy (read) and event-creation scopes in one consent screen. Check the exact scope names in Google's current docs.
 - A server function for matching and booking, so the scoring and locking never run on the phone.
 - A small web page for helpers and verifiers. Helpers are more likely to manage calendars on a laptop, and it keeps helper screens out of the student app.
 

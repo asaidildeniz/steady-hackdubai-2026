@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Steady matching</title><style>
+@font-face{font-family:DM;src:url(../../assets/fonts/DMSans-Regular.ttf)}
+@font-face{font-family:DM;font-weight:500;src:url(../../assets/fonts/DMSans-Medium.ttf)}
+@font-face{font-family:DM;font-weight:700;src:url(../../assets/fonts/DMSans-Bold.ttf)}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;background:#F8F4EE;font-family:DM;color:#2B3A34;padding:64px 80px}
+h1{font-size:56px;font-weight:500}
+.sub{font-size:26px;color:#55635C;margin-top:8px}
+.grid{display:grid;grid-template-columns:560px 1fr;gap:56px;margin-top:48px}
+.col h2{font-size:30px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.tag{font-size:18px;font-weight:500;padding:6px 14px;border-radius:999px}
+.step{background:#fff;border:2px solid #E2DED6;border-radius:24px;padding:20px 26px;display:flex;gap:20px;align-items:center;margin-bottom:14px}
+.n{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:700;color:#fff}
+.step b{font-size:24px;font-weight:500;display:block}
+.step span{font-size:19px;color:#55635C}
+.arrow{text-align:center;color:#9AA59F;font-size:22px;line-height:1;margin:-6px 0 8px}
+.flow{display:flex;flex-direction:column}
+.row{display:flex;gap:14px}
+.box{border-radius:24px;padding:20px 26px;flex:1}
+.box b{font-size:24px;font-weight:500;display:block;margin-bottom:6px}
+.box span{font-size:19px;color:#55635C;line-height:1.4}
+.crisis{background:#2B3A34;color:#F8F4EE;flex:0 0 330px}
+.crisis span{color:#DCE7E1}
+.bars{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.bar{display:flex;align-items:center;gap:12px;font-size:19px}
+.bar i{display:block;height:22px;border-radius:999px;background:#3E6E6A}
+.bar em{font-style:normal;color:#55635C;width:42px;text-align:right}
+.foot{position:absolute;left:80px;right:80px;bottom:44px;font-size:19px;color:#55635C;display:flex;justify-content:space-between}
+</style></head><body>
+<h1>How Steady connects a student with the right person</h1>
+<div class="sub">Students never need an account. What they type stays on their phone.</div>
+<div class="grid">
+ <div class="col">
+  <h2>Helper joins <span class="tag" style="background:#E6E1F3;color:#5B4A8C">pastor or counsellor</span></h2>
+  <div class="step"><div class="n" style="background:#5B4A8C">1</div><div><b>Sign in with Google</b><span>Separate helper login</span></div></div>
+  <div class="step"><div class="n" style="background:#5B4A8C">2</div><div><b>Qualifications checked</b><span>Licence or church letter · approved by a verifier</span></div></div>
+  <div class="step"><div class="n" style="background:#5B4A8C">3</div><div><b>What they help with</b><span>Exam stress, grief, faith questions, loneliness…</span></div></div>
+  <div class="step"><div class="n" style="background:#5B4A8C">4</div><div><b>Connect Google Calendar</b><span>Office hours · reads only busy or free</span></div></div>
+  <div class="step" style="background:#E6E1F3;border-color:#E6E1F3"><div class="n" style="background:#3E6E6A">✓</div><div><b>Visible to students</b><span>Never before they're verified</span></div></div>
+ </div>
+ <div class="col flow">
+  <h2>Student is matched <span class="tag" style="background:#DCE7DE;color:#2F4A40">taps "Talk to someone"</span></h2>
+  <div class="row">
+   <div class="box" style="background:#DCE5EF"><b>1 · What's it about?</b><span>Pastor or counsellor? Video, phone or in person?</span></div>
+   <div class="box crisis"><b>In danger?</b><span>Skips matching. Goes straight to Need help now.</span></div>
+  </div>
+  <div class="arrow">▼</div>
+  <div class="box" style="background:#fff;border:2px solid #E2DED6"><b>2 · Keep only those who can help</b><span>Verified · right expertise · free soon · language and gender if asked · not overloaded</span></div>
+  <div class="arrow">▼</div>
+  <div class="box" style="background:#fff;border:2px solid #E2DED6"><b>3 · Rank them</b>
+   <div class="bars">
+    <div class="bar"><em>40%</em><i style="width:400px"></i>Free soonest (calendar)</div>
+    <div class="bar"><em>30%</em><i style="width:300px"></i>Best fit for the problem</div>
+    <div class="bar"><em>15%</em><i style="width:150px;background:#7FA39E"></i>Student's preferences</div>
+    <div class="bar"><em>15%</em><i style="width:150px;background:#A9C4CC"></i>Fair share and reliability</div>
+   </div></div>
+  <div class="arrow">▼</div>
+  <div class="box" style="background:#3E6E6A"><b style="color:#fff">4 · Student picks from the top 3, or "First available"</b><span style="color:#DCE7E1">Slot held · helper confirms · added to their calendar</span></div>
+ </div>
+</div>
+<div class="foot"><span>Built on Supabase + Google Calendar</span><span>Demo: qualification check is simulated</span></div>
+</body></html>
