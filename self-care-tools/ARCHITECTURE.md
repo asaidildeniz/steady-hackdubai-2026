@@ -14,7 +14,8 @@ and a simple menu. There's no backend, no build step, no dependencies, no storag
 | `index.html` | The shell: header, `<main id="app">`, footer disclaimer, toast, and script tags |
 | `css/styles.css` | Design tokens (light and dark), layout, components, and per-tool accents via `body[data-tool]` |
 | `js/app.js` | `window.Steady`: hash router, Home tool list, top bar (back button, screen name, Need help now), the Need help now and Talk to someone screens, line icons, and helpers (`esc`, `copy`, `toast`, `prefersReducedMotion`) |
-| `js/stories.js`, `js/stories-content.js` | Walk through it (from `interactive-stories`): three team readings as short branching paths |
+| `js/stories.js`, `js/stories-content.js` | Walk through it (from `interactive-stories`): five readings as short branching paths told by Maya and Pip, plus the story list and the Read or Walk choice screen |
+| `js/reads.js`, `js/reads-content.js` | Read through: each story as one "branch" page. The wording file is also loaded by the mock-up in `drafts/read-through/`; words in `[[ ]]` are new and highlighted there for the counsellor |
 | `walkthroughs/` | A standalone team review page for those paths, with a path map |
 | `js/help-content.js` | Need help now and Talk to someone wording, verified numbers and example contacts, copied from the app's content.json |
 | `fonts/` | DM Sans (Open Font License) |
@@ -29,7 +30,8 @@ and a simple menu. There's no backend, no build step, no dependencies, no storag
 | `build.sh` | Copies the public files into `dist/` for deploy, so the docs never ship |
 
 ## How it fits together
-- Routes: `#/` (menu), `#/breathe`, `#/untangle`, `#/reach-out`.
+- Routes: `#/` (menu), `#/breathe`, `#/untangle`, `#/reach-out`, `#/stories`, `#/match`, `#/need-help`, `#/talk`.
+  - A tool can have sub-routes: the router splits the hash on `/` and calls `mount(el, rest)`. Walk through it uses `#/stories/<id>` (choice), `#/stories/<id>/read` and `#/stories/<id>/walk`.
 - Each tool calls `Steady.register(route, { theme, mount(el), unmount() })`.
   - The router calls `unmount()` on the previous tool, which clears timers.
   - It then renders the tool frame (side column and `#tool-main`) and calls `mount(#tool-main)`.

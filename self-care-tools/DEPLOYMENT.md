@@ -8,6 +8,12 @@
 - **Visitor access:** new projects on this team start private (team login). It was turned off with `netlify api updateSite` (`sso_login: false`) so anyone with the link can open it. Check this again after creating any new project.
 - This is a manual CLI deploy with no Git continuous deployment, so committing does **not** update the live site.
 
+## The older site (church team)
+- https://steady-self-care.netlify.app, project `steady-self-care` (site ID `cff45845-c208-4906-9fa2-2ae53288ca7a`) on the church team. The CLI here is logged in to Abel's own account, so deploy it through the Netlify connector: `deploy-site` with that site ID gives an `npx @netlify/mcp` command; run it from `dist/` after `sh build.sh`. Last updated 2026-12-02. Its deploys use the church team's shared credits.
+
+## GitHub copy
+- The demo is mirrored in `asaidildeniz/steady-hackdubai-2026` (public), branch `interactive-stories`, folder `self-care-tools/`. Copy the tracked files except `drafts/`, `dist/` and `tools/`, and leave personal email addresses out of the public copy.
+
 ## Deploy steps
 1. Run the regression checklist in TEST.md, plus the pre-deploy checklist in the global standards.
 2. Build the public folder. This copies only `index.html`, `_headers`, `css/` and `js/` into `dist/`, so no `.md` docs ship:

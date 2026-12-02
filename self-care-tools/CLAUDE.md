@@ -1,10 +1,11 @@
 # Steady — self-care tools demo
 
-- Working directory: `C:\Hack\steady` (git repo, branch `main`, no remote yet).
+- Working directory: `C:\Hack\steady` (git repo, branch `main`, no remote; mirrored to GitHub in `self-care-tools/` on the app repo's `interactive-stories` branch, see DEPLOYMENT.md).
 - Static site with no build step. The look matches the Expo app's v3 screens (DESIGN.md). Preview with `npx http-server C:\Hack\steady` (config is in `C:\Hack\.claude\launch.json`).
 - Scope: five tools.
   - Breathe, Untangle and Reach Out. Abel cut everything else on 2026-10-27; see PRD non-goals.
   - Walk through it, added at the developer's request on 2026-11-19 on the app repo's `interactive-stories` branch and merged here on 2026-11-20. It walks through three team readings (worry, feeling down, faith or doubt), and its faith steps are optional questions.
+  - On 2026-12-02 (approved by Abel and the counsellor) every story got a Read through page (`js/reads.js`, wording in `js/reads-content.js`) and a choice screen, and worry, down and faith are told by Maya and Pip too.
   - On 2026-11-25 two STEADY-Content #1 writings (isolated, grades) were added to Walk through it, told by a companion (placeholder name Maya, `NAME` in `stories-content.js`) and Pip, with pictures in `img/characters/` cut from `drafts/characters/characters-reference.webp`. Lines on those paths are `[speaker, text]`.
   - The Feelings match demo, which Abel added on 2026-11-20.
 - Feelings match uses the app's trained classifier. Never edit `js/emotion-data.js` by hand. Retrain in the app (`npm run train-classifier` on `C:\Hack\steady-main`, branch `matching-classifier`), then run `node tools/sync-emotion-model.js` here. The scoring in `js/emotion.js` mirrors the app's `src/lib/classifier.ts` and the crisis check in `matching.ts`, so keep them in step.
@@ -18,6 +19,7 @@
 |---|---|
 | `js/app.js` | Router, menu, and shared helpers |
 | `js/breathe.js`, `js/untangle.js`, `js/reachout.js` | The first three tools; their content is in arrays at the top of each file |
+| `js/reads.js`, `js/reads-content.js` | Read through pages; `[[ ]]` marks new words for review |
 | `js/stories.js`, `js/stories-content.js` | Walk through it. All its wording and paths are in `stories-content.js`; keep its crisis list in step with the app's `src/content/content.json` |
 | `walkthroughs/` | Team review page for the same paths, with a live path map (`/walkthroughs/`) |
 | `js/help-content.js` | Need help now and Talk to someone: wording, verified numbers and example contacts, copied from the app's `src/content/content.json` |

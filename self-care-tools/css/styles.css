@@ -326,7 +326,7 @@ textarea { min-height: 110px; }
 .talk-pip .talk-bubble, .scene-pip .talk-bubble { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
 .talk-pip .talk-name, .scene-pip .talk-name { color: inherit; opacity: .8; }
 /* Scenes: Maya in full on the left with her bubbles; Pip on his branch on the right, bubbles pointing at him. */
-.scene { display: grid; gap: 6px; margin: 0 0 18px; }
+.scene { display: grid; gap: 6px; margin: 0 0 18px; overflow-x: clip; } /* Pip waits off to the right before he hops in; keep that from widening the page */
 .scene-row { display: flex; align-items: center; gap: 10px; }
 .scene-bubbles { display: grid; gap: 10px; flex: 1; min-width: 0; }
 .scene-figure { display: block; height: auto; flex: none; } /* the drawings' paper is made transparent in img/characters */
@@ -342,3 +342,99 @@ textarea { min-height: 110px; }
 @keyframes talk-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pip-in { from { opacity: 0; transform: translate(28px, -22px) rotate(8deg); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .talk-in, .talk-after, .pip-in { animation: none !important; } }
+
+/* ---------- Read through: a story as one page, drawn as a branch (js/reads.js; plan in drafts/READ-AND-WALK-PLAN.md) ----------
+   Colour patches follow drafts/characters/ILLUSTRATION-STYLE.md: sage = calm, lilac = hopeful, sky = faith.
+   Safety lines get a plain white box with no colour or pictures. */
+:root {
+  --rt-branch: #8A6E58; --rt-pencil: #3A2E28;
+  --rt-sage: #C9D9C3; --rt-sage-ink: #2F4A40;
+  --rt-lilac: #E6E1F3; --rt-lilac-ink: #5B4A8C;
+  --rt-sky: #CFE3EE; --rt-sky-ink: #2F5670;
+  --rt-pink: #F2CFCB;
+}
+/* Choice screen */
+.rt-choices { display: grid; gap: 14px; margin-top: 8px; }
+@media (min-width: 560px) { .rt-choices { grid-template-columns: 1fr 1fr; } }
+.rt-choice { display: grid; gap: 6px; align-content: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 18px; color: var(--ink); text-decoration: none; }
+.rt-choice:hover { border-color: var(--primary); }
+.rt-choice strong { font-size: 19px; line-height: 1.3; }
+.rt-choice span { color: var(--muted); font-size: 15px; line-height: 1.45; }
+.rt-choice em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--walk-ink); }
+.rt-choice .rt-art { height: 96px; display: flex; align-items: flex-end; gap: 4px; margin-bottom: 4px; }
+.rt-choice .rt-art img { height: 96px; width: auto; }
+.rt-choice .rt-art img.rt-art-pip { height: 70px; }
+.rt-choice .rt-art-read { background: linear-gradient(transparent 60%, var(--rt-sage) 60% 82%, transparent 82%); border-radius: 12px; }
+
+/* The page */
+.rt p { max-width: none; }
+.rt-head { position: relative; padding: 4px 0 6px; }
+.rt-perch { display: flex; align-items: flex-end; gap: 12px; min-height: 92px; margin-bottom: 8px; }
+.rt-perch img { width: 108px; height: auto; flex: none; }
+.rt-pip-say { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px 18px 18px 4px; padding: 10px 14px; font-size: 15px; line-height: 1.45; margin: 0 0 26px; }
+.rt-pip-say b, .rt-bubble b { display: block; font-size: 12px; color: var(--muted); font-weight: 700; }
+.rt-perch.rt-empty { min-height: 0; }
+.rt-perch.rt-empty svg { width: 120px; height: 40px; }
+.rt-title { margin: 6px 0 8px; font-size: 30px; line-height: 1.2; letter-spacing: -.01em; }
+.rt-lede { font-size: 19px; line-height: 1.5; margin: 0 0 4px; }
+.rt-lede + .rt-lede { color: var(--muted); font-size: 17px; }
+
+/* The branch: a pencil rail down the left with a leaf per section */
+.rt-branch { position: relative; margin-top: 18px; padding-left: 34px; }
+.rt-branch::before { content: ""; position: absolute; left: 11px; top: -10px; bottom: 24px; width: 3px; border-radius: 3px; background: linear-gradient(var(--rt-branch), #A88B72 40%, var(--rt-branch)); }
+.rt-sec { position: relative; margin: 0 0 30px; transition: opacity .5s ease, transform .5s ease; }
+.rt-sec.rt-pending { opacity: 0; transform: translateY(8px); }
+.rt-leaf { position: absolute; left: -34px; top: 2px; width: 26px; height: 26px; }
+.rt-sec h3 { margin: 0 0 8px; font-size: 21px; line-height: 1.3; }
+.rt-sec p { margin: 0 0 10px; line-height: 1.6; }
+.rt-ask { font-weight: 500; }
+
+/* Twigs: the walk-through's options, all shown, growing off the branch */
+.rt-twigs { list-style: none; margin: 8px 0 6px; padding: 0; display: grid; gap: 10px; }
+.rt-twig { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px 14px; }
+.rt-twig::before { content: ""; position: absolute; left: -24px; top: 22px; width: 24px; height: 2px; background: var(--rt-branch); border-radius: 2px; }
+.rt-twig::after { content: ""; position: absolute; left: -16px; top: 14px; width: 10px; height: 7px; background: var(--rt-sage); border: 1px solid var(--rt-pencil); border-radius: 0 10px 0 10px; transform: rotate(-18deg); }
+.rt-twig b { display: block; font-size: 15px; color: var(--rt-sage-ink); }
+.rt-twig p { margin: 2px 0 0; font-size: 16px; }
+.rt-go { display: inline-block; margin-top: 6px; font-size: 15px; color: var(--primary); font-weight: 700; text-decoration: none; min-height: 32px; }
+
+/* Boxes */
+.rt-box { border-radius: 20px; padding: 14px 16px; margin: 10px 0 12px; }
+.rt-label { display: flex; align-items: center; gap: 6px; margin: 0 0 6px !important; font-size: 13px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+.rt-box p:last-child, .rt-box ul:last-child { margin-bottom: 0; }
+.rt-box ul { margin: 4px 0 8px; padding-left: 20px; }
+.rt-try { background: var(--rt-sage); color: var(--rt-sage-ink); border-radius: 22px 18px 24px 16px; }
+.rt-say { background: var(--rt-lilac); color: var(--rt-lilac-ink); border-radius: 18px 24px 16px 22px; }
+.rt-say blockquote { margin: 4px 0 12px; font-size: 19px; line-height: 1.45; color: var(--ink); font-weight: 500; }
+.rt-verse { background: var(--rt-sky); color: var(--rt-sky-ink); border-radius: 24px 16px 22px 18px; padding: 0; }
+.rt-verse summary { cursor: pointer; padding: 14px 16px; min-height: 48px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+.rt-verse summary::-webkit-details-marker { display: none; }
+.rt-verse summary::after { content: "+"; font-size: 20px; line-height: 1; }
+.rt-verse[open] summary::after { content: "–"; }
+.rt-inner { padding: 0 16px 14px; }
+.rt-verse blockquote { margin: 0 0 6px; font-size: 20px; line-height: 1.45; color: var(--ink); }
+.rt-verse cite { display: block; font-style: normal; font-size: 14px; margin-bottom: 8px; }
+.rt-verse.rt-open { padding: 14px 16px; }
+.rt-pull { margin: 6px 0 14px !important; padding: 16px 18px; background: var(--rt-pink); border-radius: 26px 18px 24px 20px; font-size: 21px; line-height: 1.4 !important; font-weight: 500; color: var(--ink); }
+.rt-safe { background: var(--surface); border: 1.5px solid var(--ink); color: var(--ink); border-radius: 16px; }
+.rt-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.rt-pip-aside { display: flex; gap: 10px; align-items: center; margin-top: 8px; font-size: 15px; }
+.rt-pip-aside img { width: 44px; height: 44px; border-radius: 50%; background: var(--surface); flex: none; }
+
+/* Breathing circle in a Try this box */
+.rt-breath { display: flex; align-items: center; gap: 14px; margin: 8px 0 8px; }
+.rt-dot { width: 46px; height: 46px; border-radius: 50%; background: var(--surface); border: 2px solid var(--rt-sage-ink); flex: none; animation: rt-breathe 8s ease-in-out infinite; }
+.rt-breath span { font-size: 15px; }
+@keyframes rt-breathe { 0%, 100% { transform: scale(.7); } 50% { transform: scale(1); } }
+
+/* Ending: Maya closes the page */
+.rt-end { display: flex; gap: 12px; align-items: flex-start; margin-top: 8px; padding-top: 18px; border-top: 1px dashed var(--line); }
+.rt-end img { width: 56px; height: 56px; border-radius: 50%; background: var(--surface); flex: none; }
+.rt-bubble { background: var(--surface); border: 1px solid var(--line); border-radius: 4px 18px 18px 18px; padding: 10px 14px; }
+.rt-bubble p { margin: 0 0 6px; }
+.rt-bubble p:last-child { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rt-dot { animation: none; }
+  .rt-sec, .rt-sec.rt-pending { transition: none; opacity: 1; transform: none; }
+}

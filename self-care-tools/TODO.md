@@ -1,7 +1,7 @@
 # TODO — Steady demo
 
 ## 🔴 Your Action Required
-0. Delete the old `steady-self-care` project from the church Netlify team, or ask Claude to do it. It still serves an older copy at steady-self-care.netlify.app. Deleting it can't be undone, and it then frees the `steady-self-care` name if you want it back.
+0. The old `steady-self-care` project on the church Netlify team is in use again: Abel had it updated on 2026-12-02 because his own team is low on credits. Its deploys use the church team's shared credits (shared with www.middleeastrevival.org), so keep an eye on them. Don't delete it while it's the demo link you share.
 1. Run the `[User]` tests in TEST.md on your own phone (about 5 minutes).
 2. Share the live link: https://steady-selfcare-demo.netlify.app (BRIEF.md has the one-page explainer of the tools and research).
 3. Have the mentor/counsellor review all tool wording before showing it to students.
@@ -10,9 +10,10 @@
 6. Write the three missing faith writings (God feels far away; Feeling unloved or unforgiven by God; Why God allows suffering) and the "God loves you" piece for Lonely, Rejected and Insecure.
 
 ## 🐞 Errors / Bugs
-_None open._
+_None open._ (Fixed 2026-12-02: on scene screens Pip waited off the right edge before hopping in, so phones could scroll sideways by about 19px. Cause: the `pip-in` animation holds its start position (`translate(28px, …)`) during its delay. Fix: `.scene { overflow-x: clip }`.)
 
 ## 🟡 Next Up
+- **Read through + Walk through: approved (2026-12-02).** Abel approved the Read throughs and the counsellor gave the go-ahead on Maya and Pip. It's merged to `main` and pushed to GitHub, but not deployed. Still to do from `drafts/READ-AND-WALK-PLAN.md`: a quick look at the nine extra Pip lines added after the go-ahead (§5b), phase 5 (the `/walkthroughs/` review page doesn't show the Read throughs yet; the mock-up page `drafts/read-through/` does, with the new words highlighted), counsellor sign-off on §5, and the plan's §8 questions. Built with the plan's suggested answers: Pip appears on faith only at "a little break" and the lighter ending, Read through comes first, the plain versions are replaced (still in git history), and the name is still Maya.
 - **Review the two character walk-throughs** (isolated, grades) in Walk through it or on `/walkthroughs/`: Pip's jokes, Maya's "I've felt that too" lines, and the placeholder name **Maya** (one line in `js/stories-content.js`, `NAME`). Counsellor review before anything is deployed.
 - **Proper character art:** the faces and figures are cut from the one reference image, so Pip always looks happy (with music notes), even when he is meant to be quiet. Real expression art (Pip quiet, Maya low or relieved) is needed before launch.
 - Redeploy after any change: commits do not update the live site (see DEPLOYMENT.md). Abel says when to deploy; never deploy without asking.
@@ -67,6 +68,10 @@ _None open._
 - Offline support via a service worker (PWA).
 
 ## ✅ Completed
+- 2026-12-02: Read through and Walk through approved (Read throughs by Abel; Maya and Pip by the counsellor). `read-and-walk` merged into `main` and pushed to GitHub (`asaidildeniz/steady-hackdubai-2026`, branch `interactive-stories`, folder `self-care-tools/`). Not deployed.
+- 2026-12-02: Nine more light Pip lines on worry, down and faith at Abel's request (listed in the plan §5b). A script confirmed he's still silent on every serious screen.
+- 2026-12-02 (branch `read-and-walk`, not on `main`, not deployed): every story in Walk through it now opens on a choice: **Read through** (one branch-style page, `js/reads.js`, wording in `js/reads-content.js`, shared with the mock-up) or **Walk through with Maya and Pip**. Worry, feeling down and faith are now told by Maya and Pip; the readings' own lines are unchanged (checked by script), and Pip stays silent on the faith reading up to "a little break", on "low for weeks", on verses and on "Still heavy". New routes: `#/stories/<id>`, `/read`, `/walk`. Also fixed Pip widening the page on scene screens.
+- 2026-12-02: Maya and Pip walk-throughs pushed to GitHub (`asaidildeniz/steady-hackdubai-2026`, branch `interactive-stories`, folder `self-care-tools/`, commit 2bac0da; personal email left out of the public DEPLOYMENT.md) and deployed to the old church-team site https://steady-self-care.netlify.app (deploy 6b0fd527). Checked live: 5 paths, character images load, CSP on, docs return 404. The newer steady-selfcare-demo site was not redeployed.
 - 2026-11-25: "When you feel isolated" and "When your grades aren't going well" added to Walk through it as character walk-throughs with Maya (placeholder name) and Pip, using faces and figures cut from Abel's character image (`img/characters/`). Local only, not deployed.
 - 2026-11-25: Abel's notes on the character walk-throughs: lines now appear one after another and the buttons come in after the last line; "scene" screens show Maya in full beside her bubbles, then Pip hops in on his branch; the pigeon joke is gone (Pip now says "Mind if I sit with you for a bit?", also in the storyboard and story drafts); "club" is now "society". The drawings' paper background is transparent.
 - 2026-11-27: Bubbles open a little slower so there's time to read (gap per line 700ms + 32ms per character, up to 2.4s; was 450ms + 22ms, up to 1.6s).

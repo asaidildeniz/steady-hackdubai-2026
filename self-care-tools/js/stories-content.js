@@ -8,7 +8,7 @@
   const norm = s => s.toLowerCase().replace(/[’']/g, "").replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim();
   const isCrisis = s => { const t = " " + norm(s) + " "; return CRISIS.some(p => t.includes(" " + norm(p) + " ")); };
 
-  // The characters on the two newer paths (Abel, 2026-11-25). NAME is a placeholder until the team picks one.
+  // The characters on every path (isolated and grades from 2026-11-25, the first three from 2026-12-02). NAME is a placeholder until the team picks one.
   const NAME = "Maya";
   const C = "companion", P = "pip";
   const CAST = {
@@ -46,8 +46,8 @@
       optional: ["Faith"],
       start: "w.start",
       nodes: Object.assign({
-        "w.start": { beat: "Arrive", say: ["Worry can take up a lot of room.", "Let's go one small step at a time. You can stop whenever you like."], choices: [["Let's start", "w.what"]], primary: true },
-        "w.what": { beat: "Name it", say: ["What's on your mind most right now?"],
+        "w.start": { beat: "Arrive", added: "partly", scene: true, say: [[C, "Hi, I'm " + NAME + "."], "Worry can take up a lot of room.", [C, "Worry follows me around too, especially before exams."], "Let's go one small step at a time. You can stop whenever you like.", [P, "And I'm Pip! The small one. Mostly feathers."]], choices: [["Let's start", "w.what"]], primary: true },
+        "w.what": { beat: "Name it", added: "partly", say: ["What's on your mind most right now?", [P, "Mine is usually where the next crumb is coming from."]],
           choices: [["Studies or exams", "w.study"], ["Family", "w.family"], ["Friends or relationships", "w.friends"], ["The future", "w.future"], ["Everything at once", "w.all"], ["Something else", "w.otherType"]] },
         "w.otherType": { beat: "Name it", say: ["What's on your mind?", "Write it the way it sounds in your head."], input: { placeholder: "In your own words…", to: "w.otherSaid", optional: true } },
         "w.otherSaid": { beat: "Name it", echo: true, say: ["Thank you for putting it into words.", "We'll take it one small step at a time."], next: "w.where" },
@@ -56,16 +56,16 @@
         "w.friends": { beat: "Name it", say: ["Relationships matter, so worry about them can follow you everywhere."], next: "w.where" },
         "w.future": { beat: "Name it", say: ["Thinking about the future can make today feel heavier.", "We'll stay with today for a few minutes."], next: "w.where" },
         "w.all": { beat: "Name it", say: ["When it's everything at once, it's hard to know where to start.", "We'll pick just one piece."], next: "w.where" },
-        "w.where": { beat: "Body or head", say: ["Where do you feel it most right now?"],
+        "w.where": { beat: "Body or head", added: "partly", say: ["Where do you feel it most right now?", [P, "Mine goes straight to my feathers. They puff right up."]],
           choices: [["In my body: tight chest, racing heart", "w.breathe"], ["In my head: thoughts going round", "w.write"], ["I'm not sure", "w.write"]] },
-        "w.breathe": { beat: "Body or head", say: ["Let's slow your body down first.", "Three slow breaths. Follow the circle."], breathe: 3, next: "w.after" },
-        "w.after": { beat: "Body or head", say: ["Your thoughts can wait a minute.", "Now let's look at the worry itself."], next: "w.write" },
-        "w.write": { beat: "Write it", say: ["Write down the one worry that's loudest.", "A few words is enough."], input: { placeholder: "I'm worried that…", to: "w.today" } },
-        "w.today": { beat: "Look at it", echo: true, say: ["Is this something you can do something about today?"],
+        "w.breathe": { beat: "Body or head", say: ["Let's slow your body down first.", [P, "In: puff up. Out: back to normal size."], "Three slow breaths. Follow the circle."], breathe: 3, next: "w.after" },
+        "w.after": { beat: "Body or head", added: "partly", scene: true, say: ["Your thoughts can wait a minute.", "Now let's look at the worry itself.", [P, "Your shoulders came down a bit. Mine did too. I don't really have shoulders."]], next: "w.write" },
+        "w.write": { beat: "Write it", added: "partly", say: ["Write down the one worry that's loudest.", "A few words is enough.", [P, "I'd help, but my handwriting is mostly footprints."]], input: { placeholder: "I'm worried that…", to: "w.today" } },
+        "w.today": { beat: "Look at it", added: "partly", echo: true, say: [[P, "There. Now it's on paper, not only in your head."], "Is this something you can do something about today?"],
           choices: [["Yes, a little", "w.small"], ["Not today", "w.wait"], ["I'm not sure", "w.unsure"]] },
-        "w.small": { beat: "Look at it", say: ["Pick the smallest piece of it.", "Something you could finish in about ten minutes."], input: { placeholder: "My ten-minute step is…", to: "w.faith", optional: true } },
-        "w.wait": { beat: "Look at it", say: ["Then it can wait. You've written it down, so you don't have to keep holding it.", "It's okay to put it down for now."], next: "w.faith" },
-        "w.unsure": { beat: "Look at it", say: ["That's okay. Worries often mix what we know with what we're guessing.", "Untangle can help you sort the two."],
+        "w.small": { beat: "Look at it", say: ["Pick the smallest piece of it.", "Something you could finish in about ten minutes.", [P, "Ten minutes. I can count to ten. Mostly."]], input: { placeholder: "My ten-minute step is…", to: "w.faith", optional: true } },
+        "w.wait": { beat: "Look at it", added: "partly", scene: true, say: ["Then it can wait. You've written it down, so you don't have to keep holding it.", "It's okay to put it down for now.", [P, "I'll sit on it for you. I'm good at sitting."]], next: "w.faith" },
+        "w.unsure": { beat: "Look at it", added: "partly", say: ["That's okay. Worries often mix what we know with what we're guessing.", "Untangle can help you sort the two.", [P, "Untangle is great with knots. I once got stuck in a shoelace for an hour."]],
           choices: [["Open Untangle", "@untangle:w.faith"], ["Skip for now", "w.faith"]] },
         "w.faith": { beat: "Faith", say: ["Would a short Bible verse help right now?"], choices: [["Yes", "w.verse"], ["Not now", "w.reach"]] },
         "w.verse": { beat: "Faith", verse: { ref: "1 Peter 5:7", quote: "Cast all your anxiety on him because he cares for you." }, say: ["You don't need perfect words to be honest with God."], next: "w.reach" },
@@ -77,7 +77,7 @@
       optional: ["Make it smaller", "Faith"],
       start: "d.start",
       nodes: Object.assign({
-        "d.start": { beat: "Arrive", say: ["Some days feel heavier than others.", "You don't need the right words, or a clear reason, to deserve care."], choices: [["Let's start", "d.what"]], primary: true },
+        "d.start": { beat: "Arrive", added: "partly", scene: true, say: [[C, "Hi, I'm " + NAME + "."], "Some days feel heavier than others.", [C, "I've had days like that. Some weeks, lots of them."], "You don't need the right words, or a clear reason, to deserve care.", [P, "I'm Pip. I'll just sit here with you. No rush."]], choices: [["Let's start", "d.what"]], primary: true },
         "d.what": { beat: "Name it", say: ["What feels hardest today?"],
           choices: [["Getting started: bed, messages, anything", "d.starting"], ["Keeping up with classes", "d.classes"], ["Feeling alone", "d.alone"], ["I just feel low and don't know why", "d.unknown"], ["Something else", "d.otherType"]] },
         "d.otherType": { beat: "Name it", say: ["What feels hardest?", "Write it however it comes."], input: { placeholder: "In your own words…", to: "d.otherSaid", optional: true } },
@@ -86,14 +86,14 @@
         "d.classes": { beat: "Name it", say: ["When classes pile up, it's easy to feel behind on everything.", "We'll make it smaller in a minute."], next: "d.body" },
         "d.alone": { beat: "Name it", say: ["Feeling alone can make everything heavier.", "Before we finish, we'll think about one person you could reach."], next: "d.body" },
         "d.unknown": { beat: "Name it", say: ["You don't need a reason. Low days happen."], next: "d.body" },
-        "d.body": { beat: "Body first", say: ["Let's start with your body. Could you do one of these now?"],
+        "d.body": { beat: "Body first", added: "partly", say: ["Let's start with your body. Could you do one of these now?", [P, "I vote for the window. Great views. Sometimes birds."]],
           choices: [["Drink some water", "d.pause"], ["Step outside for a few minutes", "d.pause"], ["Stretch or open a window", "d.pause"], ["Something else", "d.bodyType"], ["Not right now", "d.notnow"]] },
         "d.bodyType": { beat: "Body first", say: ["What could you do for your body right now?", "Something small is enough."], input: { placeholder: "For example: eat something small", to: "d.pause", optional: true } },
-        "d.pause": { beat: "Body first", say: ["Go ahead. Take your time.", "This will be here when you're back."], pause: true, choices: [["I'm back", "d.task"], ["Skip", "d.task"]] },
-        "d.notnow": { beat: "Body first", say: ["That's okay. Reading this far is a step too."], next: "d.task" },
+        "d.pause": { beat: "Body first", added: "partly", scene: true, say: ["Go ahead. Take your time.", "This will be here when you're back.", [P, "I'll keep your spot warm."]], pause: true, choices: [["I'm back", "d.task"], ["Skip", "d.task"]] },
+        "d.notnow": { beat: "Body first", added: "partly", say: ["That's okay. Reading this far is a step too.", [P, "Fair. I'm staying right here too."]], next: "d.task" },
         "d.task": { beat: "Make it smaller", say: ["Is there one task sitting on you today?"], choices: [["Yes", "d.smaller"], ["Not really", "d.howlong"]] },
-        "d.smaller": { beat: "Make it smaller", say: ["Let's shrink it. Not “study for the exam”, but “open my notes and read one page”.", "What's the smallest piece?"], input: { placeholder: "The smallest piece is…", to: "d.step" } },
-        "d.step": { beat: "Make it smaller", echo: true, say: ["That's your next step.", "It's okay if that's all you manage today."], next: "d.howlong" },
+        "d.smaller": { beat: "Make it smaller", say: ["Let's shrink it. Not “study for the exam”, but “open my notes and read one page”.", "What's the smallest piece?", [P, "Tiny steps are my speciality. Look at my legs."]], input: { placeholder: "The smallest piece is…", to: "d.step" } },
+        "d.step": { beat: "Make it smaller", added: "partly", echo: true, say: ["That's your next step.", "It's okay if that's all you manage today.", [P, "I'm counting it. I'm a very generous counter."]], next: "d.howlong" },
         "d.howlong": { beat: "How long", say: ["How long has it felt like this?"],
           choices: [["A few days", "d.faith"], ["A couple of weeks or more", "d.longer"], ["It's getting heavier", "d.longer"]] },
         "d.longer": { beat: "How long", say: ["Thank you for telling me.", "When a low feeling lasts or keeps getting heavier, it's a good time to talk to a university counsellor or another qualified professional."],
@@ -129,11 +129,11 @@
           choices: [["Yes", "f.ask"], ["Not now", "f.break"]] },
         "f.ask": { beat: "Your questions", added: true, say: ["Write it the way it sounds in your head.", "It doesn't have to be tidy."], input: { placeholder: "My question is…", to: "f.asked" } },
         "f.asked": { beat: "Your questions", added: true, echo: true, say: ["You can bring this question to God just as it is.", "A pastor you trust can sit with it with you too."], next: "f.break" },
-        "f.break": { beat: "A little break", say: ["So give yourself a little break!", "Take a nap, grab a snack as a reward, or simply take five minutes to breathe and unwind before getting back to your day.", "Never underestimate the power of a snack and some good rest!"],
+        "f.break": { beat: "A little break", added: "partly", scene: true, say: ["So give yourself a little break!", "Take a nap, grab a snack as a reward, or simply take five minutes to breathe and unwind before getting back to your day.", "Never underestimate the power of a snack and some good rest!", [P, "I'll guard the snacks."]],
           choices: [["Take a nap", "f.rest"], ["Grab a snack", "f.rest"], ["Take five minutes to breathe", "@breathe:f.remember"], ["Something else", "f.restType"], ["Maybe later", "f.remember"]] },
-        "f.restType": { beat: "A little break", added: true, say: ["What would give you a little break?"], input: { placeholder: "In your own words…", to: "f.rest", optional: true } },
-        "f.rest": { beat: "A little break", added: true, say: ["Go ahead. Take your time.", "This will be here when you're back."], pause: true, choices: [["I'm back", "f.remember"], ["Skip", "f.remember"]] },
-        "f.remember": { beat: "Remember", say: ["Remember, you are never alone.", "God has not left you to carry your burdens by yourself (Matthew 11:28; Numbers 11:10-17)."], next: "f.reach" },
+        "f.restType": { beat: "A little break", added: true, say: ["What would give you a little break?", [P, "Bird tip: a sunny window ledge works wonders."]], input: { placeholder: "In your own words…", to: "f.rest", optional: true } },
+        "f.rest": { beat: "A little break", added: true, say: ["Go ahead. Take your time.", "This will be here when you're back.", [P, "Take your time. I'll be on my branch."]], pause: true, choices: [["I'm back", "f.remember"], ["Skip", "f.remember"]] },
+        "f.remember": { beat: "Remember", scene: true, say: ["Remember, you are never alone.", "God has not left you to carry your burdens by yourself (Matthew 11:28; Numbers 11:10-17)."], next: "f.reach" },
       }, shared("f.", "I've had a lot of questions about my faith lately. Could we talk?")),
     },
     // From STEADY-Content #1, "When You Feel Isolated" (Abel, 2026-11-24), told by the companion and Pip (Abel, 2026-11-25).
@@ -240,9 +240,17 @@
   }
   // The writing's closing step leads into its own message, so "msg" on the isolated path is the writing's own words.
   STORIES.lonely.nodes["l.msg"].added = false;
+  // Maya and Pip on the first three readings too (Abel, 2026-12-02, plan in drafts/READ-AND-WALK-PLAN.md).
+  // Every plain line above is the reading's own words, and Maya says it unchanged. The [C, …] and [P, …] lines are new.
+  // Pip never speaks on faith from f.start to f.there, on d.longer, on any verse, or on "Still heavy".
+  for (const id of ["worry", "down", "faith"]) {
+    STORIES[id].cast = true;
+    Object.values(STORIES[id].nodes).forEach(n => { n.say = n.say.map(t => Array.isArray(t) ? t : [C, t]); });
+  }
   // Pip's small cheer on the lighter ending (never on "Still heavy").
-  STORIES.lonely.nodes["l.better"].say.push([P, "Proud of you. In a small, round way."]);
-  STORIES.grades.nodes["g.better"].say.push([P, "Proud of you. In a small, round way."]);
+  for (const [id, p] of [["worry", "w."], ["down", "d."], ["faith", "f."], ["lonely", "l."], ["grades", "g."]]) {
+    STORIES[id].nodes[p + "better"].say.push([P, "Proud of you. In a small, round way."]);
+  }
 
   // A line is a string, or [speaker, text] on the paths with the characters. Plain text for the review page.
   const plain = say => (say || []).map(t => Array.isArray(t) ? CAST[t[0]].name + ": " + t[1] : t);

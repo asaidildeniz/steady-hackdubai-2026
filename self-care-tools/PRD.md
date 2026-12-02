@@ -49,6 +49,7 @@ good enough to show the team and others on a phone or laptop. It proves the idea
 - R26 (2026-11-20). The whole demo looks like the Expo app's v3 screens.
 - R27 (2026-11-20). Walk through it, the developer's branching readings tool from `interactive-stories`, is part of the demo, and its typed answers get the same crisis check as Feelings match.
 - R28 (2026-11-25). Two STEADY-Content #1 writings, "When you feel isolated" and "When your grades aren't going well", are in Walk through it, told by a companion (placeholder name Maya) and Pip. The writing's sentences stay word for word; Pip never speaks on a serious line, and safety screens have no pictures. Draft wording, waiting for Abel's and the counsellor's review.
+- R29 (2026-12-02, approved: Read throughs by Abel, Maya and Pip by the counsellor). Every story in Walk through it offers **Read through** (one calm page) or **Walk through with Maya and Pip**. All five walk-throughs are told by Maya and Pip, with the readings' lines unchanged and Pip silent on serious screens (on faith, until "a little break").
 - R22. The model is the app's own (branch `matching-classifier`), copied in by `tools/sync-emotion-model.js`. It runs in the browser only, and nothing is stored or sent.
 
 ## Success criteria

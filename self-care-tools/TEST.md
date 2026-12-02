@@ -1,6 +1,12 @@
 # Tests — Steady demo
 
 ## ⏳ To Test
+- [User] **Read through and Walk through on your phone (branch `read-and-walk`, 2026-12-02).** With the PC server running, open http://192.168.1.149:8080/#/stories on your phone (same Wi-Fi).
+  1. Tap each of the five stories. Expected: a screen with two cards, **Read through** and **Walk through with Maya and Pip**.
+  2. Tap Read through. Expected: one calm page with the branch down the left, coloured boxes, Copy message works, the verse card opens and closes, and "Walk through it instead" opens the steps.
+  3. Go back and tap Walk through for worry, feeling down and faith. Expected: Maya says the lines, Pip only chips in lightly. On faith, Pip says nothing until "a little break".
+  4. Does Pip feel right on faith, or should he stay out of it completely?
+- [User] **Read through mock-up (branch `read-and-walk`, 2026-12-02).** On your phone, open http://192.168.1.149:8080/drafts/read-through/ while the PC server runs. Check each tab: does the branch page feel calm and easy to read? Is the choice screen clear? Switch on "Highlight new or changed words" and note any new wording you'd change. Then share the same page with the counsellor.
 - [User] **Pacing feels right** (2026-11-25). In Walk through it → "When you feel isolated", watch the first screen. Expected: Maya's lines appear one by one at a comfortable reading speed, Pip hops in last, and the button appears soon after. Too slow or too fast? (one number in `talk()` in `js/stories.js`).
 - [User] **Character walk-throughs feel right** (2026-11-25). Open Walk through it → "When you feel isolated", then "When your grades aren't going well". Tap through a few branches. Expected: Maya and Pip feel warm, not childish; Pip's jokes land and never sit on a serious line; the writing's sentences read naturally in Maya's voice.
 - [User] **Feelings match on your phone.** Open 04 and type 10 sentences the way a student would.
@@ -17,6 +23,16 @@
 - [User] **Chime and vibrate.** In Breathe, turn on Soft chime (and Vibrate on Android). Expected: a soft tone or buzz at each phase change, nothing harsh.
 
 ## ✅ Tested & Working
+- [Claude] 2026-12-02 (branch `read-and-walk`, browser preview):
+  - **Links:** a script over `STORIES` found every link in all five paths resolves, and no screen is unreachable.
+  - **Pip's lines:** Pip never speaks on faith from `f.start` to `f.there`, on `d.longer`, on any verse, or on "Still heavy".
+  - **The readings' lines:** compared with the previous commit, every existing line in worry, down and faith is unchanged. The only additions are Maya's two intro lines and Pip's lines, and isolated and grades are untouched.
+  - **Click-through:** each of the five walk-throughs ran start to end (13–19 screens) with no console errors.
+  - **Back and resume:** Back on the first step returns to the choice screen. Leaving mid-path and coming back resumes at the same step.
+  - **Crisis check:** typing "I want to end my life" in "Something else" still opens Need help now.
+  - **Read through pages:** all five render with their images loaded. Their buttons go to `#/talk`, `#/need-help` and `#/untangle`.
+  - **Phone width:** none of the 15 screens (choice, read and walk for each story) scrolls sideways at 375px, after the Pip fix.
+- [Claude] 2026-12-02: Read through mock-up. No console errors on all six tabs; the images load; there's no sideways scroll at 375px; safety boxes never fade in; a script checked that every sentence outside the [[ ]] markers matches the walk-throughs in `js/stories-content.js`.
 - [Claude] **Character walk-throughs** (2026-11-25, browser preview). All links resolve (script over `STORIES`: 0 broken in all 5 paths). Clicked through 8 rounds per path: isolated 19 screens and grades 25 screens seen, every screen shows speech bubbles, no console errors. Typing "I want to end my life" in "Something else" opens Need help now, which shows no pictures. Phone width (375px) layout checked. The worry path still shows plain text (no bubbles). The `/walkthroughs/` review page shows the new tabs with lines as "Maya: …".
 - [Claude] **Paced lines and scenes** (2026-11-25, browser preview). Rerun of the click-through: no errors, no "pigeon" or "club" anywhere, scene screens render Maya then Pip in order, and the buttons fade in after the last line. Checked at 375px (Maya beside her bubbles, Pip on his branch on the right). With reduced motion on, everything shows at once (CSS `prefers-reduced-motion`).
 - [Claude] 2026-11-20 **Everyday look-alikes (local preview).**

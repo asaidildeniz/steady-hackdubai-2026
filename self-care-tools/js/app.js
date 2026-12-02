@@ -186,11 +186,13 @@
     if (current && current.unmount) current.unmount(path);
     current = null;
 
-    const tool = tools[path];
+    // A tool can have sub-routes, e.g. #/stories/worry/read; the tool gets the parts after its own name.
+    const [base, ...sub] = path.split("/");
+    const tool = tools[base];
     if (tool) {
       document.body.dataset.tool = tool.theme;
       current = tool;
-      tool.mount(renderToolFrame(root, cards.find(c => c.route === path)));
+      tool.mount(renderToolFrame(root, cards.find(c => c.route === base)), sub);
     } else if (pages[path]) {
       pages[path](root);
     } else {

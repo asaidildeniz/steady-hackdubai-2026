@@ -34,4 +34,5 @@ These follow the app. Change them there first.
   - The matched feeling sits in a sand card, with a "% sure" bar and the words it was based on.
   - "It could also be" is a numbered, ranked list (closest first), shown when the match is under 80% sure.
   - The safety card has a brick-red border and leads whenever a sentence could be about suicide.
+- **Read through:** a story as one page drawn as Pip's branch growing down the left (`#8A6E58` rail, sage leaf per section), with the options as small "twig" cards. Boxes: sage **Try this**, lilac **You could say** (with Copy), a folded sky-blue verse card, a pink pull quote. Safety lines get a plain white box with a thin ink border and **no colour or pictures**, and never fade in. Pip sits at the top (not on faith); Maya closes the page. Tokens are the `--rt-*` set in `css/styles.css`. Plan and reasons: `drafts/READ-AND-WALK-PLAN.md` §3.
 - **Motion:** a short rise and fade in. No shadows. Touch targets are at least 56px tall for main buttons and 44px for links.

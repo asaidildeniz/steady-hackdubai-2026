@@ -1,5 +1,7 @@
-/* Walk through it — team readings as short branching steps (worry, feeling down, faith or doubt, feeling isolated, grades).
-   The last two are told by a companion and Pip (lines given as [speaker, text]).
+/* Walk through it — team readings as short branching steps (worry, feeling down, faith or doubt, feeling isolated, grades),
+   told by a companion (Maya) and Pip (lines given as [speaker, text]).
+   Each story opens on a choice: Read through (one page, js/reads.js) or Walk through (the steps here).
+   Routes: #/stories (list), #/stories/<id> (choice), #/stories/<id>/read, #/stories/<id>/walk.
    The wording lives in js/stories-content.js. Everything is held in memory only: nothing is stored or sent,
    and a reload starts fresh. */
 (function () {
@@ -11,8 +13,8 @@
     worry: "When your mind keeps going round",
     down: "When everything takes more effort",
     faith: "When God feels distant",
-    lonely: "With " + CAST.companion.name + " and Pip",
-    grades: "With " + CAST.companion.name + " and Pip"
+    lonely: "When you feel alone, even around people",
+    grades: "When a result knocks you"
   };
   // Hand-offs open the real tools on this site.
   const TOOLS = {
@@ -48,9 +50,13 @@
     render();
   }
 
+  // Changes the route, or redraws straight away when the route is already showing.
+  function nav(hash, draw) { if (location.hash === hash) draw(); else location.hash = hash; }
+
   function back() {
     clearTimers();
-    if (s.history.length) { s.cur = s.history.pop(); render(); } else renderChooser();
+    if (s.history.length) { s.cur = s.history.pop(); render(); }
+    else { const id = s.story; s = null; nav("#/stories/" + id, () => renderChoice(id)); }
   }
 
   function follow(to) {
@@ -80,10 +86,37 @@
           ${Object.entries(STORIES).map(([id, st]) => `
             <button class="choice" data-story="${id}"><strong>${esc(st.title)}</strong><span>${esc(intro[id])}</span></button>`).join("")}
         </div>
-        <p class="small muted" style="margin-top:22px">Draft wording, not yet reviewed. Nothing you type is saved or sent anywhere.</p>
+        <p class="small muted" style="margin-top:22px">Each one can be read on one page, or walked through step by step with ${esc(CAST.companion.name)} and Pip. Draft wording, not yet reviewed. Nothing you type is saved or sent anywhere.</p>
         <div class="btn-row"><a class="btn btn-link" href="#/">← All tools</a></div>
       </section>`;
-    root.querySelectorAll("[data-story]").forEach(b => b.onclick = () => startStory(b.dataset.story));
+    root.querySelectorAll("[data-story]").forEach(b => b.onclick = () => { location.hash = "#/stories/" + b.dataset.story; });
+    focusHeading();
+  }
+
+  // Read through or Walk through: two equal cards, neither is the default (plan §1).
+  function renderChoice(id) {
+    clearTimers();
+    s = null;
+    const c = CAST.companion, p = CAST.pip;
+    root.innerHTML = `
+      <section class="view panel">
+        <span class="tag">Walk through it</span>
+        <h2>${esc(STORIES[id].title)}</h2>
+        <p class="muted">How would you like to go through it?</p>
+        <div class="rt-choices">
+          <a class="rt-choice" href="#/stories/${id}/read">
+            <span class="rt-art rt-art-read"><img src="${p.full}" alt=""></span>
+            <strong>Read through</strong><span>The whole thing on one page, at your own pace.</span>
+            <em>About ${window.SteadyReadView.minutes(id)} min · no typing</em>
+          </a>
+          <a class="rt-choice" href="#/stories/${id}/walk">
+            <span class="rt-art"><img src="${c.full}" alt=""><img class="rt-art-pip" src="${p.full}" alt=""></span>
+            <strong>Walk through with ${esc(c.name)} and ${esc(p.name)}</strong><span>One step at a time. Your choices shape the next step.</span>
+            <em>3–5 min</em>
+          </a>
+        </div>
+        <div class="btn-row"><a class="btn btn-link" href="#/stories">← All stories</a></div>
+      </section>`;
     focusHeading();
   }
 
@@ -99,7 +132,7 @@
         </div>
       </section>`;
     root.querySelector("#carry").onclick = () => { s = resume.state; resume = null; render(); };
-    root.querySelector("#fresh").onclick = () => { resume = null; renderChooser(); };
+    root.querySelector("#fresh").onclick = () => { const id = resume.state.story; resume = null; nav("#/stories/" + id, () => renderChoice(id)); };
     focusHeading();
   }
 
@@ -247,8 +280,22 @@
 
   Steady.register("stories", {
     theme: "stories",
-    mount(el) {
+    mount(el, sub) {
       root = el;
+      const [id, mode] = sub || [];
+      if (id && STORIES[id]) {
+        if (mode === "read") { s = null; resume = null; if (window.SteadyReadView.render(root, id)) return; }
+        if (mode === "walk") {
+          if (resume && resume.state.story === id) {
+            if (resume.auto) { s = resume.state; resume = null; return render(); } // back from another tool or help
+            return renderResume();
+          }
+          resume = null;
+          return startStory(id);
+        }
+        resume = null;
+        return renderChoice(id);
+      }
       if (resume && resume.auto) { s = resume.state; resume = null; render(); }
       else if (resume) renderResume();
       else renderChooser();
