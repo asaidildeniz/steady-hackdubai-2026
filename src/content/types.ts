@@ -41,6 +41,20 @@ export type LibraryItem = {
 
 export type ToolId = 'breathe' | 'untangle' | 'reachOut';
 
+// A category the feeling classifier can choose (besides 'suicidal' and 'none', which are never shown).
+// feelings: taxonomy feeling ids, which pick the feeling page and readings. content: STEADY-Content #1 titles.
+// subtopics: the kinds of writing inside a feeling; writing is a STEADY-Content title, or null when not written yet.
+export type Subtopic = { id: string; label: string; writing: string | null };
+export type ClassifierCategory = {
+  id: string;
+  label: string;
+  soundsLike: string;
+  feelings: string[];
+  content: string[];
+  subtopics: Subtopic[];
+  faithWriting?: string | null; // a "God loves you" piece shown alongside (Abel, 2026-11-20); null until written
+};
+
 export type FeelingGroup = {
   id: string;
   tag: string;
@@ -195,6 +209,22 @@ export type Content = {
     browse: string;
     types: Record<LibraryItem['type'], string>;
     minutes: string;
+  };
+  classifier: {
+    confidence: number; // 0..1, below this the student is asked which feeling is closest
+    suicideNet: number; // 0..1, a 'suicidal' score at or above this opens Need help now
+    sureEnough: number; // 0..1, below this a match also shows the other close feelings, closest first
+    alsoClose: string;
+    faithWritingPlaceholder: string;
+    heavyNet: number; // 0..1, a 'suicidal' score from here up to suicideNet marks a match heavy
+    heavyPhrases: string[]; // phrases at the limit ("cant take", "cant live with"); reviewed like the crisis phrases
+    heavyLine: string;
+    heavyLink: string;
+    soundsLike: string; // "{label}" is a category's soundsLike
+    notQuite: string;
+    notQuiteHint: string;
+    closest: string;
+    categories: ClassifierCategory[];
   };
   breathing: {
     title: string;
