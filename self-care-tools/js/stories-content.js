@@ -1,4 +1,4 @@
-/* Steady walk-throughs: three team readings as short branching paths (draft wording, not reviewed).
+/* Steady walk-throughs: team readings as short branching paths (draft wording, not reviewed).
    Shared by the "Walk through it" tool (js/stories.js) and the team review page (walkthroughs/).
    Plain data and one pure check. Nothing is stored or sent. */
 (function () {
@@ -8,8 +8,23 @@
   const norm = s => s.toLowerCase().replace(/[’']/g, "").replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim();
   const isCrisis = s => { const t = " " + norm(s) + " "; return CRISIS.some(p => t.includes(" " + norm(p) + " ")); };
 
+  // The characters on the two newer paths (Abel, 2026-11-25). NAME is a placeholder until the team picks one.
+  const NAME = "Maya";
+  const C = "companion", P = "pip";
+  const CAST = {
+    companion: { name: NAME, face: "img/characters/companion-face.webp", full: "img/characters/companion.webp",
+      alt: NAME + ", a student with long dark hair and an orange sweater, smiling and holding a book" },
+    pip: { name: "Pip", face: "img/characters/pip-face.webp", full: "img/characters/pip.webp",
+      alt: "Pip, a small round blue bird with a yellow scarf, sitting on a branch" }
+  };
+  // Gives every line of a set of screens to one speaker (used for the shared ending on the character paths).
+  const wrap = (who, nodes) => {
+    if (who) Object.values(nodes).forEach(n => { n.say = n.say.map(t => [who, t]); });
+    return nodes;
+  };
+
   // Shared ending, used by both paths. {msg} is the suggested message for the path.
-  const shared = (p, msg) => ({
+  const shared = (p, msg, who) => wrap(who, {
     [p + "reach"]: { beat: "Reach out", say: ["One more step. Things often feel lighter when someone else knows.", "Who could you tell, even in one line?"],
       choices: [["A friend", p + "msg"], ["Family", p + "msg"], ["A pastor or counsellor", "@talk:" + p + "check"], ["Someone else", p + "who"], ["No one comes to mind", p + "noone"]] },
     [p + "who"]: { beat: "Reach out", say: ["Who could it be?", "Just a name or a few words. It's only for you."], input: { placeholder: "Someone I could tell is…", to: p + "msg", optional: true } },
@@ -121,9 +136,116 @@
         "f.remember": { beat: "Remember", say: ["Remember, you are never alone.", "God has not left you to carry your burdens by yourself (Matthew 11:28; Numbers 11:10-17)."], next: "f.reach" },
       }, shared("f.", "I've had a lot of questions about my faith lately. Could we talk?")),
     },
+    // From STEADY-Content #1, "When You Feel Isolated" (Abel, 2026-11-24), told by the companion and Pip (Abel, 2026-11-25).
+    // Lines are [speaker, text] and appear one after another. `scene` screens show Maya in full with her bubbles,
+    // then Pip hopping in on his branch.
+    // Lines are [speaker, text]. The writing's sentences are said word for word, mostly by the companion; Pip only adds
+    // lightness and never speaks on a serious line. Screens marked `added` are new for the branches.
+    lonely: {
+      title: "When you feel isolated",
+      cast: true,
+      beats: ["Arrive", "Name it", "What it means", "One small step", "Faith", "Reach out", "Check out"],
+      optional: ["One small step", "Faith"],
+      start: "l.start",
+      nodes: Object.assign({
+        "l.start": { beat: "Arrive", added: "partly", scene: true, say: [
+            [C, "Hi, I'm " + NAME + "."],
+            [C, "You might be around people every day and still feel alone."],
+            [C, "I've felt that too. Let's take it one small step at a time. You can stop whenever you like."],
+            [P, "And I'm Pip! The small one. Mostly feathers."]],
+          choices: [["Let's start", "l.what"]], primary: true },
+        "l.what": { beat: "Name it", added: true, say: [[C, "Which sounds most like you right now?"]],
+          choices: [["Others are making plans without me", "l.plans"], ["I'm not sure where I fit", "l.fit"], ["I don't have a friend I can talk to right now", "l.nofriend"], ["I'm far from home", "l.home"], ["Something else", "l.otherType"]] },
+        "l.otherType": { beat: "Name it", added: true, say: [[C, "What does it feel like? Write it the way it sounds in your head."]], input: { placeholder: "In your own words…", to: "l.otherSaid", optional: true } },
+        "l.otherSaid": { beat: "Name it", added: true, echo: true, say: [[C, "Thank you for putting it into words."], [C, "Feeling alone is hard, and it makes sense that it weighs on you."]], next: "l.means" },
+        "l.plans": { beat: "Name it", scene: true, say: [
+            [C, "Perhaps you see others making plans or sharing inside jokes, while you're unsure where you fit."],
+            [C, "For me it was photos from a weekend trip I wasn't asked on."],
+            [P, "Mind if I sit with you for a bit?"]], next: "l.means" },
+        "l.fit": { beat: "Name it", added: true, say: [[C, "Not knowing where you fit can make every day feel longer."], [C, "A lot of students feel this, even when it looks like no one else does."]], next: "l.means" },
+        "l.nofriend": { beat: "Name it", say: [[C, "If you don't have a friend you can talk to right now, reaching out may feel awkward or tiring."], [C, "I know. I've had weeks like that."]], next: "l.means" },
+        "l.home": { beat: "Name it", added: true, scene: true, say: [
+            [C, "Being far from home can make the quiet moments the loneliest."],
+            [C, "Missing people is a sign of how much they matter to you."],
+            [P, "I'm far from my nest too. We can be far from home together."]], next: "l.means" },
+        "l.means": { beat: "What it means", say: [
+            [C, "I used to think it meant something was wrong with me."],
+            [C, "That doesn't mean you're unlikeable or that things can't change."],
+            [C, "It means you deserve support as you look for connection."]], next: "l.small" },
+        "l.small": { beat: "One small step", added: true, scene: true, say: [
+            [C, "Is there one small way to be around people this week? It doesn't have to be a conversation yet."],
+            [P, "Tip: sit near the snacks. People always end up near the snacks."]],
+          choices: [["Study somewhere busy, like the library", "l.picked"], ["Say hi to one person in class", "l.picked"], ["Go to one society or church event", "l.picked"], ["Something else", "l.smallType"], ["Not this week", "l.notyet"]] },
+        "l.smallType": { beat: "One small step", added: true, say: [[C, "What could you try? Something small is enough."]], input: { placeholder: "This week I could…", to: "l.picked", optional: true } },
+        "l.picked": { beat: "One small step", added: true, scene: true, say: [[C, "Building connection can take time, and small steps add up."], [P, "See? Small. Like me. Still counts."]], next: "l.faith" },
+        "l.notyet": { beat: "One small step", added: true, say: [[C, "That's okay. Reaching out may feel awkward or tiring right now."], [C, "There's another way to start, coming up."]], next: "l.faith" },
+        "l.faith": { beat: "Faith", added: true, say: [[C, "If Christian faith is part of your life, would a short verse help?"]], choices: [["Yes", "l.verse"], ["Not now", "l.service"]] },
+        "l.verse": { beat: "Faith", verse: { ref: "Psalm 139:1 (NIV)", quote: "You have searched me, LORD, and you know me." },
+          say: [[C, "You are seen, even when you feel unnoticed."], [C, "Building connection can take time, and you don't have to work it out alone."]], next: "l.service" },
+        "l.service": { beat: "Reach out", say: [
+            [C, "Here's what helped me most. Contact your university's student support or counselling service and tell them, “I've been feeling isolated and would like help finding a way to connect.”"],
+            [C, "You don't need to know exactly what to ask for; you can begin with how things have been feeling."]],
+          choices: [["Help me with the words", "l.msg"], ["Tell someone else first", "l.reach"], ["Talk to someone now", "@talk:l.check"]] },
+      }, shared("l.", "I've been feeling isolated and would like help finding a way to connect.", C)),
+    },
+    // From STEADY-Content #1, "When Your Grades Are Not Going Well" (Abel, 2026-11-24). Same rules as above.
+    grades: {
+      title: "When your grades aren't going well",
+      cast: true,
+      beats: ["Arrive", "Name it", "Slow down", "The whole story", "Next step", "Faith", "Reach out", "Check out"],
+      optional: ["Slow down", "Faith"],
+      start: "g.start",
+      nodes: Object.assign({
+        "g.start": { beat: "Arrive", added: "partly", scene: true, say: [
+            [C, "Hi, I'm " + NAME + "."],
+            [C, "Seeing a low grade can feel frightening."],
+            [C, "Let's slow down and take this one step at a time."],
+            [P, "I'm Pip. I'll sit on the grade for you, so you don't have to look at it right now."]],
+          choices: [["Let's start", "g.what"]], primary: true },
+        "g.what": { beat: "Name it", added: true, say: [[C, "What's weighing on you most about it?"]],
+          choices: [["Disappointing my family", "g.family"], ["Falling behind", "g.behind"], ["What it means for my future", "g.future"], ["Feeling like I've failed", "g.failed"], ["Something else", "g.otherType"]] },
+        "g.otherType": { beat: "Name it", added: true, say: [[C, "What's weighing on you? Write it however it comes."]], input: { placeholder: "In your own words…", to: "g.otherSaid", optional: true } },
+        "g.otherSaid": { beat: "Name it", added: true, echo: true, say: [[C, "Thank you for telling me."], [C, "Let's take it one piece at a time."]], next: "g.slow" },
+        "g.family": { beat: "Name it", say: [[C, "You might worry about disappointing your family."], [C, "That worry shows how much you care about them."]], next: "g.slow" },
+        "g.behind": { beat: "Name it", say: [[C, "You might worry about falling behind."], [C, "It can feel like everyone else is ahead. Usually they're not as far ahead as it looks."]], next: "g.slow" },
+        "g.future": { beat: "Name it", say: [[C, "You might worry about what this means for your future."], [C, "Let's stay with today for a minute."]], next: "g.slow" },
+        "g.failed": { beat: "Name it", added: true, say: [[C, "One result can make you feel like you've failed."], [C, "Feeling it doesn't make it true."]], next: "g.slow" },
+        "g.slow": { beat: "Slow down", scene: true, say: [
+            [C, "It can be hard to think clearly when all those worries arrive at once."],
+            [P, "I'm basically a balloon. Breathe with me?"]],
+          choices: [["Breathe for a minute first", "g.breathe"], ["I'm okay to keep going", "g.whole"]] },
+        "g.breathe": { beat: "Slow down", added: true, say: [[P, "In: puff up. Out: back to normal size."], [C, "Three slow breaths. Follow the circle."]], breathe: 3, next: "g.whole" },
+        "g.whole": { beat: "The whole story", say: [[C, "A grade matters, but it does not tell the whole story of who you are or what you can do next."]], next: "g.next" },
+        "g.next": { beat: "Next step", added: true, say: [[C, "What would help most next?"]],
+          choices: [["Understand what went wrong", "g.contact"], ["Plan the rest of the semester", "g.plan"], ["I'm not sure yet", "g.unsure"], ["Something else", "g.nextType"]] },
+        "g.nextType": { beat: "Next step", added: true, say: [[C, "What would help? A few words is enough."]], input: { placeholder: "What would help is…", to: "g.contact", optional: true } },
+        "g.plan": { beat: "Next step", added: true, say: [[C, "Pick one small thing for this week. Reading the feedback, or choosing one topic to go over, is enough."]], input: { placeholder: "This week I'll…", to: "g.contact", optional: true } },
+        "g.unsure": { beat: "Next step", added: true, say: [[C, "That's okay. Worries often mix what we know with what we're guessing."], [C, "Untangle can help you sort the two."]],
+          choices: [["Open Untangle", "@untangle:g.contact"], ["Skip for now", "g.contact"]] },
+        "g.contact": { beat: "Next step", say: [
+            [C, "Choose one person at your university to contact today—a lecturer, academic adviser, or student support staff member."],
+            [C, "You don't have to solve the whole semester before asking for help."]], next: "g.say" },
+        "g.say": { beat: "Next step", say: [[C, "This is what I wrote to my lecturer. You could send it too:"]], copy: "I'm worried about my grades. Can we talk about what I should focus on next?",
+          choices: [["I'll send it", "g.sent"], ["Maybe later", "g.faith"]] },
+        "g.sent": { beat: "Next step", added: true, scene: true, say: [[C, "That's the hardest part done."], [P, "Brave! I'd clap, but, wings."]], next: "g.faith" },
+        "g.faith": { beat: "Faith", added: true, say: [[C, "If Christian faith is part of your life, would a short verse help?"]], choices: [["Yes", "g.verse"], ["Not now", "g.reach"]] },
+        "g.verse": { beat: "Faith", verse: { ref: "James 1:5 (NIV)", quote: "If any of you lacks wisdom, you should ask God, who gives generously to all without finding fault." },
+          say: [[C, "You can ask for wisdom while also taking a practical next step."], [C, "One grade does not define your worth or decide your whole future."]], next: "g.reach" },
+      }, shared("g.", "I got a grade I'm really upset about. Could we talk it through?", C)),
+    },
   };
-  // The shared reach-out and check-out screens are not in the faith reading either.
-  Object.keys(STORIES.faith.nodes).filter(k => /^f\.(reach|who|msg|noone|check|better|heavy)$/.test(k)).forEach(k => STORIES.faith.nodes[k].added = true);
+  // The shared reach-out and check-out screens are not in the faith reading or the two writings either.
+  for (const [id, p] of [["faith", "f."], ["lonely", "l."], ["grades", "g."]]) {
+    Object.keys(STORIES[id].nodes).filter(k => new RegExp(`^${p.replace(".", "\\.")}(reach|who|msg|noone|check|better|heavy)$`).test(k)).forEach(k => STORIES[id].nodes[k].added = true);
+  }
+  // The writing's closing step leads into its own message, so "msg" on the isolated path is the writing's own words.
+  STORIES.lonely.nodes["l.msg"].added = false;
+  // Pip's small cheer on the lighter ending (never on "Still heavy").
+  STORIES.lonely.nodes["l.better"].say.push([P, "Proud of you. In a small, round way."]);
+  STORIES.grades.nodes["g.better"].say.push([P, "Proud of you. In a small, round way."]);
 
-  window.SteadyStories = { STORIES, isCrisis };
+  // A line is a string, or [speaker, text] on the paths with the characters. Plain text for the review page.
+  const plain = say => (say || []).map(t => Array.isArray(t) ? CAST[t[0]].name + ": " + t[1] : t);
+
+  window.SteadyStories = { STORIES, CAST, plain, isCrisis };
 })();

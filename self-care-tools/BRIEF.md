@@ -1,6 +1,6 @@
 # Steady: the three self-care tools in brief
 
-Live demo: https://steady-self-care.netlify.app
+Live demo: https://steady-selfcare-demo.netlify.app
 
 Steady is three short self-care tools for students, each for a different moment: stress, overthinking and loneliness. Each one takes 1–3 minutes, works on a phone, needs no account, and stores nothing.
 
@@ -77,4 +77,25 @@ You end with a summary card you can copy.
 
 ---
 
-**Design principles across all three:** short (1–3 minutes), skippable, no account, and nothing stored or sent anywhere. The wording is calm and doesn't lecture. This is a self-help demo, not therapy or crisis support. The wording should be reviewed by a counsellor before real students use it.
+---
+
+## 04 Feelings match (demo)
+
+**What it is:** a demo of how Steady understands what someone types. You write how you feel in your own words, and it shows which of 14 feelings it matched.
+
+**What it aims to do:** let people say how they feel naturally, instead of picking from a list, while staying safe and honest about uncertainty.
+
+**How it does it:**
+- **The 14 feelings:** Anxious, Under pressure, Overwhelmed, Down, Grieving, Guilty or ashamed, Angry or resentful, Lonely, Rejected or heartbroken, Insecure, Bullied, Unsure what's next, Questioning faith, and Okay.
+- **The model:** a small classifier (logistic regression) trained on about 800 made-up student sentences. It runs in the browser and nothing is sent anywhere.
+- **Safety first:** every sentence is checked against the app's exact crisis phrases and the model's suicidal score. Either one shows "Need help now" instead of a feeling.
+- **If it isn't sure, it asks:** "Which of these is closest?" It also shows how sure it was and which words it based the match on.
+
+**How well it works:** on 167 made-up sentences it had never seen, 88% matched the right feeling, 2 matched a wrong one, and the rest asked. All 12 suicidal test sentences reached Need help now.
+
+**Research basis:**
+- **Naming the feeling:** putting feelings into words ("affect labelling") calms the brain's threat response. Lieberman et al., 2007, *Psychological Science*.
+- **Saying it in your own words:** free text lets people describe what's actually going on, where a fixed list often leaves them unsure which option fits.
+- **Showing what it heard:** saying "It sounds like…" and offering "Not quite?" is the reflective-listening move from counselling. The person stays in control of the label.
+
+**Design principles across all four:** short (1–3 minutes), skippable, no account, and nothing stored or sent anywhere. The wording is calm and doesn't lecture. This is a self-help demo, not therapy or crisis support. The wording should be reviewed by a counsellor before real students use it.

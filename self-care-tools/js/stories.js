@@ -1,15 +1,18 @@
-/* Walk through it — three team readings as short branching steps (worry, feeling down, faith or doubt).
+/* Walk through it — team readings as short branching steps (worry, feeling down, faith or doubt, feeling isolated, grades).
+   The last two are told by a companion and Pip (lines given as [speaker, text]).
    The wording lives in js/stories-content.js. Everything is held in memory only: nothing is stored or sent,
    and a reload starts fresh. */
 (function () {
   "use strict";
   const { esc, copy } = Steady;
-  const { STORIES, isCrisis } = window.SteadyStories;
+  const { STORIES, CAST, isCrisis } = window.SteadyStories;
 
   const intro = {
     worry: "When your mind keeps going round",
     down: "When everything takes more effort",
-    faith: "When God feels distant"
+    faith: "When God feels distant",
+    lonely: "With " + CAST.companion.name + " and Pip",
+    grades: "With " + CAST.companion.name + " and Pip"
   };
   // Hand-offs open the real tools on this site.
   const TOOLS = {
@@ -116,6 +119,32 @@
     return top + rest.map(t => `<p class="story-text">${esc(t)}</p>`).join("");
   }
 
+  // On the character paths every line is [speaker, text]. Lines appear one after another, paced by their length,
+  // and the choices come in after the last one. Returns the html and when the last line has appeared (ms).
+  // A `scene` screen shows Maya in full beside her bubbles, then Pip hops in on his branch for his lines.
+  function talk(say, scene) {
+    // In a scene each speaker has one row, so lines are grouped by speaker (in order of first appearance) and timed in that order.
+    const order = [...new Set(say.map(l => l[0]))];
+    const seq = scene ? order.flatMap(w => say.filter(l => l[0] === w)) : say;
+    let at = 150;
+    const timed = seq.map(([who, t]) => { const d = at; at += 700 + Math.min(t.length * 32, 2400); return { who, t, d }; });
+    const bubble = l => `<p class="talk-bubble talk-in" style="animation-delay:${l.d}ms"><span class="talk-name">${esc(CAST[l.who].name)}</span>${esc(l.t)}</p>`;
+    const title = `<h2 class="visually-hidden">${esc(story().title)}</h2>`;
+    let html;
+    if (scene) {
+      html = `<div class="scene">${order.map(who => {
+        const mine = timed.filter(l => l.who === who), c = CAST[who];
+        const img = `<img class="scene-figure ${who === "pip" ? "pip-in" : "talk-in"}" style="animation-delay:${Math.max(mine[0].d - 150, 0)}ms" src="${c.full}" alt="${esc(c.alt)}">`;
+        const bubbles = `<div class="scene-bubbles">${mine.map(bubble).join("")}</div>`;
+        return `<div class="scene-row scene-${who}">${who === "pip" ? bubbles + img : img + bubbles}</div>`;
+      }).join("")}</div>`;
+    } else {
+      html = `<div class="talk-list">${timed.map(l => `<div class="talk talk-${l.who} talk-in" style="animation-delay:${l.d}ms"><img class="talk-face" src="${CAST[l.who].face}" alt="" width="48" height="48">${bubble({ ...l, d: 0 }).replace(" talk-in", "").replace(' style="animation-delay:0ms"', "")}</div>`).join("")}</div>`;
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    return { html: title + html, done: reduce ? 0 : at };
+  }
+
   function footer() {
     return `
       <div class="btn-row spread">
@@ -136,7 +165,9 @@
     let body = "";
     if (n.verse) body += `<p class="hint"><strong>${esc(n.verse.ref)}</strong>${n.verse.quote ? `<br>“${esc(n.verse.quote)}”` : ""}</p>`;
     if (n.echo && s.typed) body += `<p class="hint">You wrote: “${esc(s.typed)}”</p>`;
-    body += lines(n.say);
+    const chat = Array.isArray(n.say[0]) ? talk(n.say, n.scene) : null;
+    body += chat ? chat.html : lines(n.say);
+    const lead = body; body = ""; // what follows the lines waits for them on the character paths
 
     let actions = "";
     if (n.copy) {
@@ -175,7 +206,8 @@
           }).join("")}</div>`;
     }
 
-    root.innerHTML = `<section class="view panel">${head(n.beat)}${body}${actions}${footer()}</section>`;
+    const after = chat ? `<div class="talk-after" style="animation-delay:${chat.done}ms">${body}${actions}</div>` : body + actions;
+    root.innerHTML = `<section class="view panel">${head(n.beat)}${lead}${after}${footer()}</section>`;
     root.querySelectorAll("[data-to]").forEach(b => b.onclick = () => follow(b.dataset.to));
 
     const c = root.querySelector("#copy");
@@ -192,7 +224,7 @@
         timers.push(setTimeout(() => { orb.className = "story-orb out"; phase.textContent = "Breathe out"; }, 4000));
         timers.push(setTimeout(cycle, 10000));
       };
-      timers.push(setTimeout(cycle, 800));
+      timers.push(setTimeout(cycle, 800 + (chat ? chat.done : 0)));
       root.querySelector("#skip").onclick = () => go(n.next);
     }
 

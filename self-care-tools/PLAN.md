@@ -4,7 +4,7 @@
 
 ## Phase 1: Three-tool demo ← CURRENT
 Build Breathe, Untangle, and Reach Out as a static demo to show the team. (Built 2026-10-27.)
-- Live at https://steady-self-care.netlify.app (2026-10-27).
+- Live at https://steady-selfcare-demo.netlify.app (2026-10-27).
 - Remaining: counsellor/mentor review of the wording.
 
 ## Phase 2: Feedback round

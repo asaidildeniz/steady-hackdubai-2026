@@ -1,52 +1,37 @@
-# Design — Steady
+# Design — Steady demo
 
-**Direction (2026-10-27):** a Swiss / International Typographic Style layout, using the palette and type of
-the brand reference Abel supplied (blue ink on cream, Space Grotesk, hand-drawn line doodles).
-Tone: calm, warm, non-clinical. Not gamified: no streaks, scores, or nagging.
+**Direction (2026-11-20, Abel):** the demo matches the Expo app's v3 screens (`src/theme.ts` in the app). It replaces the Swiss style of 2026-10-27, whose palette is no longer used.
 
-## Colour tokens (`css/styles.css :root`), LOCKED
-These were sampled from the reference image.
+The look was brought over from the app repo's `interactive-stories` branch, which had already restyled this site, without that branch's "Walk through it" tool.
+
+Tone: calm, warm, non-clinical. Not gamified: no streaks, scores or nagging. Light only, like the app.
+
+## Colour tokens (`css/styles.css :root`), taken from the app's `src/theme.ts`
+These follow the app. Change them there first.
 
 | Token | Hex | Role |
 |---|---|---|
-| `--blue` | #1C19A8 | Ink: all text, rules, borders, primary buttons (light mode) |
-| `--cream` | #F7F3E8 | Page background (light), and ink in dark mode |
-| `--coffee` | #2A211C | Page background in dark mode |
-| `--sky` | #B1D4F0 | Breathe accent |
-| `--neon` | #E3F50D | Untangle accent; focus ring in dark mode |
-| `--orange` | #FFA042 | Reach Out accent |
+| `--bg` / `--bg-low` | #F8F4EE / #DCE7E1 | Warm off-white background, with a soft sage gradient at the bottom |
+| `--surface` | #FFFFFF | Cards, rows, white pill buttons |
+| `--ink` | #2B3A34 | Text (deep green-grey) |
+| `--muted` | #55635C | Secondary text |
+| `--primary` | #3E6E6A | Teal: the one main button on a screen, always with white text |
+| `--chip` / `--chip-ink` | #DCE7DE / #2F4A40 | Sage chips |
+| `--breathe`, `--untangle`, `--reach` | #DCE7DE, #DCE5EF, #E6E1F3 | One soft card colour per tool, each with its own ink |
+| `--walk` | #F1E6D6 | Feelings match (warm sand) |
+| `--emergency` | #B23A2B | **Only** the emergency call pills and the safety card's border |
 
-- Each tool sets `--accent` via `body[data-tool]`.
-- Text on an accent fill is always `--on-accent`: blue in light mode, coffee in dark mode. Never put cream text on accents.
-
-## Typography
-- One family only: **Space Grotesk** (300 / 400 / 500 / 700). Falls back to Helvetica Neue / Arial.
-- Display: 700 weight with tight tracking (−0.035 to −0.06em). Hero up to 6.2rem; the tool numbers 01/02/03 are 3–5.5rem.
-- Captions: 0.72rem uppercase with +0.12em tracking (`.label`, `.tag`, `.step-count`).
-- Body: 17px with 1.5 line height, max 60ch per line.
-
-## Grid and structure
-- 1120px max width; 16px gutters on mobile, 32px from 720px up.
-- The menu is a table-like index on a 4-column grid (No. / Tool / For / Time) with 2px rules between rows.
-- Tool pages use a 3/9 split from 900px up. The left column holds the tool number, name, and doodle in a sticky column with a 2px vertical rule. On mobile it collapses into a horizontal header.
-- Everything is flush-left and ragged-right. Asymmetry is intended.
+## Type
+- DM Sans, bundled in `fonts/` (Open Font License), never downloaded.
+- Headings are medium weight: 32px for h1, 26px for h2.
+- Body text is 18/26px; notes are 15/22px.
 
 ## Components
-- Corners are square everywhere; the only circles are the breathing orb and the swatch dots.
-- Buttons are solid blue with a → glyph. Ghost buttons have a 2px outline. Links are underlined text.
-- Choices are full-width list rows between rules. A selected row fills with the accent colour.
-- Progress bars are outlined boxes with an accent fill.
-
-## Motion
-- Views rise in over 0.45s.
-- Hovering a menu row wipes the accent colour up from the bottom.
-- The orb scales with ease-in-out over each breath phase.
-- `prefers-reduced-motion` turns off animation, and the orb stays still.
-
-## Illustration
-- Inline SVG line doodles: a 2.6px round-capped stroke in currentColor, plus one accent-coloured blob.
-- They're the only loose, hand-made element in an otherwise strict grid. Use one per view at most, and never behind text.
-
-## Do / don't
-- Do keep the copy short, honest, and optional.
-- Don't use drop shadows, gradients, rounded cards, or emoji.
+- **Top bar:** "Steady" on Home. Elsewhere, a round white back button and the screen name, with a quiet white **Need help now** pill always at the top right.
+- **Buttons:** a teal pill for the main action, white pills for the rest, and teal text links.
+- **Cards and rows:** white, with 24px and 20px corners. Tool rows have a round tinted icon.
+- **Feelings match:**
+  - The matched feeling sits in a sand card, with a "% sure" bar and the words it was based on.
+  - "It could also be" is a numbered, ranked list (closest first), shown when the match is under 80% sure.
+  - The safety card has a brick-red border and leads whenever a sentence could be about suicide.
+- **Motion:** a short rise and fade in. No shadows. Touch targets are at least 56px tall for main buttons and 44px for links.

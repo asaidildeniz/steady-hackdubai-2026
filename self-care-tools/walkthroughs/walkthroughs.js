@@ -57,6 +57,9 @@ function frame(beatText) {
 // Need help now sits top right on every screen (see frame), so the bottom of the screen needs nothing extra.
 function safeLink(s) {}
 
+// Character lines ([speaker, text]) read as "Name: text" on this review page.
+const plainSay = say => window.SteadyStories.plain(say);
+
 function sayLines(body, lines) {
   lines.forEach((t, i) => body.append(el("p", "say" + (i === 0 ? " first" : ""), t)));
 }
@@ -88,7 +91,7 @@ function render() {
     body.append(v);
   }
   if (n.echo && typed) body.append(el("div", "echo", "You wrote: “" + typed + "”"));
-  sayLines(body, n.say);
+  sayLines(body, plainSay(n.say));
 
   if (n.copy) {
     const box = el("div", "copybox");
@@ -181,8 +184,8 @@ function renderMap() {
     const chips = el("div", "chips");
     ids.forEach(id => {
       const c = el("button", "chip" + (story.nodes[id].added ? " added" : "") + (id === cur ? " now" : seen.has(id) ? " seen" : ""), id.split(".")[1]);
-      c.title = story.nodes[id].say[0];
-      c.setAttribute("aria-label", "Jump to " + beat + ": " + story.nodes[id].say[0]);
+      c.title = plainSay(story.nodes[id].say)[0];
+      c.setAttribute("aria-label", "Jump to " + beat + ": " + plainSay(story.nodes[id].say)[0]);
       c.onclick = () => go(id);
       chips.append(c);
     });
@@ -190,9 +193,9 @@ function renderMap() {
   });
 
   const nodes = Object.values(story.nodes);
-  const words = n => [...(n.say || []), n.copy || "", n.verse && n.verse.quote || ""].join(" ").split(/\s+/).filter(Boolean).length;
+  const words = n => [...plainSay(n.say), n.copy || "", n.verse && n.verse.quote || ""].join(" ").split(/\s+/).filter(Boolean).length;
   const longest = Math.max(...nodes.map(words));
-  const sentences = n => (n.say || []).join(" ").split(/[.!?]+(?=\s|$)/).filter(x => x.trim()).length;
+  const sentences = n => plainSay(n.say).join(" ").split(/[.!?]+(?=\s|$)/).filter(x => x.trim()).length;
   const maxSent = Math.max(...nodes.map(sentences));
   $("legend-added").hidden = !nodes.some(n => n.added);
   const st = $("stats"); st.innerHTML = "";

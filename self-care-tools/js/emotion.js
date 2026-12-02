@@ -100,14 +100,20 @@
     const ranked = rank(r);
     if (isCrisis(text)) return { kind: "crisis", by: "phrase", r, ranked };
     const risk = r.scores.find((s) => s.category === "suicidal").p;
-    if (risk >= CFG.suicideNet) return { kind: "crisis", by: "model", r, ranked };
+    // The everyday guard (classifier.ts everydayOnly): only the model flagged it, it names an everyday task, and no
+    // word about life, death or safety. "I don't think I can finish my work" is about the work.
+    const guarded = risk >= CFG.suicideNet && everydayOnly(text);
+    if (risk >= CFG.suicideNet && !guarded) return { kind: "crisis", by: "model", r, ranked };
     // At the limit but not a crisis: a reviewable phrase ("I can't live with…") or a suicidal score below the safety net.
-    const heavyBy = CFG.heavyPhrases.find((p) => contains(text, p)) || (risk >= CFG.heavyNet ? "model" : null);
+    const heavyBy = guarded ? "guard" : CFG.heavyPhrases.find((p) => contains(text, p)) || (risk >= CFG.heavyNet ? "model" : null);
     const heavy = !!heavyBy;
-    const category = CFG.categories.find((c) => c.id === r.category);
-    if (!category || r.confidence < CFG.confidence) return { kind: "unsure", heavy, heavyBy, r, ranked };
-    return { kind: "category", category, confidence: r.confidence, sure: r.confidence >= CFG.sureEnough, heavy, heavyBy, r, ranked };
+    const top = guarded ? ranked[0] : { category: CFG.categories.find((c) => c.id === r.category), p: r.confidence };
+    const confidence = guarded ? top.p / (1 - risk) : top.p;
+    if (!top.category || confidence < CFG.confidence) return { kind: "unsure", heavy, heavyBy, r, ranked };
+    return { kind: "category", category: top.category, confidence, sure: confidence >= CFG.sureEnough, heavy, heavyBy, r, ranked };
   }
+  const everydayOnly = (text) =>
+    CFG.everydayTasks.some((w) => contains(text, w)) && !CFG.lifeWords.some((w) => contains(text, w));
   // Okay is never offered under a hard feeling, nor a hard feeling under Okay.
   const sameSide = (a, b) => (a === "okay") === (b === "okay");
   const alsoClose = (u, max = 3, floor = 0.05) =>
@@ -192,7 +198,7 @@
   const heavyLine = (u) => !u || !u.heavy ? "" : `
     <div class="heavy-line" role="note">
       <p>${esc(CFG.heavyLine).replace("Need help now", '<a href="#/need-help">Need help now</a>')}</p>
-      <p class="small muted">Shown because ${u.heavyBy === "model" ? "the model heard some weight in this, below the safety card's level" : `“${esc(u.heavyBy.replace("cant", "can't"))}” can mean being at your limit`}.</p>
+      <p class="small muted">Shown because ${u.heavyBy === "guard" ? "this sounds heavy, but it's about an everyday task, so the feeling is shown instead of the safety card" : u.heavyBy === "model" ? "the model heard some weight in this, below the safety card's level" : `“${esc(u.heavyBy.replace("cant", "can't"))}” can mean being at your limit`}.</p>
     </div>`;
 
   function writingBlock(text, cat) {

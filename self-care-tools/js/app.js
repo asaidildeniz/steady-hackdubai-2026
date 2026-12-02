@@ -24,7 +24,7 @@
       desc: "Step back from a heavy thought and find one next step." },
     { id: "reach", route: "reach-out", icon: "heart", title: "Reach Out", for: "Loneliness · 1–2 min",
       desc: "A moment of kindness, then help with the words to message someone." },
-    { id: "stories", route: "stories", icon: "read", title: "Walk through it", for: "Worry, low days, doubt · 3–5 min",
+    { id: "stories", route: "stories", icon: "read", title: "Walk through it", for: "Worry, low days, doubt, loneliness, grades · 3–5 min",
       desc: "Short steps through a reading, shaped by what you choose." },
     { id: "match", route: "match", icon: "chat", title: "Feelings match", for: "Demo · type how you feel",
       desc: "See which feeling Steady matches your words to, and what it would suggest." }

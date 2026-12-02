@@ -1,8 +1,11 @@
 # Deployment — Steady demo
 
-- **Live:** https://steady-self-care.netlify.app
-- **Host:** Netlify, project `steady-self-care` (site ID `cff45845-c208-4906-9fa2-2ae53288ca7a`), on Abel's Netlify account (itmerc26@gmail.com, team "MIddle East Revival Church Website", which is the account's only team).
-- **Dashboard:** https://app.netlify.com/projects/steady-self-care
+- **Live:** https://steady-selfcare-demo.netlify.app
+- **Host:** Netlify, project `steady-selfcare-demo` (site ID `878eac66-bec7-42a6-a6ae-fc44a6320e2e`), on Abel's own account (team "Abel K Thomas's team", Free plan, slug `abel-k-thomas`).
+  - It moved here on 2026-11-20 from the church team ("MIddle East Revival Church Website"). That team's 300 free credits a month are shared with www.middleeastrevival.org, and running out would pause every project on it.
+- **Dashboard:** https://app.netlify.com/projects/steady-selfcare-demo
+- **Credits:** the Free plan gives 300 credits a month, and each production deploy costs 15. Group changes into one deploy, and ask Abel before deploying.
+- **Visitor access:** new projects on this team start private (team login). It was turned off with `netlify api updateSite` (`sso_login: false`) so anyone with the link can open it. Check this again after creating any new project.
 - This is a manual CLI deploy with no Git continuous deployment, so committing does **not** update the live site.
 
 ## Deploy steps
@@ -21,7 +24,7 @@
 `_headers` is copied into `dist/` and applied by Netlify:
 - **Content-Security-Policy:**
   - Scripts: own origin only, with no inline scripts. This is why `Steady.start()` lives in `js/start.js`.
-  - Styles: own origin plus Google Fonts.
+  - Styles and fonts: own origin only (DM Sans is bundled).
   - `connect-src 'none'`: the page cannot send data anywhere.
   - `frame-ancestors 'none'`.
 - **Other headers:** `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` (camera, microphone and geolocation off), and HSTS.

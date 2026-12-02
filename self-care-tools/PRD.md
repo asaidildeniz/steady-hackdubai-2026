@@ -39,6 +39,18 @@ good enough to show the team and others on a phone or laptop. It proves the idea
 - R17. Copy, plus native Share where it's supported.
 - R18. A gentle line below: if things feel like too much, talk to someone you trust or a professional.
 
+**Tool 4: Feelings match (demo, added 2026-11-20 at Abel's request)**
+- R19. A person types how they feel. The page shows the one of 14 feelings Steady's classifier matched it to, how sure it is, the words it was based on, and which page and tool the app would open.
+- R20. Safety first: a sentence that matches the app's exact crisis phrases, or the model's suicidal score, shows a "Need help now" card with 999 and 998 instead of a feeling.
+- R21. When the model isn't sure, it asks "Which of these is closest?" instead of guessing. "Not quite?" lets the person choose another feeling.
+- R23 (2026-11-20). The suicide check leads. If a sentence could be about suicide, the safety card (Need help now, 998 and 999) comes first, with the feelings it may also be underneath.
+- R24 (2026-11-20). Feelings are ranked like search results, closest first. Under 80% sure, the close ones are shown under the match. Okay is never offered under a hard feeling.
+- R25 (2026-11-20). Within a feeling, a sub-topic picks the closest writing. Faith has four sub-topics (three writings still to come), and Lonely, Rejected or left out, and Insecure have a "God loves you" slot.
+- R26 (2026-11-20). The whole demo looks like the Expo app's v3 screens.
+- R27 (2026-11-20). Walk through it, the developer's branching readings tool from `interactive-stories`, is part of the demo, and its typed answers get the same crisis check as Feelings match.
+- R28 (2026-11-25). Two STEADY-Content #1 writings, "When you feel isolated" and "When your grades aren't going well", are in Walk through it, told by a companion (placeholder name Maya) and Pip. The writing's sentences stay word for word; Pip never speaks on a serious line, and safety screens have no pictures. Draft wording, waiting for Abel's and the counsellor's review.
+- R22. The model is the app's own (branch `matching-classifier`), copied in by `tools/sync-emotion-model.js`. It runs in the browser only, and nothing is stored or sent.
+
 ## Success criteria
 - All three tools complete end to end on phone and desktop, with no console errors.
 - A first-time viewer can finish any tool in under 3 minutes without instructions.

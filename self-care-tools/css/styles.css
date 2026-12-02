@@ -316,3 +316,29 @@ textarea { min-height: 110px; }
 .heavy-line { background: var(--surface); border-left: 4px solid var(--primary); border-radius: var(--r-row); padding: 12px 16px; margin: 4px 0 12px; }
 .heavy-line p { margin: 0 0 4px; }
 .heavy-line a { font-weight: 500; }
+
+/* Walk through it: the companion and Pip (character paths). Lines appear one after another (delays set inline). */
+.talk-list { display: grid; gap: 12px; margin: 4px 0 18px; }
+.talk { display: flex; align-items: flex-end; gap: 10px; }
+.talk-face { width: 48px; height: 48px; border-radius: 50%; flex: none; object-fit: cover; background: var(--surface); box-shadow: 0 0 0 2px var(--surface); }
+.talk-bubble { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px 20px 20px 6px; padding: 12px 16px; font-size: 18px; line-height: 26px; max-width: 46ch; }
+.talk-name { display: block; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+.talk-pip .talk-bubble, .scene-pip .talk-bubble { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
+.talk-pip .talk-name, .scene-pip .talk-name { color: inherit; opacity: .8; }
+/* Scenes: Maya in full on the left with her bubbles; Pip on his branch on the right, bubbles pointing at him. */
+.scene { display: grid; gap: 6px; margin: 0 0 18px; }
+.scene-row { display: flex; align-items: center; gap: 10px; }
+.scene-bubbles { display: grid; gap: 10px; flex: 1; min-width: 0; }
+.scene-figure { display: block; height: auto; flex: none; } /* the drawings' paper is made transparent in img/characters */
+.scene-companion .scene-figure { width: 112px; }
+.scene-pip .scene-figure { width: 104px; }
+.scene-pip .scene-bubbles { justify-items: end; }
+.scene-pip .talk-bubble { border-radius: 20px 20px 6px 20px; }
+@media (min-width: 560px) { .scene-companion .scene-figure { width: 150px; } .scene-pip .scene-figure { width: 130px; } }
+.talk-in { animation: talk-in .55s ease-out both; }
+.talk-after { animation: talk-fade .35s ease-out both; }
+.pip-in { animation: pip-in .6s cubic-bezier(.3, 1.4, .5, 1) both; }
+@keyframes talk-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes talk-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pip-in { from { opacity: 0; transform: translate(28px, -22px) rotate(8deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .talk-in, .talk-after, .pip-in { animation: none !important; } }
