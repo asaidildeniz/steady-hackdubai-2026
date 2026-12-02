@@ -68,7 +68,12 @@
       "I'm dreading the test because I haven't studied",
       "I'm panicking because I don't know the material",
       "my exam is soon and I feel like I know nothing",
-      "I'm anxious about my interview tomorrow"
+      "I'm anxious about my interview tomorrow",
+      "having a panic attack before my presentation",
+      "my chest is tight and I'm panicking",
+      "panicked in the middle of class today",
+      "I get panic attacks in crowded places",
+      "heart racing out of nowhere in the lecture hall"
     ],
     "stressed": [
       "I have an exam tomorrow and I'm so stressed",
@@ -123,7 +128,13 @@
       "I'm behind on revision and the exam counts for half my grade",
       "I can't take this exam pressure",
       "I can't handle the pressure of my grades",
-      "I can't cope with exam stress"
+      "I can't cope with exam stress",
+      "assignment due tonight and I haven't started",
+      "deadline is in an hour and I'm nowhere near done",
+      "three deadlines this week and no time",
+      "submission closes at midnight and I'm stuck",
+      "my parents fight a lot and it's too much",
+      "can't focus because my family keeps fighting"
     ],
     "overwhelmed": [
       "there's just too much going on",
@@ -483,7 +494,14 @@
       "I'm on my own a lot",
       "I can't take being alone all the time",
       "I can't handle how lonely I am",
-      "I can't cope with being on my own"
+      "I can't cope with being on my own",
+      "I'm so homesick",
+      "missing my family back home so much",
+      "being far from home is so hard",
+      "homesickness is getting to me",
+      "no one to hang out with at uni",
+      "I have no one at uni",
+      "I have no mates to talk to"
     ],
     "rejected": [
       "my girlfriend broke up with me",
