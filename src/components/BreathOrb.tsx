@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { AccessibilityInfo, TurboModuleRegistry } from 'react-native';
+import { AccessibilityInfo, StyleSheet, TurboModuleRegistry, useWindowDimensions, View } from 'react-native';
+import { space } from '@/theme';
 import type { BreathPhase } from '@/content/types';
 import { Droplet } from './Droplet';
 import { LiquidOrb } from './LiquidOrb';
@@ -68,11 +69,29 @@ export function LivingDroplet({ size }: { size: number }) {
   return <Shader ambient motion="hold" seconds={1} step="ambient" size={size} />;
 }
 
-// A few of the Breathe fish drifting under soft light (How do you feel now…), echoing the exercise just done.
+// A few of the Breathe fish drifting under soft light (Welcome, Home, How do you feel now…), echoing the exercise.
+// The same size and place on every calm screen, right under the top row, so moving between screens the fish stay
+// where they were; they also carry on swimming from the same spot (LightSchool's shared clock).
 // The still droplet with reduce motion on; the living droplet where Skia can't run.
-export function LivingFish({ width, height, dropletSize }: { width: number; height: number; dropletSize: number }) {
+export const FISH_HEIGHT = 200;
+
+export function LivingFish({ dropletSize = 130 }: { dropletSize?: number }) {
   const still = useStill();
-  if (still) return <Droplet size={dropletSize} />;
-  if (!Light) return <LivingDroplet size={dropletSize} />;
-  return <Light ambient motion="hold" seconds={1} step="ambient" width={width} height={height} />;
+  const { width } = useWindowDimensions();
+  return (
+    <View style={[fishStyles.band, { height: FISH_HEIGHT }]}>
+      {still ? (
+        <Droplet size={dropletSize} />
+      ) : Light ? (
+        <Light ambient motion="hold" seconds={1} step="ambient" width={width} height={FISH_HEIGHT} />
+      ) : (
+        <LivingDroplet size={dropletSize} />
+      )}
+    </View>
+  );
 }
+
+// Edge to edge (the screen's side padding is space.screen), so the light runs off the screen.
+const fishStyles = StyleSheet.create({
+  band: { alignSelf: 'stretch', marginHorizontal: -space.screen, alignItems: 'center', justifyContent: 'center' },
+});

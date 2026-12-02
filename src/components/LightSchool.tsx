@@ -36,6 +36,9 @@ type Props = {
   height: number;
   // Calm screens (How do you feel now…): a few fish drift round on their own, no breath, soft light.
   ambient?: boolean;
+  // Breathe: the scene fills the whole screen behind the words, as in the team's design. The school swims
+  // in the upper part, and everything fades out above the words and controls so they stay easy to read.
+  full?: boolean;
 };
 
 // The same fixed seed as the design, so the school always looks the same.
@@ -112,11 +115,16 @@ function drawFish(
   lead: boolean,
   alpha: number,
   color: string,
+  rise: number, // how far the school has risen on hold, in points
+  climb: number, // 0 swimming round the loop, 1 heading straight up (hold)
 ) {
   'worklet';
-  const p = loopAt(u, fx, fy, frx, fry);
-  const q = loopAt(u + 0.005, fx, fy, frx, fry);
-  const heading = Math.atan2(q.y - p.y, q.x - p.x);
+  const p = loopAt(u, fx, fy - rise, frx, fry);
+  const q = loopAt(u + 0.005, fx, fy - rise, frx, fry);
+  const along = Math.atan2(q.y - p.y, q.x - p.x);
+  // On hold the fish turn to swim up: ease the heading towards straight up, the short way round.
+  const turn = Math.atan2(Math.sin(-Math.PI / 2 - along), Math.cos(-Math.PI / 2 - along));
+  const heading = along + turn * climb;
   const w = size * 0.34;
   const tail = wag * size * 0.24;
   const mid = wag * size * 0.06;
@@ -173,10 +181,11 @@ function drawFish(
 // The few fish for calm screens: every fourth of the school, so near and far ones both show.
 const FEW = SCHOOL.filter((_, i) => i % 4 === 1);
 
-export function LightSchool({ motion, seconds, step, paused, width, height, ambient }: Props) {
+export function LightSchool({ motion, seconds, step, paused, width, height, ambient, full }: Props) {
   const school = ambient ? FEW : SCHOOL;
   const breath = useSharedValue(0); // 0 breathed out, 1 breathed in
   const lift = useSharedValue(0); // rises on hold
+  const climb = useSharedValue(0); // the fish turn to swim up on hold
   const loop = useSharedValue(0); // where the school is on its loop, 0 → 1 over one breath
   const phase = useSharedValue<'idle' | BreathPhase['motion']>('idle');
   const swim = useSharedValue(0);
@@ -192,11 +201,14 @@ export function LightSchool({ motion, seconds, step, paused, width, height, ambi
       cancelAnimation(breath);
       cancelAnimation(lift);
       cancelAnimation(loop);
+      cancelAnimation(climb);
       phase.value = 'idle';
       return;
     }
     const t = { duration: seconds * 1000, easing: ease };
+    const turn = { duration: Math.min(700, seconds * 400), easing: ease }; // a quick, soft turn
     phase.value = motion;
+    climb.value = withTiming(motion === 'hold' ? 1 : 0, turn);
     if (motion === 'grow') {
       breath.value = 0;
       breath.value = withTiming(1, t);
@@ -206,21 +218,28 @@ export function LightSchool({ motion, seconds, step, paused, width, height, ambi
     } else if (motion === 'hold') {
       breath.value = 1;
       lift.value = withTiming(1, t);
-      loop.value = withTiming(0.58, t);
+      loop.value = withTiming(0.44, t); // barely round the loop: on hold the school rises instead
     } else {
       breath.value = withTiming(0, t);
       lift.value = withTiming(0, t);
       loop.value = withTiming(1, t);
     }
-  }, [motion, seconds, step, paused, ambient, breath, lift, loop, phase]);
+  }, [motion, seconds, step, paused, ambient, breath, lift, loop, climb, phase]);
 
   useFrameCallback((info) => {
+    if (ambient) {
+      // Calm screens: place and tail beat come from the frame clock, which every screen shares, so moving
+      // from one calm screen to the next the fish carry on from exactly where they were.
+      const t = info.timestamp / 1000;
+      loop.value = t * 0.035; // about half a minute round the loop, always forward
+      swim.value = t * WAG.idle[0];
+      return;
+    }
     const dt = Math.min(0.05, (info.timeSincePreviousFrame ?? 16) / 1000);
     const [f, a] = WAG[phase.value];
     wagFreq.value = lerp(wagFreq.value, f, 1 - Math.exp(-3.5 * dt));
     wagAmp.value = lerp(wagAmp.value, a, 1 - Math.exp(-3.5 * dt));
     swim.value += dt * wagFreq.value;
-    if (ambient) loop.value += dt * 0.035; // about half a minute round the loop, always forward
   });
 
   const picture = useDerivedValue(() => {
@@ -239,15 +258,17 @@ export function LightSchool({ motion, seconds, step, paused, width, height, ambi
 
         // Sunlight from the right.
         const beamX = W * 0.94;
-        const beamY = H * (0.4 - l * 0.1);
-        const beamR = Math.max(W, H) * lerp(0.46, 0.82, Math.max(b, l * 0.9));
+        const beamY = H * ((full ? 0.32 : 0.4) - l * 0.1);
+        // Full screen: a smaller, gentler patch, so the whole page doesn't turn yellow.
+        const beamR = Math.max(W, H) * lerp(full ? 0.34 : 0.46, full ? 0.6 : 0.82, Math.max(b, l * 0.9));
+        const glow = full ? 0.7 : 1;
         paint.setShader(
           Skia.Shader.MakeRadialGradient(
             vec(beamX, beamY),
             beamR,
             [
-              Skia.Color(`rgba(247, 202, 24, ${0.34 + b * 0.22 + l * 0.16})`),
-              Skia.Color(`rgba(247, 202, 24, ${0.12 + b * 0.1 + l * 0.08})`),
+              Skia.Color(`rgba(247, 202, 24, ${glow * (0.34 + b * 0.22 + l * 0.16)})`),
+              Skia.Color(`rgba(247, 202, 24, ${glow * (0.12 + b * 0.1 + l * 0.08)})`),
               Skia.Color('rgba(247, 202, 24, 0)'),
             ],
             [0, 0.45, 1],
@@ -267,9 +288,12 @@ export function LightSchool({ motion, seconds, step, paused, width, height, ambi
 
         // The loop: wider than tall here, so the school fits the screen.
         const cx = W * 0.48;
-        const cy = H * 0.5;
-        const rx = W * 0.25;
-        const ry = H * 0.24;
+        const cy = H * (full ? 0.4 : 0.5);
+        const rx = W * (full ? 0.27 : 0.25);
+        const ry = H * (full ? 0.11 : 0.24);
+        const spreadY = full ? H * 0.62 : ry / 0.14; // how far the school spreads up and down
+        const rise = l * H * (full ? 0.08 : 0.1); // on hold the school swims up, and sinks back as you breathe out
+        const up = climb.value;
         for (const f of school) {
           drawFish(
             canvas,
@@ -277,7 +301,7 @@ export function LightSchool({ motion, seconds, step, paused, width, height, ambi
             l,
             loop.value + f.uOffset + 1,
             cx + (f.offX * rx) / 0.25,
-            cy + (f.offY * ry) / 0.14,
+            cy + f.offY * spreadY,
             rx * f.rxScale,
             ry * f.ryScale,
             f.size * k * lerp(0.92, 1.08, b),
@@ -285,6 +309,8 @@ export function LightSchool({ motion, seconds, step, paused, width, height, ambi
             false,
             f.opacity,
             FISH_TONES[f.tone],
+            rise,
+            up,
           );
         }
         drawFish(
@@ -301,6 +327,8 @@ export function LightSchool({ motion, seconds, step, paused, width, height, ambi
           true,
           1,
           '',
+          rise,
+          up,
         );
 
         // Soften the top and bottom edges, so the light never ends in a hard line.
@@ -310,8 +338,10 @@ export function LightSchool({ motion, seconds, step, paused, width, height, ambi
           Skia.Shader.MakeLinearGradient(
             vec(0, 0),
             vec(0, H),
-            [Skia.Color('rgba(0,0,0,0)'), Skia.Color('black'), Skia.Color('black'), Skia.Color('rgba(0,0,0,0)')],
-            [0, 0.16, 0.84, 1],
+            full
+              ? [Skia.Color('black'), Skia.Color('black'), Skia.Color('rgba(0,0,0,0)')]
+              : [Skia.Color('rgba(0,0,0,0)'), Skia.Color('black'), Skia.Color('black'), Skia.Color('rgba(0,0,0,0)')],
+            full ? [0, 0.58, 0.74] : [0, 0.16, 0.84, 1],
             TileMode.Clamp,
           ),
         );

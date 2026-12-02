@@ -1,11 +1,11 @@
 import { router, useFocusEffect } from 'expo-router';
 import { type ComponentRef, useCallback, useEffect, useRef } from 'react';
-import { AccessibilityInfo, findNodeHandle, Platform, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, findNodeHandle, Platform, StyleSheet, Text } from 'react-native';
 import { BigButton } from '@/components/BigButton';
 import { LivingFish } from '@/components/BreathOrb';
 import { Screen } from '@/components/Screen';
 import { content, type FinishedOption } from '@/content/types';
-import { colors, space, text } from '@/theme';
+import { colors, text } from '@/theme';
 
 // Routing lives in each option's `next` in content.json; anything unexpected goes to a person, the safe side.
 const go = (next: FinishedOption['next']) =>
@@ -14,7 +14,6 @@ const go = (next: FinishedOption['next']) =>
 // S7. The answer is not saved anywhere.
 export default function Finished() {
   const c = content.finished;
-  const { width } = useWindowDimensions();
   const question = useRef<ComponentRef<typeof Text>>(null);
   const answered = useRef(false); // the first answer wins; a fast second tap does nothing
   const options = c.options.filter((o) => o.label?.trim()); // content.json is hand-edited
@@ -56,9 +55,7 @@ export default function Finished() {
         />
       ))}
     >
-      <View style={styles.hero}>
-        <LivingFish width={width} height={260} dropletSize={130} />
-      </View>
+      <LivingFish />
       <Text ref={question} accessibilityRole="header" style={[text.heading, styles.center]}>
         {c.prompt}
       </Text>
@@ -69,7 +66,6 @@ export default function Finished() {
 
 const styles = StyleSheet.create({
   // Edge to edge, so the light runs off the screen rather than ending in a line.
-  hero: { alignItems: 'center', marginHorizontal: -space.screen, paddingTop: space.screen, paddingBottom: space.gap / 2 },
   center: { textAlign: 'center' },
   soft: { color: colors.muted },
 });

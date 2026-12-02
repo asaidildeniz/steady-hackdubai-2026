@@ -7,11 +7,10 @@ import {
   Platform,
   StyleSheet,
   Text,
-  useWindowDimensions,
   View,
 } from 'react-native';
 import { BigButton } from '@/components/BigButton';
-import { Chip, LogoRow } from '@/components/Bits';
+import { Chip } from '@/components/Bits';
 import { LivingFish } from '@/components/BreathOrb';
 import { Screen } from '@/components/Screen';
 import { content } from '@/content/types';
@@ -21,7 +20,6 @@ import { colors, space, text } from '@/theme';
 // S1, two steps on one route. replace (never push) so the back gesture cannot return to the age gate.
 export default function Welcome() {
   const c = content.welcome;
-  const { width } = useWindowDimensions();
   const [askAge, setAskAge] = useState(false);
   const heading = useRef<ComponentRef<typeof Text>>(null);
   const stepChanged = useRef(false);
@@ -67,11 +65,8 @@ export default function Welcome() {
 
   if (!askAge) {
     return (
-      <Screen calm actions={<BigButton label={c.continue} onPress={() => setAskAge(true)} />}>
-        <LogoRow />
-        <View style={styles.hero}>
-          <LivingFish width={width} height={240} dropletSize={190} />
-        </View>
+      <Screen calm logo actions={<BigButton label={c.continue} onPress={() => setAskAge(true)} />}>
+        <LivingFish dropletSize={190} />
         <Text ref={heading} accessibilityRole="header" style={[text.heading, styles.center]}>
           {c.title}
         </Text>
@@ -98,9 +93,7 @@ export default function Welcome() {
         </>
       }
     >
-      <View style={styles.hero}>
-        <LivingFish width={width} height={160} dropletSize={110} />
-      </View>
+      <LivingFish dropletSize={110} />
       <View style={styles.tagRow}>
         <Chip label={c.ageTag} />
       </View>
@@ -114,7 +107,6 @@ export default function Welcome() {
 }
 
 const styles = StyleSheet.create({
-  hero: { alignItems: 'center', marginHorizontal: -space.screen, paddingVertical: space.gap },
   center: { textAlign: 'center' },
   soft: { color: colors.muted },
   notes: { gap: space.gap / 4, marginTop: space.gap / 2 },

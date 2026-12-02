@@ -29,7 +29,7 @@ export default function Breathing() {
   const [restarts, setRestarts] = useState(0);
   const [choosing, setChoosing] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
-  const { width, fontScale } = useWindowDimensions();
+  const { width, height, fontScale } = useWindowDimensions();
   const pattern = safePhases(phases); // the steps of one breath, with the seconds actually used
   const step = stepAt(phases, cycles, elapsed);
   const done = step === null;
@@ -105,6 +105,8 @@ export default function Breathing() {
 
   // Smaller on narrow phones and at large text, so the words still fit above the controls.
   const size = Math.min(260, width * 0.66) * (fontScale > 1.3 ? 0.7 : 1);
+  // The team's Light design fills the whole screen, so the fish have room; the words sit over its calm lower part.
+  const Scene = step && !reduceMotion ? Light : null;
   const option = (m: number) => c.lengthOption.replace('{n}', String(m));
 
   return (
@@ -113,6 +115,21 @@ export default function Breathing() {
       back
       title={c.title}
       pinActions
+      scene={
+        Scene && step
+          ? (area) => (
+              <Scene
+                full
+                motion={step.phase.motion}
+                seconds={step.phase.seconds}
+                step={`${step.index}-${restarts}`}
+                paused={!running}
+                width={area.width}
+                height={area.height}
+              />
+            )
+          : undefined
+      }
       actions={
         <View style={styles.bottom}>
           {choosing && (
@@ -145,18 +162,9 @@ export default function Breathing() {
         <View style={styles.exercise}>
           {reduceMotion ? (
             <Droplet size={size * 0.7} />
-          ) : Light ? (
-            // Edge to edge, so the sunlight runs off the screen rather than ending in a line.
-            <View style={styles.bleed}>
-              <Light
-                motion={step.phase.motion}
-                seconds={step.phase.seconds}
-                step={`${step.index}-${restarts}`}
-                paused={!running}
-                width={width}
-                height={size * 1.18 + 56} // the slim step meter below leaves this room
-              />
-            </View>
+          ) : Scene ? (
+            // The Light scene is the screen's background (see Screen's scene); this keeps its upper part clear.
+            <View style={[styles.sky, { minHeight: height * 0.3 }]} />
           ) : (
             <BreathOrb
               motion={step.phase.motion}
@@ -207,7 +215,7 @@ function RoundButton({ icon, label, hint, onPress, main }: RoundProps) {
 
 const styles = StyleSheet.create({
   exercise: { alignItems: 'center', gap: space.gap, paddingTop: space.screen, flexGrow: 1 },
-  bleed: { marginHorizontal: -space.screen },
+  sky: { flexGrow: 1, alignSelf: 'stretch' },
   centred: { textAlign: 'center' },
   soft: { color: colors.muted },
   bottom: { gap: space.gap },
