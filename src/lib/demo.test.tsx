@@ -84,11 +84,13 @@ describe('demo mode', () => {
     expect(await AsyncStorage.getAllKeys()).toEqual(['steady.welcomeSeen']);
   });
 
-  test('breathing reaches Finished in under 10 seconds', async () => {
+  test('breathing lasts about 15 seconds, then reaches Finished', async () => {
     jest.useFakeTimers();
     jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(false);
     await render(<Breathing />);
-    await act(async () => jest.advanceTimersByTime(9_000));
+    await act(async () => jest.advanceTimersByTime(13_000));
+    expect(router.replace).not.toHaveBeenCalledWith('/finished');
+    await act(async () => jest.advanceTimersByTime(5_000));
     expect(router.replace).toHaveBeenCalledWith('/finished');
   });
 

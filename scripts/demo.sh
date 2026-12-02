@@ -9,11 +9,15 @@
 #   ./scripts/demo.sh exam | lonely | faith | homesick | overwhelmed | grateful    a ready sentence
 #   ./scripts/demo.sh story <id> [read|walk]  opens a story: worry, down, faith, lonely, grades
 #   ./scripts/demo.sh stories                 the list of stories
+#   ./scripts/demo.sh story-start             in a walk-through: taps "Let's start"
+#   ./scripts/demo.sh story-exams             in the worry walk-through: taps "Studies or exams"
+#   ./scripts/demo.sh find-people             on Find someone: picks Anxious and taps Find people
 #   ./scripts/demo.sh breathe | untangle      opens Breathe or Untangle
 #   ./scripts/demo.sh unsafe                  taps "I don't feel safe right now" on Home
 #   ./scripts/demo.sh crisis                  types a crisis phrase: Need help now opens (demo never dials)
 #   ./scripts/demo.sh needhelp | talk         opens Need help now, or Talk to someone
 #   ./scripts/demo.sh helpers                 opens Find someone (pastors and counsellors)
+#   ./scripts/demo.sh call                    Talk to someone: taps Call on Example pastor (opens the dialer, never dials)
 set -euo pipefail
 
 APP=com.steady.hackdubai
@@ -117,11 +121,16 @@ case "${1:-list}" in
   exam | lonely | faith | homesick | overwhelmed | grateful | crisis) say "$(sentence "$1")" ;;
   story) story "${2:-}" "${3:-}" ;;
   stories) open_screen stories ;;
+  story-start) tap "Let's start" 15 scroll ;;
+  story-exams) tap 'Studies or exams' 15 scroll ;;
+  find-people) tap 'Anxious' 6 scroll; tap 'Find people' 6 scroll ;;
   breathe) open_screen breathing ;;
   untangle) open_screen untangle ;;
   unsafe) home; tap 'I don' 6 scroll ;;
   needhelp) open_screen need-help ;;
   talk) open_screen talk-to-someone ;;
   helpers) open_screen find-helper ;;
+  call) open_screen talk-to-someone; tap 'Call Example pastor' 8 scroll
+    xy=$(wait_for 'Just once' 3 2>/dev/null) && adb shell input tap $xy || true ;; # Android may ask which app; the dial pad opens, nothing is dialled
   *) echo "Unknown scene: $1" >&2; "$0" list; exit 1 ;;
 esac

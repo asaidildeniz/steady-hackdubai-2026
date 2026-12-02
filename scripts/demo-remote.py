@@ -20,6 +20,20 @@ DEMO = HERE / "demo.sh"
 PORT = 8765
 busy = threading.Lock()  # one scene at a time, so two taps never fight on the phone
 
+# The whole demo in order, as in the script (slide 8): press Next, or the step's number.
+FLOW = [
+    ("Home", ["home"], "Check in"),
+    ("Exam worry", ["exam"], "types it, Find what helps"),
+    ("Breathe", ["breathe"], "breathe with the fish"),
+    ("Worry story", ["story", "worry", "walk"], "Maya & Pip, walk through"),
+    ("Let's start", ["story-start"], "in the story"),
+    ("Studies or exams", ["story-exams"], "in the story"),
+    ("Find someone", ["helpers"], "pastors and counsellors"),
+    ("Find people", ["find-people"], "picks Anxious, shows times"),
+    ("Call a pastor", ["call"], "opens the phone's dialer"),
+    ("Need help now", ["needhelp"], "optional; never dials in demo"),
+]
+
 # (section, [(button label, demo.sh arguments, small hint)])
 SCENES = [
     ("Start", [
@@ -51,7 +65,7 @@ SCENES = [
         ("Need help now", ["needhelp"], "never dials in demo"),
     ]),
 ]
-ALLOWED = {tuple(args) for _, items in SCENES for _, args, _ in items}
+ALLOWED = {tuple(args) for _, items in SCENES for _, args, _ in items} | {tuple(args) for _, args, _ in FLOW}
 
 PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>YOUiKI demo remote</title>
@@ -68,9 +82,20 @@ button b{display:block;font-weight:600}button small{color:var(--muted)}
 button:hover{border-color:var(--teal)}button:disabled{opacity:.5;cursor:wait}
 .say{display:flex;gap:10px;margin-top:8px}.say input{flex:1;font:inherit;padding:12px 14px;border-radius:16px;border:1px solid var(--line)}
 .say button{min-height:auto;background:var(--teal);color:#fff;border:0;text-align:center}
+.flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flow button{position:relative;padding-left:52px}.flow button i{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--chip);font-style:normal;font-weight:700;display:grid;place-items:center}
+.flow button.done{opacity:.6}.flow button.cur{border:2px solid var(--teal)}.flow button.cur i{background:#FFCC00}
+.next{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.next #nextBtn{flex:1;min-width:260px;background:var(--teal);color:#fff;border:0;font-size:22px;text-align:center;min-height:76px}
+.next .small{min-height:76px;text-align:center}
+.keys{color:var(--muted);font-size:14px;margin:6px 0 0}
 #status{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);padding:12px 16px;font-size:14px;white-space:pre-wrap;max-height:30vh;overflow:auto}
 </style></head><body><main>
 <div class="top"><h1>YOUiKI demo remote</h1><span id="phone">Checking the phone…</span></div>
+<h2>Demo flow</h2>
+<div class="next"><button class="small" onclick="back()" title="Back one step (no tap on the phone)">◀ Back</button><button id="nextBtn" onclick="next()">Start: 1 · Home</button><button class="small" onclick="restart()">Restart</button></div>
+<div class="flow">__FLOW__</div>
+<p class="keys">Keys: Space or → runs the next step · ← goes back a step · 1–9 and 0 (for 10) run that step.</p>
 <h2>Type your own</h2>
 <form class="say" onsubmit="say(event)"><input id="text" placeholder="Type a sentence for Check in…" maxlength="200" autocomplete="off"><button>Send to phone</button></form>
 __SECTIONS__
@@ -78,16 +103,43 @@ __SECTIONS__
 <script>
 const status = document.getElementById('status');
 async function run(args, label){
+  let ok = false;
   document.querySelectorAll('button').forEach(b=>b.disabled=true);
   status.textContent = 'Running: ' + label + ' …';
   try{
     const r = await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({args})});
     const j = await r.json();
     status.textContent = (j.ok ? 'Done: ' : 'Didn\\'t work: ') + label + (j.output ? '\\n' + j.output : '');
+    ok = j.ok;
   }catch(e){ status.textContent = 'The remote stopped. Start it again.'; }
   document.querySelectorAll('button').forEach(b=>b.disabled=false);
   phone();
+  return ok;
 }
+const FLOW = __FLOWJSON__;
+let step = 0;
+function draw(){
+  document.querySelectorAll('.flow button').forEach((b,i)=>{ b.classList.toggle('done', i<step); b.classList.toggle('cur', i===step); });
+  const n = document.getElementById('nextBtn');
+  n.textContent = step < FLOW.length ? (step ? 'Next: ' : 'Start: ') + (step+1) + ' · ' + FLOW[step][0] : 'Done. Restart for another run';
+}
+async function go(i){
+  if (i<0 || i>=FLOW.length || document.getElementById('nextBtn').disabled) return;
+  step = i; draw();
+  const ok = await run(FLOW[i][1], (i+1) + ' · ' + FLOW[i][0]);
+  if (ok) step = i+1;
+  draw();
+}
+function next(){ go(step); }
+function back(){ if (step>0){ step--; draw(); } }
+function restart(){ step = 0; draw(); }
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === ' ' || e.key === 'ArrowRight'){ e.preventDefault(); next(); }
+  else if (e.key === 'ArrowLeft'){ back(); }
+  else if (/^[0-9]$/.test(e.key)){ const n = e.key === '0' ? 10 : +e.key; if (n <= FLOW.length) go(n - 1); }
+});
+draw();
 function say(e){ e.preventDefault(); const t=document.getElementById('text').value.trim(); if(t) run(['say',t],'“'+t+'”'); }
 async function phone(){
   try{ const j = await (await fetch('/phone')).json(); const p=document.getElementById('phone');
@@ -106,7 +158,12 @@ def page():
             for label, args, hint in items
         )
         parts.append(f"<h2>{html.escape(section)}</h2><div class='grid'>{buttons}</div>")
-    return PAGE.replace("__SECTIONS__", "".join(parts))
+    flow = "".join(
+        f'<button onclick="go({i})"><i>{i + 1}</i><b>{html.escape(label)}</b><small>{html.escape(hint)}</small></button>'
+        for i, (label, args, hint) in enumerate(FLOW)
+    )
+    flow_json = json.dumps([[label, args] for label, args, _ in FLOW]).replace("</", "<\\/")
+    return PAGE.replace("__SECTIONS__", "".join(parts)).replace("__FLOW__", flow).replace("__FLOWJSON__", flow_json)
 
 
 def phone_connected():

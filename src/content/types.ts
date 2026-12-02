@@ -373,6 +373,7 @@ export type Content = {
     jumpHeading: string;
     screens: { label: string; route: DemoRoute }[];
     breathingSeconds: number[];
+    breathingCycles?: number;
     callNote: string;
     testNumber: string; // "{number}" is the demo contact's obviously fake test number
     modelCheck: {

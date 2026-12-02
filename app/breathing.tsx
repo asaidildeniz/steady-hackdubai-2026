@@ -20,9 +20,9 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
 export default function Breathing() {
   useKeepAwake(undefined, { suppressDeactivateWarnings: true }); // only while this screen is open; a browser may refuse the lock
   const c = content.breathing;
-  const { phases, short } = breathingTiming(); // shortened only in demo mode
+  const { phases, short, cycles: demoCycles } = breathingTiming(); // shortened only in demo mode
   const [minutes, setMinutes] = useState<number | null>(short ? null : c.defaultMinutes);
-  const [cycles, setCycles] = useState(() => (short ? 1 : cyclesFor(phases, c.defaultMinutes)));
+  const [cycles, setCycles] = useState(() => (short ? demoCycles : cyclesFor(phases, c.defaultMinutes)));
   const [elapsed, setElapsed] = useState(0);
   const [paused, setPaused] = useState(false); // the Pause button
   const [away, setAway] = useState(false); // the phone is locked or the app is in the background

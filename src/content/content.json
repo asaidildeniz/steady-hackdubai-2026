@@ -1154,8 +1154,9 @@
     "breathingSeconds": [
       2,
       1,
-      3
+      2
     ],
+    "breathingCycles": 3,
     "callNote": "Demo: in the real app, this opens your phone's call or message app.",
     "contacts": [
       {

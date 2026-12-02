@@ -4,12 +4,13 @@ import { type Contact, content } from '@/content/types';
 // An object, so tests can switch it on.
 export const demo = { on: process.env.EXPO_PUBLIC_DEMO === '1' };
 
-// The same breathing steps and words, one short round, so a live demo reaches Finished quickly.
+// The same breathing steps and words, a few short rounds (about 15 seconds), so a live demo reaches Finished quickly.
 export function breathingTiming() {
   const { phases } = content.breathing;
-  if (!demo.on) return { phases, short: false };
+  if (!demo.on) return { phases, short: false, cycles: 0 };
   const seconds = content.demo.breathingSeconds;
-  return { phases: phases.map((p, i) => ({ ...p, seconds: seconds[i] ?? p.seconds })), short: true };
+  const cycles = content.demo.breathingCycles ?? 1;
+  return { phases: phases.map((p, i) => ({ ...p, seconds: seconds[i] ?? p.seconds })), short: true, cycles };
 }
 
 // The example contacts. A private number in .env.local (EXPO_PUBLIC_DEMO_PHONE, never committed, from someone
