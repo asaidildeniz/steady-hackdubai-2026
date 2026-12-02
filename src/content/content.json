@@ -49,7 +49,8 @@
     "DRAFT for reviewer (11 Nov 2026, checklist 04): Arabic crisis phrases were added (Modern Standard Arabic and Gulf): أريد أن أموت، أبي أموت، أبغى أموت، انتحار، الانتحار، انتحر، أقتل نفسي، بقتل نفسي، أنهي حياتي، لا أريد أن أعيش، ما أبي أعيش، أؤذي نفسي. They are stored without hamza or vowel marks because the check ignores them. A native Arabic speaker and Renji must check them and add phrases students really use. Arabic must match exactly: no typo tolerance, because a near-miss could turn الامتحان (the exam) into الانتحار.",
     "DRAFT for reviewer (11 Nov 2026, checklist 04): a quiet “Need help now” link (common.needHelpLink) now sits at the top of every screen except Need help now itself and the presenter’s Demo screen.",
     "The demo’s tappable example contact shows the test number +971 00 000 0000 (demo.testNumber). 00 is not a UAE prefix, so it can never reach anyone, and in demo mode Call shows a note instead of dialling. Emergency numbers never dial in demo mode either.",
-    "DRAFT for reviewer (11 Nov 2026): on Need help now, Ambulance (998) now comes before Police (999), because a student on this screen is most likely at risk of hurting themselves. Each number has a short “when to call” line (needHelp.emergencyNumbers[].when) so nobody has to work out which service they need. The numbers are shown as red call buttons; nothing else on the screen is red."
+    "DRAFT for reviewer (11 Nov 2026): on Need help now, Ambulance (998) now comes before Police (999), because a student on this screen is most likely at risk of hurting themselves. Each number has a short “when to call” line (needHelp.emergencyNumbers[].when) so nobody has to work out which service they need. The numbers are shown as red call buttons; nothing else on the screen is red.",
+    "DRAFT for reviewer (2 Dec 2026): the app is renamed YOUiKI (‘You’ plus ‘iki’, Japanese for breath) for the final presentation. Every “Steady” students read now says “YOUiKI”, and the Welcome heading is the brand line “Take a breath. Be you.” The name and line come from the team’s brand sheet; please check they read well to students."
   ],
   "common": {
     "back": "Back",
@@ -57,25 +58,25 @@
     "needHelpLinkHint": "Emergency numbers and people you can call"
   },
   "home": {
-    "title": "Steady"
+    "title": "YOUiKI"
   },
   "welcome": {
-    "title": "A calm place to catch your breath",
+    "title": "Draft: take a breath. Be you.",
     "body": "Draft: breathe, untangle your thoughts, or reach out. No account needed.",
-    "basis": "Draft: Steady’s encouragement comes from Christian values, and it is for everyone.",
-    "notEmergency": "Steady is not emergency care.",
+    "basis": "Draft: YOUiKI’s encouragement comes from Christian values, and it is for everyone.",
+    "notEmergency": "YOUiKI is not emergency care.",
     "continue": "Continue",
     "ageQuestion": "How old are you?",
     "adult": "I’m 18 or older",
     "underAge": "I’m under 18",
     "inDanger": "Draft: if you are in danger, contact local emergency services.",
-    "answerStays": "Draft: we don’t keep your answer. Steady only remembers that you’ve been here before.",
+    "answerStays": "Draft: we don’t keep your answer. YOUiKI only remembers that you’ve been here before.",
     "back": "Back",
     "ageTag": "Before we begin",
-    "ageBody": "Draft: steady is made for adults, so we ask once. No name, no account."
+    "ageBody": "Draft: YOUiKI is made for adults, so we ask once. No name, no account."
   },
   "adultsOnly": {
-    "message": "Steady is for adults",
+    "message": "YOUiKI is for adults",
     "whereToGetHelp": "Draft: if you’re younger, you’re not in trouble, and you don’t have to carry things alone.",
     "cardTitle": "Who to talk to",
     "inDanger": "Draft: a parent, carer, teacher or school counsellor. If you’re in danger, contact your local emergency number or a youth helpline in your country.",
@@ -83,7 +84,7 @@
   },
   "checkIn": {
     "prompt": "How are you feeling right now?",
-    "feelingsHint": "Draft: say it in your own words. Steady will find a gentle next step.",
+    "feelingsHint": "Draft: say it in your own words. YOUiKI will find a gentle next step.",
     "typeLabel": "How you are feeling, in your own words",
     "typePlaceholder": "I’m feeling…",
     "typeNote": "Draft: you can also use your keyboard’s microphone to speak. Nothing you type is saved or sent.",
@@ -1321,7 +1322,7 @@
     },
     "needs": {
       "heading": "What would help right now?",
-      "body": "Draft: even starting a message can feel hard. Pick one, and Steady will help with the words.",
+      "body": "Draft: even starting a message can feel hard. Pick one, and YOUiKI will help with the words.",
       "options": [
         {
           "id": "listen",
@@ -1385,7 +1386,7 @@
       "help": "Draft: if you feel like this a lot, or it’s starting to feel like too much, a pastor or counsellor can listen.",
       "talk": "Arrange a time to talk",
       "back": "Choose something else",
-      "note": "Nothing you write here is saved. Steady never sends it for you."
+      "note": "Nothing you write here is saved. YOUiKI never sends it for you."
     }
   },
   "classifier": {

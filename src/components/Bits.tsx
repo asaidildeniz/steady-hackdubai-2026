@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@/components/Icon';
 import { content } from '@/content/types';
 import { colors, fonts, radius, space, text, type } from '@/theme';
@@ -43,10 +43,13 @@ export function BackButton({ onPress = () => router.back() }: { onPress?: () => 
   );
 }
 
+// The YOUiKI wordmark (rebrand, 2 Dec 2026), bundled so it shows offline. Screen readers hear the name.
+const wordmark = require('../../assets/images/youiki-wordmark.png');
+
 export function LogoRow() {
   return (
-    <View style={styles.logo} accessibilityRole="header">
-      <Text style={styles.logoText}>{content.home.title}</Text>
+    <View style={styles.logo} accessible accessibilityRole="header" accessibilityLabel={content.home.title}>
+      <Image source={wordmark} style={styles.wordmark} resizeMode="contain" accessibilityIgnoresInvertColors />
     </View>
   );
 }
@@ -90,5 +93,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   logo: { flexDirection: 'row', alignItems: 'center', gap: space.gap / 2 + 4 },
-  logoText: { fontSize: type.title - 2, fontFamily: fonts.bold, color: colors.text },
+  wordmark: { height: 30, width: 112 }, // the PNG is 448 x 120
 });

@@ -1,4 +1,4 @@
-// "Steady — App Screens v3": warm off-white, sage and teal, with a soft card colour per tool.
+// YOUiKI (rebrand, 2 Dec 2026) on the v3 screens: warm off-white, sage, and the brand's deep teal and warm yellow.
 // DM Sans is bundled with the app (assets/fonts, Open Font License), so nothing is downloaded.
 export const colors = {
   background: '#F8F4EE', // warm off-white
@@ -6,7 +6,7 @@ export const colors = {
   surface: '#FFFFFF',
   text: '#2B3A34', // deep green-grey
   muted: '#55635C', // 5.9:1 on the background
-  primary: '#3E6E6A', // teal: main buttons and Start, always with white text (5.6:1)
+  primary: '#005C5C', // YOUiKI deep teal: main buttons and Start, always with white text (7.8:1)
   onPrimary: '#FFFFFF',
   line: '#E2DED6', // outline of white buttons
   chip: '#DCE7DE', // sage chips and the Breathe card
@@ -19,13 +19,15 @@ export const colors = {
   disabled: '#E6E2D9',
   disabledText: '#7C847F',
   // Kept for screens not yet redrawn: the safety screen and demo tools use them.
-  accent: '#3E6E6A',
+  accent: '#005C5C',
   calm: '#A9C4CC',
   needHelp: '#2B3A34',
   needHelpText: '#F8F4EE',
   // Only the emergency call buttons are red (option D, 11 Nov): a deep brick, so it stands out without shouting.
   emergency: '#B23A2B', // white text on it is 5.9:1
   onEmergency: '#FFFFFF',
+  // YOUiKI warm yellow: the dot over the i. An accent only, never behind white text; dark text on it is 7.8:1.
+  brandYellow: '#FCCC00',
 };
 
 export const fonts = {
