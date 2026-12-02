@@ -47,11 +47,14 @@ beforeEach(() => AsyncStorage.clear());
 afterEach(() => jest.clearAllMocks());
 
 describe("Abel's check-in", () => {
-  test.each(c.chips.map((chip) => [chip.label, chip.feeling]))('tapping the "%s" chip opens its results', async (label, id) => {
-    await render(<CheckIn />);
-    await fireEvent.press(button(label));
-    expect(router.push).toHaveBeenCalledWith(results(id));
-  });
+  test.each(c.chips.map((chip) => [chip.label, chip.feeling]))(
+    'tapping the "%s" chip opens its results',
+    async (label, id) => {
+      await render(<CheckIn />);
+      await fireEvent.press(button(label));
+      expect(router.push).toHaveBeenCalledWith(results(id));
+    },
+  );
 
   test('"I don\'t feel safe right now" always opens Need help now', async () => {
     await render(<CheckIn />);
@@ -178,7 +181,7 @@ describe('feeling pages', () => {
   const show = (f = '', t = '', n = '') => jest.mocked(useLocalSearchParams).mockReturnValue({ f, t, n });
   const group = (id: string) => fp.groups.find((g) => g.id === id)!;
 
-  test('every one of Abel\'s feelings opens exactly one page', () => {
+  test("every one of Abel's feelings opens exactly one page", () => {
     for (const f of content.taxonomy.feelings) {
       expect(fp.groups.filter((g) => g.feelings.includes(f.id))).toHaveLength(1);
     }
@@ -206,7 +209,30 @@ describe('feeling pages', () => {
     expect(screen.getByText(group(id).heading)).toBeOnTheScreen();
   });
 
-  test('a good feeling mixed with a hard one opens the hard one\'s page', async () => {
+  // Abel (2 Dec): a feeling with nothing written yet says so kindly, instead of leaving a gap.
+  test('a feeling with no writing says it is coming soon, using what the classifier heard', async () => {
+    const angry = category('angry');
+    jest.mocked(useLocalSearchParams).mockReturnValue({ f: angry.feelings.join(','), t: '', n: '', c: 'angry' });
+    await render(<Results />);
+    expect(screen.getByText(fp.noWriting.replace('{label}', angry.soundsLike))).toBeOnTheScreen();
+  });
+
+  test('a feeling with writing shows it and no coming-soon line', async () => {
+    show('anxious');
+    await render(<Results />);
+    expect(screen.queryByText(new RegExp(fp.noWritingGeneral.slice(0, 20)))).toBeNull();
+    expect(screen.queryByText(new RegExp(fp.noWriting.split('{label}')[1].slice(0, 20)))).toBeNull();
+  });
+
+  test.each(['grieving', 'guilty'])('%s now has its own writing', async (feeling) => {
+    show(feeling);
+    await render(<Results />);
+    const writing = content.library.find((i) => i.type === 'reading' && i.tags.feelings.includes(feeling));
+    expect(writing).toBeDefined();
+    expect(screen.getByText(writing!.title)).toBeOnTheScreen();
+  });
+
+  test("a good feeling mixed with a hard one opens the hard one's page", async () => {
     show('stressed,grateful');
     await render(<Results />);
     expect(screen.getByText(group('overwhelmed').heading)).toBeOnTheScreen();
@@ -251,7 +277,9 @@ describe('feeling pages', () => {
   });
 
   test('a match that is not sure shows the other close feelings, closest first, and one tap switches', async () => {
-    jest.mocked(useLocalSearchParams).mockReturnValue({ f: 'anxious', t: '', n: '', c: 'anxious', r: 'stressed,overwhelmed' });
+    jest
+      .mocked(useLocalSearchParams)
+      .mockReturnValue({ f: 'anxious', t: '', n: '', c: 'anxious', r: 'stressed,overwhelmed' });
     await render(<Results />);
     const cl = content.classifier;
     expect(screen.getByText(cl.alsoClose)).toBeOnTheScreen();

@@ -11,7 +11,7 @@ import {
   vec,
 } from '@shopify/react-native-skia';
 import { useEffect } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import {
   cancelAnimation,
   Easing,
@@ -39,6 +39,8 @@ type Props = {
   // Breathe: the scene fills the whole screen behind the words, as in the team's design. The school swims
   // in the upper part, and everything fades out above the words and controls so they stay easy to read.
   full?: boolean;
+  // Calm screens: called when the golden fish itself is tapped (hidden helper sign-in on Check in).
+  onGoldTap?: () => void;
 };
 
 // The same fixed seed as the design, so the school always looks the same.
@@ -181,7 +183,7 @@ function drawFish(
 // The few fish for calm screens: every fourth of the school, so near and far ones both show.
 const FEW = SCHOOL.filter((_, i) => i % 4 === 1);
 
-export function LightSchool({ motion, seconds, step, paused, width, height, ambient, full }: Props) {
+export function LightSchool({ motion, seconds, step, paused, width, height, ambient, full, onGoldTap }: Props) {
   const school = ambient ? FEW : SCHOOL;
   const breath = useSharedValue(0); // 0 breathed out, 1 breathed in
   const lift = useSharedValue(0); // rises on hold
@@ -352,16 +354,31 @@ export function LightSchool({ motion, seconds, step, paused, width, height, ambi
     );
   });
 
+  const canvas = (
+    <Canvas style={{ width, height }}>
+      <Picture picture={picture} />
+    </Canvas>
+  );
+  const box = { testID: 'breathing-circle', accessible: false, style: { width, height } } as const;
+  if (!onGoldTap || !ambient) {
+    return (
+      <View {...box} importantForAccessibility="no-hide-descendants">
+        {canvas}
+      </View>
+    );
+  }
+  // Same loop as the picture above (calm screens: no rise, not full screen); a finger-sized circle round the fish.
+  const tapped = (x: number, y: number) => {
+    const p = loopAt(loop.value, width * 0.48, height * 0.5, width * 0.25, height * 0.24);
+    if (Math.hypot(x - p.x, y - p.y) < 44) onGoldTap();
+  };
   return (
-    <View
-      testID="breathing-circle"
-      accessible={false}
+    <Pressable
+      {...box}
       importantForAccessibility="no-hide-descendants"
-      style={{ width, height }}
+      onPress={(e) => tapped(e.nativeEvent.locationX, e.nativeEvent.locationY)}
     >
-      <Canvas style={{ width, height }}>
-        <Picture picture={picture} />
-      </Canvas>
-    </View>
+      {canvas}
+    </Pressable>
   );
 }

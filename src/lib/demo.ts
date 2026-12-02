@@ -19,6 +19,11 @@ export function demoContacts(): (Contact & { tappable?: boolean })[] {
   return content.demo.contacts.map((c) => (c.tappable && phone ? { ...c, phone, verified: true, tappable: false } : c));
 }
 
+// People who have signed up for matching (Find someone for me). Only the demo examples have a profile for now.
+export function matchable(): Contact[] {
+  return (demo.on ? demoContacts() : (content.talkToSomeone.contacts ?? [])).filter((p) => !!p.match);
+}
+
 // Demo mode shows the wording as meant, without the "Draft:" label the reviewer still needs.
 // content.json and a normal start keep every label.
 export function dropDraftLabels(node: Record<string, unknown> | unknown[]) {

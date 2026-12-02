@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@/components/Icon';
 import { content } from '@/content/types';
+import { helperLogoTap } from '@/lib/secretTaps';
 import { colors, fonts, radius, space, text, type } from '@/theme';
 
 // Small shared pieces from the v3 screens.
@@ -46,11 +47,19 @@ export function BackButton({ onPress = () => router.back() }: { onPress?: () => 
 // The YOUiKI wordmark (rebrand, 2 Dec 2026), bundled so it shows offline. Screen readers hear the name.
 const wordmark = require('../../assets/images/youiki-wordmark.png');
 
+// Three quick taps here, then three on the orange fish on Check in, open helper sign-in (hidden from students).
+// It still reads as a plain header.
 export function LogoRow() {
   return (
-    <View style={styles.logo} accessible accessibilityRole="header" accessibilityLabel={content.home.title}>
+    <Pressable
+      onPress={helperLogoTap}
+      style={styles.logo}
+      accessible
+      accessibilityRole="header"
+      accessibilityLabel={content.home.title}
+    >
       <Image source={wordmark} style={styles.wordmark} resizeMode="contain" accessibilityIgnoresInvertColors />
-    </View>
+    </Pressable>
   );
 }
 

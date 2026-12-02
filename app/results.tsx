@@ -1,9 +1,11 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { BigButton } from '@/components/BigButton';
 import { Chip, HeavyLine } from '@/components/Bits';
 import { Screen } from '@/components/Screen';
 import { FeaturedTool, OtherTool, ToolRow } from '@/components/ToolCard';
 import { type ClassifierCategory, content, type LibraryItem, type Tag, type ToolId } from '@/content/types';
+import { matchable } from '@/lib/demo';
 import { groupFor, pickCards } from '@/lib/matching';
 import { colors, fonts, space, text, type } from '@/theme';
 
@@ -24,7 +26,14 @@ const openReading = (item: LibraryItem) =>
 export default function Results() {
   const fp = content.feelingPages;
   const cl = content.classifier;
-  const { f, t, n, c, r, h } = useLocalSearchParams<{ f?: string; t?: string; n?: string; c?: string; r?: string; h?: string }>();
+  const { f, t, n, c, r, h } = useLocalSearchParams<{
+    f?: string;
+    t?: string;
+    n?: string;
+    c?: string;
+    r?: string;
+    h?: string;
+  }>();
   const { feelings, themes, needs } = content.taxonomy;
   const tags = { feelings: read(f, feelings), themes: read(t, themes), needs: read(n, needs) };
   const group = groupFor(tags);
@@ -90,6 +99,25 @@ export default function Results() {
           />
         ))}
       </View>
+      {/* Nothing written for this feeling yet: say so kindly rather than leave a gap (Abel, 2 Dec). */}
+      {readings.length === 0 && (
+        <Text style={text.body}>
+          {category ? fp.noWriting.replace('{label}', category.soundsLike) : fp.noWritingGeneral}
+        </Text>
+      )}
+      {matchable().length > 0 && (
+        <BigButton
+          secondary
+          label={content.findHelper.fromFeeling}
+          hint={content.findHelper.entryHint}
+          onPress={() =>
+            router.push({
+              pathname: '/find-helper',
+              params: { ...(category ? { c: category.id } : {}), ...(h === '1' ? { h } : {}) },
+            })
+          }
+        />
+      )}
       <Text style={text.note}>{content.matching.notReplacement}</Text>
     </Screen>
   );
@@ -103,5 +131,10 @@ const styles = StyleSheet.create({
   close: { gap: 6, marginTop: 6 },
   closeChips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.gap / 2 },
   notQuite: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
-  notQuiteText: { fontSize: type.small, fontFamily: fonts.medium, color: colors.muted, textDecorationLine: 'underline' },
+  notQuiteText: {
+    fontSize: type.small,
+    fontFamily: fonts.medium,
+    color: colors.muted,
+    textDecorationLine: 'underline',
+  },
 });

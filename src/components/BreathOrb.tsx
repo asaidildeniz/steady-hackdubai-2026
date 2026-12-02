@@ -75,7 +75,7 @@ export function LivingDroplet({ size }: { size: number }) {
 // The still droplet with reduce motion on; the living droplet where Skia can't run.
 export const FISH_HEIGHT = 200;
 
-export function LivingFish({ dropletSize = 130 }: { dropletSize?: number }) {
+export function LivingFish({ dropletSize = 130, onGoldTap }: { dropletSize?: number; onGoldTap?: () => void }) {
   const still = useStill();
   const { width } = useWindowDimensions();
   return (
@@ -83,7 +83,15 @@ export function LivingFish({ dropletSize = 130 }: { dropletSize?: number }) {
       {still ? (
         <Droplet size={dropletSize} />
       ) : Light ? (
-        <Light ambient motion="hold" seconds={1} step="ambient" width={width} height={FISH_HEIGHT} />
+        <Light
+          ambient
+          motion="hold"
+          seconds={1}
+          step="ambient"
+          width={width}
+          height={FISH_HEIGHT}
+          onGoldTap={onGoldTap}
+        />
       ) : (
         <LivingDroplet size={dropletSize} />
       )}

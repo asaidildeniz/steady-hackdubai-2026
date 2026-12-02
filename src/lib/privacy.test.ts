@@ -13,14 +13,28 @@ function sourceFiles(dir: string): string[] {
   });
 }
 
-test('app code has no network calls, analytics or console logging', () => {
+// The one exception (developer's decision, 2 Dec 2026): src/lib/server.ts talks to the helper server, so
+// pastors and counsellors can sign in and students can see their Calendly times. Nothing else may.
+const SERVER = join('src', 'lib', 'server.ts');
+
+test('app code has no network calls, analytics or console logging (except the helper server file)', () => {
   const root = join(__dirname, '..', '..');
   const files = [...sourceFiles(join(root, 'app')), ...sourceFiles(join(root, 'src'))];
   expect(files.length).toBeGreaterThan(10);
-  const hits = files.flatMap((file) =>
-    readFileSync(file, 'utf8')
-      .split('\n')
-      .flatMap((line, i) => (FORBIDDEN.test(line) ? [`${relative(root, file)}:${i + 1}: ${line.trim()}`] : [])),
-  );
+  const hits = files
+    .filter((file) => !file.endsWith(SERVER))
+    .flatMap((file) =>
+      readFileSync(file, 'utf8')
+        .split('\n')
+        .flatMap((line, i) => (FORBIDDEN.test(line) ? [`${relative(root, file)}:${i + 1}: ${line.trim()}`] : [])),
+    );
   expect(hits).toEqual([]);
+});
+
+test('only the helper server file loads the server library, and it logs nothing', () => {
+  const root = join(__dirname, '..', '..');
+  const files = [...sourceFiles(join(root, 'app')), ...sourceFiles(join(root, 'src'))];
+  const users = files.filter((file) => /@supabase\//.test(readFileSync(file, 'utf8')));
+  expect(users.map((f) => relative(root, f))).toEqual([SERVER]);
+  expect(readFileSync(join(root, SERVER), 'utf8')).not.toMatch(/console\.|analytics/);
 });

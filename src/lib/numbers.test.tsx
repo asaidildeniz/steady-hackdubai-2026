@@ -88,9 +88,30 @@ describe('S8 with imperfect content from a hand-edited content.json', () => {
       { ...base, role: 'youth leader' as never, church: '', cannotHelpWith: '', phone: 501234567 as never },
     ];
     await render(<TalkToSomeone />);
-    expect(screen.getByText('youth leader')).toBeOnTheScreen();
+    // As written, both as the group's heading and on the card.
+    expect(screen.getByRole('header', { name: 'youth leader' })).toBeOnTheScreen();
     expect(screen.queryByText(/undefined/)).toBeNull();
     expect(screen.queryByText(new RegExp(`${shipped.talkToSomeone.cannotHelpWith}:`))).toBeNull();
+  });
+});
+
+describe('S8 groups people by role', () => {
+  test('pastors and counsellors each get one heading, in that order, with everyone still listed', async () => {
+    const base = shipped.talkToSomeone.contacts[0];
+    const g = shipped.talkToSomeone.groups;
+    content.talkToSomeone.contacts = [
+      { ...base, id: 'a', name: 'Counsellor A', role: 'counsellor' },
+      { ...base, id: 'b', name: 'Pastor B', role: 'pastor' },
+      { ...base, id: 'c', name: 'Counsellor C', role: 'counsellor' },
+      { ...base, id: 'd', name: 'Pastor D', role: 'pastor' },
+    ];
+    await render(<TalkToSomeone />);
+    const headings = screen.getAllByRole('header').map((h) => h.props.children);
+    const groups = headings.filter((h) => [g.pastor, g.counsellor].includes(h));
+    expect(groups).toEqual([g.pastor, g.counsellor]);
+    for (const name of ['Pastor B', 'Pastor D', 'Counsellor C', 'Counsellor A'])
+      expect(screen.getByRole('button', { name: `Call ${name}` })).toBeOnTheScreen();
+    expect(screen.getAllByText(shipped.talkToSomeone.swipeHint)).toHaveLength(2); // both groups have two
   });
 });
 

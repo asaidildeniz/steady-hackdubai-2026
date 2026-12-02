@@ -10,6 +10,7 @@ import { alsoClose, subtopicsFor, understand } from '@/lib/classifier';
 import { meaningTags } from '@/lib/embedder';
 import { groupFor, type Tags, tagsFromText } from '@/lib/matching';
 import { mergeTags } from '@/lib/meaning';
+import { helperFishTap } from '@/lib/secretTaps';
 import { colors, fonts, radius, space, text, type } from '@/theme';
 
 // Only ids travel to the results screen; what someone typed never leaves this screen.
@@ -75,7 +76,7 @@ export default function CheckIn() {
 
   return (
     <Screen logo>
-      <LivingFish />
+      <LivingFish onGoldTap={helperFishTap} />
       <Text accessibilityRole="header" style={text.heading}>
         {c.prompt}
       </Text>

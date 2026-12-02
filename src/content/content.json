@@ -51,7 +51,15 @@
     "The demo’s tappable example contact shows the test number +971 00 000 0000 (demo.testNumber). 00 is not a UAE prefix, so it can never reach anyone, and in demo mode Call shows a note instead of dialling. Emergency numbers never dial in demo mode either.",
     "DRAFT for reviewer (11 Nov 2026): on Need help now, Ambulance (998) now comes before Police (999), because a student on this screen is most likely at risk of hurting themselves. Each number has a short “when to call” line (needHelp.emergencyNumbers[].when) so nobody has to work out which service they need. The numbers are shown as red call buttons; nothing else on the screen is red.",
     "DRAFT for reviewer (2 Dec 2026): the app is renamed YOUiKI (‘You’ plus ‘iki’, Japanese for breath) for the final presentation. Every “Steady” students read now says “YOUiKI”, and the Welcome heading is the brand line “Take a breath. Be you.” The name and line come from the team’s brand sheet; please check they read well to students.",
-    "DRAFT for reviewer (2 Dec 2026): Breathe now shows the team’s “Light” design: small teal fish and one golden fish swimming under a patch of sunlight that widens as you breathe in and lifts on hold. The still droplet stays for anyone with reduce motion on. breathing.intro now says “breathe with the movement” instead of “follow the droplet”, so it fits both; please check it reads well."
+    "DRAFT for reviewer (2 Dec 2026): Breathe now shows the team’s “Light” design: small teal fish and one golden fish swimming under a patch of sunlight that widens as you breathe in and lifts on hold. The still droplet stays for anyone with reduce motion on. breathing.intro now says “breathe with the movement” instead of “follow the droplet”, so it fits both; please check it reads well.",
+    "DRAFT for reviewer (2 Dec 2026): Arrange a time to talk now shows each person as a card with a photo, their role, what they can help with as small tags, and Message and Call side by side (Message first, because the page is for arranging a time). The demo photos are generated placeholders, not real people; a real helper’s photo goes in only with their consent. Each contact can name a bundled photo with \"photo\"; without one, their initial shows instead. Demo mode now shows five example people; only the first has a (fake) test number.",
+    "DRAFT for reviewer (2 Dec 2026): Arrange a time to talk groups people by role (Pastors and Counsellors, from talkToSomeone.groups; there is no Volunteer role), each group a stack of cards you swipe left or right. A role not in the list gets its own group under the role as written. talkToSomeone.swipeHint shows under a group with more than one person.",
+    "DRAFT for reviewer (2 Dec 2026): Abel’s draft writings “When you’re grieving” and “When you feel guilty or ashamed” (docs/drafts/grief-and-guilt-writings.md on interactive-stories) are now readings, shortened into the topic shape. Not reviewed by the counsellor yet. The Bible quotations were written from memory (NIV wording): please check each one and the translation’s quoting rules. The guilt page mentions “something that was done to you”, which can point to abuse; please check Need help now is enough there.",
+    "DRAFT for reviewer (2 Dec 2026): a feeling page with no writing yet now says so (feelingPages.noWriting, with what the classifier heard in {label}; noWritingGeneral when it wasn’t the classifier). Keep {label} when editing.",
+    "DRAFT for reviewer (2 Dec 2026): Find someone for me (findHelper) is a phone-only demo of Abel’s matching plan (docs/MATCHING_PLAN.md, section 6). The student picks a topic (pre-filled from their feeling page), pastor/counsellor/either and how to meet; the app suggests up to three people who are free soonest and know the topic, with their next free times. The heavy tier shows licensed counsellors only, and a crisis never reaches it. The people, office hours and bookings are made up (demo.contacts[].match); there is no server, calendar or request, and the confirmation says so. findHelper.config holds the plan’s weights. All wording is draft.",
+    "DRAFT for reviewer (2 Dec 2026): developer’s decision: pastors and counsellors can now sign in (email code, Supabase) and connect Calendly (helperLogin). Their profile is hidden from students until a verifier approves them in the Supabase dashboard. Students still have no account; Find someone reads the approved helpers’ free times and opens the helper’s Calendly page to book. Steady never sees what the student enters on Calendly. This needs the team lead’s and the content reviewer’s sign-off (docs/MATCHING_PLAN.md section 1), and a privacy check.",
+    "DRAFT for reviewer (2 Dec 2026): developer’s decision: helper sign-in is hidden from students. There is no visible link any more; three quick taps on the YOUiKI logo and then, within 10 seconds, three on the golden fish on Check in open it, and helpers can also open the steady://helper link. helperLogin.entry is no longer shown. Hiding is not security: helpers only appear in Find someone after a verifier approves them.",
+    "DRAFT for reviewer (2 Dec 2026): the helper server is now live (Supabase project youiki). Free Supabase projects can’t change their email wording, so helpers get Supabase’s standard sign-in email and tap its link on their phone, which opens YOUiKI and signs them in. The code box stays for emails that show a code. Please check the new helper sign-in wording (helperLogin: sendCode, codeSent, codeLabel, linkFailed)."
   ],
   "common": {
     "back": "Back",
@@ -185,6 +193,30 @@
           "If low mood lasts, worsens, or affects your daily life, contact a university counsellor or licensed mental health professional."
         ],
         "faith": "Draft: you may find comfort in prayer, Scripture, or the presence of a trusted faith community. You do not need to hide how you feel or force yourself to appear positive. Spiritual support can accompany professional mental health care."
+      },
+      {
+        "id": "grief",
+        "label": "When you’re grieving",
+        "opening": "Draft: losing someone changes everything, even the ordinary parts of a day. You might feel numb one hour and overwhelmed the next. Grief doesn’t follow a neat order, and there is no right way to do it. If you’re far from home and couldn’t say goodbye, that is a real loss too.",
+        "tips": [
+          "Look after the basics today: eat something, even if it’s small, drink water, and rest when you can.",
+          "If a lecture or deadline feels impossible, tell your tutor or academic adviser what has happened. Many universities can give extra time, but you have to ask.",
+          "When a wave of grief comes, you don’t have to push it away. Write down a memory, look at a photo, or say their name out loud.",
+          "Tell one person, even in a short message: “Someone I love has died, and I’m finding it hard.” A friend, a pastor or a university counsellor can sit with you."
+        ],
+        "faith": "Draft: you can bring your sadness to God as it is. When his friend Lazarus died, “Jesus wept” (John 11:35). He didn’t hurry past grief, and you don’t have to either. “The Lord is close to the brokenhearted” (Psalm 34:18)."
+      },
+      {
+        "id": "guilt",
+        "label": "When you feel guilty or ashamed",
+        "opening": "Draft: guilt and shame can feel the same, but they say different things. Guilt says, “I did something wrong.” Shame says, “Something is wrong with me.” Guilt can help you put something right. Shame usually just makes you want to hide.",
+        "tips": [
+          "Write what you feel guilty about in one sentence. Then ask: “Is this mine to put right? If it is, what is one small step?”",
+          "If you’ve hurt someone, the next step doesn’t have to be big: an honest sorry without excuses, or deciding what you’d do differently next time.",
+          "Some guilt was never yours to carry: someone else’s choices, or something that was done to you. If something was done to you, it is not your fault.",
+          "Telling a trusted friend, a pastor or a university counsellor often makes shame lose some of its power."
+        ],
+        "faith": "Draft: you don’t have to hide from God. “If we confess our sins, he is faithful and just and will forgive us our sins” (1 John 1:9). Psalm 51 is an honest prayer asking for a clean heart. And “there is now no condemnation for those who are in Christ Jesus” (Romans 8:1)."
       }
     ]
   },
@@ -250,6 +282,11 @@
       "pastor": "Pastor",
       "counsellor": "Counsellor"
     },
+    "groups": {
+      "pastor": "Pastors",
+      "counsellor": "Counsellors"
+    },
+    "swipeHint": "Draft: swipe sideways to see everyone.",
     "canHelpWith": "Can help with",
     "cannotHelpWith": "Cannot help with",
     "call": "Call",
@@ -921,6 +958,66 @@
         ]
       },
       "durationMinutes": 3
+    },
+    {
+      "status": "draft",
+      "scriptureRefs": [
+        "John 11:35",
+        "Psalm 34:18"
+      ],
+      "id": "reading-grief",
+      "type": "reading",
+      "title": "When you’re grieving",
+      "summary": "Getting through the first days after a loss, and not carrying it alone.",
+      "forWhom": "Draft: for when someone you love has died, especially if you’re far from home.",
+      "opens": {
+        "topic": "grief"
+      },
+      "tags": {
+        "feelings": [
+          "grieving"
+        ],
+        "themes": [],
+        "needs": [
+          "comfort"
+        ],
+        "intensity": [
+          "low",
+          "moderate"
+        ]
+      },
+      "durationMinutes": 2
+    },
+    {
+      "status": "draft",
+      "scriptureRefs": [
+        "1 John 1:9",
+        "Psalm 51",
+        "Romans 8:1"
+      ],
+      "id": "reading-guilt",
+      "type": "reading",
+      "title": "When you feel guilty or ashamed",
+      "summary": "Telling guilt from shame, and one small step either way.",
+      "forWhom": "Draft: for when you keep going back over something you did, or feel something is wrong with you.",
+      "opens": {
+        "topic": "guilt"
+      },
+      "tags": {
+        "feelings": [
+          "guilty"
+        ],
+        "themes": [],
+        "needs": [
+          "comfort",
+          "act"
+        ],
+        "intensity": [
+          "low",
+          "moderate"
+        ]
+      },
+      "durationMinutes": 2
     }
   ],
   "safety": {
@@ -1068,17 +1165,226 @@
         "cannotHelpWith": "Emergencies, medical advice",
         "phone": "+971 00 000 0000",
         "verified": false,
-        "tappable": true
+        "tappable": true,
+        "photo": "helper-4",
+        "match": {
+          "approved": true,
+          "licensed": false,
+          "helps": [
+            "faith",
+            "grief",
+            "guilty",
+            "lonely"
+          ],
+          "alsoHelps": [
+            "down",
+            "rejected"
+          ],
+          "modes": [
+            "inPerson",
+            "phone",
+            "chat"
+          ],
+          "hours": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "from": "17:00",
+              "to": "21:00"
+            },
+            {
+              "days": [
+                6
+              ],
+              "from": "10:00",
+              "to": "14:00"
+            }
+          ],
+          "weeklyCap": 8,
+          "bookedThisWeek": 2
+        }
       },
       {
         "id": "demo-counsellor",
         "name": "Example counsellor",
         "role": "counsellor",
         "church": "A local partner church",
-        "canHelpWith": "Talking through stress and loneliness",
+        "canHelpWith": "Stress, loneliness",
         "cannotHelpWith": "Emergencies",
         "phone": "",
-        "verified": false
+        "verified": false,
+        "photo": "helper-3",
+        "match": {
+          "approved": true,
+          "licensed": true,
+          "helps": [
+            "anxious",
+            "stressed",
+            "overwhelmed",
+            "lonely",
+            "grief"
+          ],
+          "alsoHelps": [
+            "down",
+            "insecure"
+          ],
+          "modes": [
+            "video",
+            "phone",
+            "inPerson"
+          ],
+          "hours": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "from": "10:00",
+              "to": "18:00"
+            }
+          ],
+          "weeklyCap": 12,
+          "bookedThisWeek": 5
+        }
+      },
+      {
+        "id": "demo-youth-pastor",
+        "name": "Example youth pastor",
+        "role": "pastor",
+        "church": "A local partner church",
+        "canHelpWith": "Listening, faith questions, prayer",
+        "cannotHelpWith": "Emergencies, medical advice",
+        "phone": "",
+        "verified": false,
+        "photo": "helper-5",
+        "match": {
+          "approved": true,
+          "licensed": false,
+          "helps": [
+            "faith",
+            "unsure",
+            "rejected",
+            "general"
+          ],
+          "modes": [
+            "chat",
+            "video"
+          ],
+          "hours": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "from": "12:00",
+              "to": "22:00"
+            }
+          ],
+          "weeklyCap": 6,
+          "bookedThisWeek": 1
+        }
+      },
+      {
+        "id": "demo-student-counsellor",
+        "name": "Example student counsellor",
+        "role": "counsellor",
+        "church": "A local partner church",
+        "canHelpWith": "Study stress, homesickness",
+        "cannotHelpWith": "Emergencies",
+        "phone": "",
+        "verified": false,
+        "photo": "helper-1",
+        "match": {
+          "approved": true,
+          "licensed": true,
+          "helps": [
+            "stressed",
+            "anxious",
+            "unsure",
+            "insecure",
+            "bullied",
+            "angry"
+          ],
+          "alsoHelps": [
+            "overwhelmed",
+            "guilty"
+          ],
+          "modes": [
+            "video",
+            "inPerson"
+          ],
+          "hours": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "from": "09:00",
+              "to": "17:00"
+            }
+          ],
+          "weeklyCap": 10,
+          "bookedThisWeek": 7
+        }
+      },
+      {
+        "id": "demo-peer-counsellor",
+        "name": "Example peer counsellor",
+        "role": "counsellor",
+        "church": "A local partner church",
+        "canHelpWith": "Listening, prayer",
+        "cannotHelpWith": "Emergencies, medical advice",
+        "phone": "",
+        "verified": false,
+        "photo": "helper-2",
+        "match": {
+          "approved": true,
+          "licensed": false,
+          "helps": [
+            "lonely",
+            "down",
+            "general"
+          ],
+          "alsoHelps": [
+            "rejected"
+          ],
+          "modes": [
+            "chat",
+            "phone"
+          ],
+          "hours": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "from": "18:00",
+              "to": "22:00"
+            }
+          ],
+          "weeklyCap": 5,
+          "bookedThisWeek": 0
+        }
       }
     ],
     "modelCheck": {
@@ -1124,6 +1430,8 @@
     "orTry": "Or try",
     "start": "Start",
     "readingMeta": "Reading · {n} min",
+    "noWriting": "Draft: we understand {label}. We don’t have anything written about this yet, but we’re working on it. For now, the tools above may help, and so can talking to someone.",
+    "noWritingGeneral": "Draft: we don’t have anything written about this yet, but we’re working on it. For now, the tools above may help, and so can talking to someone.",
     "groups": [
       {
         "id": "anxious",
@@ -1509,7 +1817,9 @@
         "feelings": [
           "grieving"
         ],
-        "content": [],
+        "content": [
+          "When You’re Grieving"
+        ],
         "subtopics": []
       },
       {
@@ -1519,7 +1829,9 @@
         "feelings": [
           "guilty"
         ],
-        "content": [],
+        "content": [
+          "When You Feel Guilty or Ashamed"
+        ],
         "subtopics": []
       },
       {
@@ -1676,5 +1988,106 @@
     ],
     "heavyLine": "Draft: if this feels like more than you can carry right now, Need help now is here.",
     "heavyLink": "Need help now"
+  },
+  "findHelper": {
+    "entry": "Draft: Find someone for me",
+    "entryHint": "Suggests people who are free soon and know about what you’re going through",
+    "fromFeeling": "Draft: Find someone who can help with this",
+    "title": "Draft: Find someone to talk to",
+    "demoNote": "Demo: these people and times are examples. Nothing is sent.",
+    "aboutQ": "What would you like to talk about?",
+    "otherTopic": "Something else",
+    "whoQ": "Who would you like?",
+    "who": {
+      "either": "Either",
+      "pastor": "A pastor",
+      "counsellor": "A counsellor"
+    },
+    "howQ": "How would you like to meet?",
+    "modes": {
+      "any": "Any way",
+      "video": "Video",
+      "phone": "Phone",
+      "inPerson": "In person",
+      "chat": "Chat"
+    },
+    "find": "Find people",
+    "heavyNote": "Draft: for this, we only suggest licensed counsellors. If you are not safe right now, use Need help now.",
+    "results": "Draft: these people are free soon and know about this. Pick a time that suits you.",
+    "widened": "Draft: nobody is free this week, so these times are over the next two weeks.",
+    "none": "Draft: everyone is booked right now. Please try again later. If you need someone now, use Need help now.",
+    "firstAvailable": "First available: {time}",
+    "nextFree": "Next free times",
+    "knowsAbout": "Knows about {topic}",
+    "canHelpWith": "Can help with {topic}",
+    "generalSupport": "General support",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "timeLabel": "{name}, {time}",
+    "booked": "Demo: in the real app, {name} would now get your request for {time} and confirm it by message. Nothing was sent.",
+    "again": "Choose another time",
+    "change": "Change my answers",
+    "config": {
+      "weights": {
+        "soonness": 0.4,
+        "expertise": 0.3,
+        "preference": 0.15,
+        "fairness": 0.1,
+        "reliability": 0.05
+      },
+      "windowHours": 168,
+      "widerWindowHours": 336,
+      "slotMinutes": 45,
+      "minNoticeHours": 2,
+      "show": 3,
+      "slotsEach": 3
+    },
+    "loading": "Finding people…",
+    "offline": "Draft: we couldn’t reach the list of helpers. Check your connection and try again.",
+    "bookOnCalendly": "Draft: this opens {name}’s Calendly page, where you book the time. Steady doesn’t see what you enter there."
+  },
+  "helperLogin": {
+    "entry": "Are you a pastor or counsellor? Sign in",
+    "title": "For pastors and counsellors",
+    "intro": "Draft: sign in to set up your profile and connect your Calendly, so students can book a time with you. Students only see you after a verifier has checked you.",
+    "notSetUp": "Draft: helper sign-in isn’t set up in this version of the app yet.",
+    "emailLabel": "Your email",
+    "sendCode": "Draft: Email me a sign-in link",
+    "codeSent": "Draft: we sent an email to {email}. Open it on this phone and tap the sign-in link. It may take a minute. If the email shows a code, you can type it here instead.",
+    "codeLabel": "Sign-in code (if the email has one)",
+    "signIn": "Sign in",
+    "otherEmail": "Use a different email",
+    "profileHeading": "Your profile",
+    "nameLabel": "Name students will see",
+    "roleQ": "You are a",
+    "churchLabel": "Church or practice",
+    "helpsQ": "What do you know well?",
+    "alsoQ": "What else can you help with?",
+    "generalLabel": "General support",
+    "modesQ": "How can you meet?",
+    "save": "Save my profile",
+    "saved": "Saved.",
+    "statusHeading": "Where you are",
+    "pending": "Draft: waiting for a verifier to check you. Students can’t see you yet.",
+    "approved": "Draft: checked. Students can see you and book your free times.",
+    "calendlyHeading": "Calendly",
+    "calendlyIntro": "Draft: connect Calendly so students see your real free times. We only read your free times and booking page, never your events.",
+    "connect": "Connect Calendly",
+    "reconnect": "Connect again",
+    "connected": "Connected. Students book through your Calendly page.",
+    "notConnected": "Not connected yet.",
+    "connectFailed": "Draft: Calendly didn’t connect. Please try again.",
+    "signOut": "Sign out",
+    "error": "Draft: something went wrong: {message}",
+    "linkFailed": "Draft: that sign-in link didn’t work. It may have expired, so ask for a new one."
   }
 }

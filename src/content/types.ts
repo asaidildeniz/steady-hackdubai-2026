@@ -1,3 +1,4 @@
+import type { HelperProfile, MatchConfig, Mode } from '@/lib/helperMatch';
 import data from './content.json';
 
 export type Contact = {
@@ -9,6 +10,8 @@ export type Contact = {
   cannotHelpWith: string;
   phone: string; // empty until the reviewer verifies it
   verified: boolean;
+  photo?: string; // a bundled photo's name (see HelperPhoto); none shows their initial instead
+  match?: HelperProfile; // only people signed up for matching (demo for now)
 };
 
 export type BreathPhase = { label: string; seconds: number; motion: 'grow' | 'hold' | 'shrink'; short?: string }; // short: "In", "Hold", "Out"
@@ -68,7 +71,16 @@ export type HelpNumber = { label: string; number: string; verified: boolean; whe
 
 export type ReachOutNeed = { id: string; label: string; sub: string; casual: string[]; open: string[] };
 
-export type DemoRoute = '/check-in' | '/topics' | '/untangle' | '/reach-out' | '/breathing' | '/finished' | '/talk-to-someone' | '/need-help' | '/adults-only';
+export type DemoRoute =
+  | '/check-in'
+  | '/topics'
+  | '/untangle'
+  | '/reach-out'
+  | '/breathing'
+  | '/finished'
+  | '/talk-to-someone'
+  | '/need-help'
+  | '/adults-only';
 
 export type Content = {
   reviewStatus: string;
@@ -118,7 +130,15 @@ export type Content = {
     list: Topic[];
   };
   tools: Record<ToolId, { title: string; body: string }>;
-  feelingPages: { tryFirst: string; orTry: string; start: string; readingMeta: string; groups: FeelingGroup[] };
+  feelingPages: {
+    tryFirst: string;
+    orTry: string;
+    start: string;
+    readingMeta: string;
+    noWriting: string; // {label}: what the classifier heard
+    noWritingGeneral: string;
+    groups: FeelingGroup[];
+  };
   untangle: {
     title: string;
     intro: string;
@@ -129,8 +149,24 @@ export type Content = {
     stepOf: string;
     steps: { title: string; body: string }[]; // one card per step on the intro
     useExample: string;
-    name: { title: string; body: string; label: string; placeholder: string; examplesLabel: string; examples: string[]; note: string };
-    stepBack: { title: string; body: string; prefix: string; further: string; prefix2: string; note: string; button: string };
+    name: {
+      title: string;
+      body: string;
+      label: string;
+      placeholder: string;
+      examplesLabel: string;
+      examples: string[];
+      note: string;
+    };
+    stepBack: {
+      title: string;
+      body: string;
+      prefix: string;
+      further: string;
+      prefix2: string;
+      note: string;
+      button: string;
+    };
     knowGuess: {
       title: string;
       body: string;
@@ -248,6 +284,8 @@ export type Content = {
     title: string;
     note: string;
     roles: Record<Contact['role'], string>;
+    groups: Record<Contact['role'], string>; // the heading over each role's stack: "Pastors"
+    swipeHint: string;
     canHelpWith: string;
     cannotHelpWith: string;
     call: string;
@@ -300,6 +338,78 @@ export type Content = {
     callHint: string;
     talk: string;
     home: string;
+  };
+  // Sign-in for pastors and counsellors (Supabase + Calendly), app/helper.tsx.
+  helperLogin: Record<
+    | 'entry'
+    | 'title'
+    | 'intro'
+    | 'notSetUp'
+    | 'emailLabel'
+    | 'sendCode'
+    | 'codeSent'
+    | 'codeLabel'
+    | 'linkFailed'
+    | 'signIn'
+    | 'otherEmail'
+    | 'profileHeading'
+    | 'nameLabel'
+    | 'roleQ'
+    | 'churchLabel'
+    | 'helpsQ'
+    | 'alsoQ'
+    | 'generalLabel'
+    | 'modesQ'
+    | 'save'
+    | 'saved'
+    | 'statusHeading'
+    | 'pending'
+    | 'approved'
+    | 'calendlyHeading'
+    | 'calendlyIntro'
+    | 'connect'
+    | 'reconnect'
+    | 'connected'
+    | 'notConnected'
+    | 'connectFailed'
+    | 'signOut'
+    | 'error',
+    string
+  >;
+  // Find someone for me: the phone-only demo of Abel's matching plan (src/lib/helperMatch.ts).
+  findHelper: {
+    entry: string;
+    entryHint: string;
+    fromFeeling: string;
+    title: string;
+    demoNote: string;
+    aboutQ: string;
+    otherTopic: string;
+    whoQ: string;
+    who: Record<'either' | 'pastor' | 'counsellor', string>;
+    howQ: string;
+    modes: Record<Mode | 'any', string>;
+    find: string;
+    heavyNote: string;
+    results: string;
+    widened: string;
+    none: string;
+    firstAvailable: string; // {time}
+    nextFree: string;
+    knowsAbout: string; // {topic}
+    canHelpWith: string; // {topic}
+    generalSupport: string;
+    today: string;
+    tomorrow: string;
+    days: string[]; // Mon … Sun
+    timeLabel: string; // {name}, {time}
+    booked: string; // {name}, {time}
+    again: string;
+    change: string;
+    loading: string;
+    offline: string;
+    bookOnCalendly: string; // {name}
+    config: MatchConfig;
   };
 };
 
