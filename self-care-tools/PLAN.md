@@ -8,7 +8,7 @@ Build Breathe, Untangle, and Reach Out as a static demo to show the team. (Built
 - Remaining: counsellor/mentor review of the wording.
 
 ## Done: Read through and Walk through (2026-12-02)
-Approved (the counsellor gave the go-ahead on Maya and Pip), merged into `main` and pushed to GitHub. Not deployed yet. See `drafts/READ-AND-WALK-PLAN.md`.
+Approved (the counsellor gave the go-ahead on Maya and Pip), kept on branch `read-and-walk` (not merged into `main`) and pushed to GitHub. Not deployed yet. See `drafts/READ-AND-WALK-PLAN.md`.
 
 ## Phase 2: Feedback round
 Show it to 5–10 students and the mentor. Note where people hesitate or drop off. Revise the copy.
