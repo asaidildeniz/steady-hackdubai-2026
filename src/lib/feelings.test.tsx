@@ -221,7 +221,7 @@ describe('feeling pages', () => {
     await fireEvent.press(button(tools.untangle.title));
     expect(router.push).toHaveBeenCalledWith('/untangle');
     await fireEvent.press(button(tools.reachOut.title));
-    expect(router.push).toHaveBeenCalledWith('/talk-to-someone');
+    expect(router.push).toHaveBeenCalledWith('/reach-out'); // Reach Out has its own screen since 11 Nov
   });
 
   test('the overwhelmed page starts with Untangle', async () => {
