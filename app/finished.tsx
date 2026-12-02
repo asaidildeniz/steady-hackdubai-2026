@@ -1,8 +1,8 @@
 import { router, useFocusEffect } from 'expo-router';
 import { type ComponentRef, useCallback, useEffect, useRef } from 'react';
-import { AccessibilityInfo, findNodeHandle, Platform, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, findNodeHandle, Platform, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { BigButton } from '@/components/BigButton';
-import { LivingDroplet } from '@/components/BreathOrb';
+import { LivingFish } from '@/components/BreathOrb';
 import { Screen } from '@/components/Screen';
 import { content, type FinishedOption } from '@/content/types';
 import { colors, space, text } from '@/theme';
@@ -14,6 +14,7 @@ const go = (next: FinishedOption['next']) =>
 // S7. The answer is not saved anywhere.
 export default function Finished() {
   const c = content.finished;
+  const { width } = useWindowDimensions();
   const question = useRef<ComponentRef<typeof Text>>(null);
   const answered = useRef(false); // the first answer wins; a fast second tap does nothing
   const options = c.options.filter((o) => o.label?.trim()); // content.json is hand-edited
@@ -56,7 +57,7 @@ export default function Finished() {
       ))}
     >
       <View style={styles.hero}>
-        <LivingDroplet size={130} />
+        <LivingFish width={width} height={260} dropletSize={130} />
       </View>
       <Text ref={question} accessibilityRole="header" style={[text.heading, styles.center]}>
         {c.prompt}
@@ -67,7 +68,8 @@ export default function Finished() {
 }
 
 const styles = StyleSheet.create({
-  hero: { alignItems: 'center', paddingTop: space.screen * 2, paddingBottom: space.gap },
+  // Edge to edge, so the light runs off the screen rather than ending in a line.
+  hero: { alignItems: 'center', marginHorizontal: -space.screen, paddingTop: space.screen, paddingBottom: space.gap / 2 },
   center: { textAlign: 'center' },
   soft: { color: colors.muted },
 });

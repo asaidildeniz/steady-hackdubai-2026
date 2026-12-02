@@ -1,9 +1,9 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { BigButton } from '@/components/BigButton';
 import { Chip, HeavyLine, LogoRow } from '@/components/Bits';
-import { LivingDroplet } from '@/components/BreathOrb';
+import { LivingFish } from '@/components/BreathOrb';
 import { Screen } from '@/components/Screen';
 import { type ClassifierCategory, content } from '@/content/types';
 import { alsoClose, subtopicsFor, understand } from '@/lib/classifier';
@@ -36,6 +36,7 @@ const categoryHref = (
 // Home (v3): say it in your own words, or tap a chip. Nothing is saved or sent.
 export default function CheckIn() {
   const c = content.checkIn;
+  const { width } = useWindowDimensions();
   const cl = content.classifier;
   const params = useLocalSearchParams<{ choose?: string; r?: string }>();
   const [typed, setTyped] = useState('');
@@ -77,7 +78,7 @@ export default function CheckIn() {
     <Screen>
       <LogoRow />
       <View style={styles.hero}>
-        <LivingDroplet size={130} />
+        <LivingFish width={width} height={190} dropletSize={130} />
       </View>
       <Text accessibilityRole="header" style={text.heading}>
         {c.prompt}
@@ -135,7 +136,7 @@ export default function CheckIn() {
 }
 
 const styles = StyleSheet.create({
-  hero: { alignItems: 'center', paddingVertical: space.gap / 2 },
+  hero: { alignItems: 'center', marginHorizontal: -space.screen }, // edge to edge, so the light runs off the screen
   soft: { color: colors.muted },
   input: {
     minHeight: 120,

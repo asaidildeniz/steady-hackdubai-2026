@@ -3,8 +3,9 @@ import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import type { BreathPhase } from '@/content/types';
 import { colors, fonts } from '@/theme';
 
-// The breath as a small meter under the droplet: one pill per step, as wide as the step is long.
-// In fills outward as the drop swells, Hold glows softly, Out draws back in as the drop settles.
+// The breath as a slim meter under the animation: one thin bar per step, as wide as the step is long,
+// with a small label under it ("In 2s"). In fills outward, Hold glows softly, Out draws back in.
+// Kept low (about 36 points) so the breathing animation above has the room.
 // Native-driven transforms and opacity only. Read out once as a whole; never second by second.
 
 type Props = {
@@ -108,39 +109,34 @@ function Pill({ phase, active, seconds, stepKey, running, still, secondsText }: 
       style={[
         styles.pill,
         { flexGrow: phase.seconds },
-        active && styles.pillActive,
-        { transform: [{ scale: lift.interpolate({ inputRange: [0, 1], outputRange: [1, 1.06] }) }] },
+        { transform: [{ translateY: lift.interpolate({ inputRange: [0, 1], outputRange: [0, -2] }) }] },
       ]}
     >
-      <Animated.View
-        pointerEvents="none"
-        style={[styles.fill, { opacity: glow, transform: [{ scaleX: fill }] }]}
-      />
-      <Text style={[styles.name, active && styles.nameActive]}>{phase.short ?? phase.label.replace(/…$/, '')}</Text>
-      <Animated.Text style={[styles.seconds, active && styles.secondsActive, { transform: [{ scale: beat }] }]}>
-        {secondsText(seconds)}
-      </Animated.Text>
+      <View style={[styles.track, active && styles.trackActive]}>
+        <Animated.View
+          pointerEvents="none"
+          style={[styles.fill, { opacity: glow, transform: [{ scaleX: fill }] }]}
+        />
+      </View>
+      <View style={styles.label}>
+        <Text style={[styles.name, active && styles.nameActive]}>{phase.short ?? phase.label.replace(/…$/, '')}</Text>
+        <Animated.Text style={[styles.seconds, active && styles.secondsActive, { transform: [{ scale: beat }] }]}>
+          {secondsText(seconds)}
+        </Animated.Text>
+      </View>
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignSelf: 'stretch', gap: 8 },
-  pill: {
-    flexBasis: 0,
-    minWidth: 64,
-    alignItems: 'center',
-    paddingVertical: 10,
-    borderRadius: 18,
-    backgroundColor: colors.surface,
-    borderWidth: 1.5,
-    borderColor: 'transparent',
-    overflow: 'hidden',
-  },
-  pillActive: { borderColor: colors.primary },
-  fill: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, backgroundColor: colors.chip },
+  row: { flexDirection: 'row', alignSelf: 'stretch', gap: 6 },
+  pill: { flexBasis: 0, minWidth: 48, gap: 6 },
+  track: { height: 6, borderRadius: 3, backgroundColor: colors.surface, overflow: 'hidden' },
+  trackActive: { backgroundColor: colors.line },
+  fill: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, backgroundColor: colors.primary },
+  label: { flexDirection: 'row', justifyContent: 'center', alignItems: 'baseline', gap: 5 },
   name: { fontSize: 13, fontFamily: fonts.medium, color: colors.muted },
   nameActive: { color: colors.primary },
-  seconds: { fontSize: 20, lineHeight: 26, fontFamily: fonts.medium, color: colors.text, fontVariant: ['tabular-nums'] },
+  seconds: { fontSize: 15, fontFamily: fonts.medium, color: colors.muted, fontVariant: ['tabular-nums'] },
   secondsActive: { color: colors.primary },
 });

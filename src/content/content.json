@@ -50,7 +50,8 @@
     "DRAFT for reviewer (11 Nov 2026, checklist 04): a quiet “Need help now” link (common.needHelpLink) now sits at the top of every screen except Need help now itself and the presenter’s Demo screen.",
     "The demo’s tappable example contact shows the test number +971 00 000 0000 (demo.testNumber). 00 is not a UAE prefix, so it can never reach anyone, and in demo mode Call shows a note instead of dialling. Emergency numbers never dial in demo mode either.",
     "DRAFT for reviewer (11 Nov 2026): on Need help now, Ambulance (998) now comes before Police (999), because a student on this screen is most likely at risk of hurting themselves. Each number has a short “when to call” line (needHelp.emergencyNumbers[].when) so nobody has to work out which service they need. The numbers are shown as red call buttons; nothing else on the screen is red.",
-    "DRAFT for reviewer (2 Dec 2026): the app is renamed YOUiKI (‘You’ plus ‘iki’, Japanese for breath) for the final presentation. Every “Steady” students read now says “YOUiKI”, and the Welcome heading is the brand line “Take a breath. Be you.” The name and line come from the team’s brand sheet; please check they read well to students."
+    "DRAFT for reviewer (2 Dec 2026): the app is renamed YOUiKI (‘You’ plus ‘iki’, Japanese for breath) for the final presentation. Every “Steady” students read now says “YOUiKI”, and the Welcome heading is the brand line “Take a breath. Be you.” The name and line come from the team’s brand sheet; please check they read well to students.",
+    "DRAFT for reviewer (2 Dec 2026): Breathe now shows the team’s “Light” design: small teal fish and one golden fish swimming under a patch of sunlight that widens as you breathe in and lifts on hold. The still droplet stays for anyone with reduce motion on. breathing.intro now says “breathe with the movement” instead of “follow the droplet”, so it fits both; please check it reads well."
   ],
   "common": {
     "back": "Back",
@@ -189,7 +190,7 @@
   },
   "breathing": {
     "title": "Breathe",
-    "intro": "Draft: follow the droplet. There is nothing to get right.",
+    "intro": "Draft: breathe with the movement. There is nothing to get right.",
     "phases": [
       {
         "label": "Breathe in…",

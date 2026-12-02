@@ -6,7 +6,7 @@ import { Chip } from '@/components/Bits';
 import { BreathPattern } from '@/components/BreathPattern';
 import { Droplet } from '@/components/Droplet';
 import { Icon, type IconName } from '@/components/Icon';
-import { BreathOrb } from '@/components/BreathOrb';
+import { BreathOrb, Light } from '@/components/BreathOrb';
 import { Screen } from '@/components/Screen';
 import { content } from '@/content/types';
 import { cycleSeconds, cyclesFor, safePhases, stepAt, totalSeconds } from '@/lib/breathing';
@@ -145,6 +145,18 @@ export default function Breathing() {
         <View style={styles.exercise}>
           {reduceMotion ? (
             <Droplet size={size * 0.7} />
+          ) : Light ? (
+            // Edge to edge, so the sunlight runs off the screen rather than ending in a line.
+            <View style={styles.bleed}>
+              <Light
+                motion={step.phase.motion}
+                seconds={step.phase.seconds}
+                step={`${step.index}-${restarts}`}
+                paused={!running}
+                width={width}
+                height={size * 1.18 + 56} // the slim step meter below leaves this room
+              />
+            </View>
           ) : (
             <BreathOrb
               motion={step.phase.motion}
@@ -195,6 +207,7 @@ function RoundButton({ icon, label, hint, onPress, main }: RoundProps) {
 
 const styles = StyleSheet.create({
   exercise: { alignItems: 'center', gap: space.gap, paddingTop: space.screen, flexGrow: 1 },
+  bleed: { marginHorizontal: -space.screen },
   centred: { textAlign: 'center' },
   soft: { color: colors.muted },
   bottom: { gap: space.gap },
