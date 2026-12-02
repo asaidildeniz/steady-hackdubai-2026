@@ -71,6 +71,73 @@ export type HelpNumber = { label: string; number: string; verified: boolean; whe
 
 export type ReachOutNeed = { id: string; label: string; sub: string; casual: string[]; open: string[] };
 
+// Stories from Abel's interactive-stories branch (js/stories-content.js, js/reads-content.js), wording word for word.
+// A target is a node id in the same story, '@home', '@help', or '@<tool>' / '@<tool>:<return>'
+// with tool untangle | breathe | talk | reach (the ':<return>' part is Abel's resume step; see src/lib/stories.ts).
+export type StoryTarget = string;
+export type StorySpeaker = 'companion' | 'pip';
+export type StoryNode = {
+  beat: string; // one of the story's beats; drives "Step i of n"
+  say: [StorySpeaker, string][];
+  choices?: [string, StoryTarget][];
+  end?: [string, StoryTarget][]; // the final buttons
+  next?: StoryTarget; // one "Continue" button
+  input?: { placeholder: string; to: StoryTarget; optional?: boolean }; // typed answer, memory only; optional adds Skip
+  echo?: boolean; // shows ui.youWrote with the last typed answer
+  copy?: string; // a message the student can edit and share
+  verse?: { ref: string; quote?: string };
+  breathe?: number; // breaths for the inline orb
+  pause?: boolean;
+  scene?: boolean; // full figures instead of faces
+};
+// Abel's review-only node fields (primary, added) and story field (optional beats) are dropped.
+// Abel's plain-string blocks become { text }. Button labels in btns, safe.btns and the third twig item are
+// Abel's labels ("Talk to someone", "I don't feel safe right now", "Open Untangle", "Breathe ..."); readButtonTarget in
+// src/lib/stories.ts maps them. verse.open is in Abel's data ("Read Psalm 13") but his page never shows it.
+export type ReadBlock =
+  | { text: string }
+  | { ask: string }
+  | { twigs: ([string, string] | [string, string, string])[] } // label, text, optional button label
+  | { try: { label: string; list?: string[]; lines?: string[]; breathe?: boolean } }
+  | { say: { before?: string; msg: string } }
+  | { verse: { label: string; ref?: string; quote?: string; lines?: string[]; always?: boolean; open?: string } }
+  | { pull: string }
+  | { safe: { label: string; lines: string[]; btns: string[] } }
+  | { pip: string }
+  | { btns: string[] };
+export type StoryRead = {
+  tab: string;
+  kicker: string; // Abel's "Read through · about N min"
+  minutes: number; // N from the kicker
+  pip: string | null; // Pip's opening line; null on faith (Pip stays out)
+  lede: string[];
+  secs: { h: string; optional?: boolean; blocks: ReadBlock[] }[];
+  end: string[]; // Maya's closing bubble
+};
+export type Story = {
+  id: string;
+  title: string;
+  intro: string;
+  feelings: { main: string[]; also: string[]; writings: string[] }; // classifier category / subtopic ids
+  beats: string[];
+  start: string;
+  nodes: Record<string, StoryNode>;
+  read: StoryRead;
+};
+export type StoriesUiKey =
+  | 'tag' | 'listHeading' | 'listIntro' | 'draftNote' | 'forFeeling' | 'forWhen' | 'howQ'
+  | 'readTitle' | 'readBody' | 'readMeta' | 'walkTitle' | 'walkBody' | 'walkMeta'
+  | 'allStories' | 'allTools' | 'walkInstead' | 'welcomeBack' | 'carryOnQ' | 'carryOn' | 'chooseAgain'
+  | 'step' | 'backStep' | 'continue' | 'next' | 'skip' | 'imBack' | 'inputNote' | 'youWrote'
+  | 'messageLabel' | 'shareMessage' | 'shareHint' | 'toolStart' | 'toolTalk'
+  | 'getReady' | 'breatheIn' | 'breatheOut' | 'breatheDone' | 'youCouldSay' | 'breathHint' | 'verseOpen' | 'verseClose'
+  | 'resultsHeading'; // resultsHeading: the Stories block on a feeling page
+export type Stories = {
+  ui: Record<StoriesUiKey, string>; // placeholders: {companion} {pip} {feelings} {min} {i} {n} {text}
+  cast: Record<StorySpeaker, { name: string; alt: string }>;
+  list: Story[];
+};
+
 export type DemoRoute =
   | '/check-in'
   | '/topics'
@@ -85,6 +152,7 @@ export type DemoRoute =
 export type Content = {
   reviewStatus: string;
   reviewNotes: string[];
+  stories: Stories;
   home: { title: string };
   common: { back: string; needHelpLink: string; needHelpLinkHint: string };
   welcome: {
@@ -414,4 +482,5 @@ export type Content = {
 };
 
 // JSON widens "kind" etc. to string, so a cast is needed. Keep this type in step with content.json.
-export const content = data as Content;
+// JSON also reads the stories' [speaker, text] pairs as string[][], so stories needs its own cast.
+export const content = { ...data, stories: data.stories as unknown as Stories } as Content;

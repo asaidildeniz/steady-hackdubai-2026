@@ -59,7 +59,9 @@
     "DRAFT for reviewer (2 Dec 2026): Find someone for me (findHelper) is a phone-only demo of Abel’s matching plan (docs/MATCHING_PLAN.md, section 6). The student picks a topic (pre-filled from their feeling page), pastor/counsellor/either and how to meet; the app suggests up to three people who are free soonest and know the topic, with their next free times. The heavy tier shows licensed counsellors only, and a crisis never reaches it. The people, office hours and bookings are made up (demo.contacts[].match); there is no server, calendar or request, and the confirmation says so. findHelper.config holds the plan’s weights. All wording is draft.",
     "DRAFT for reviewer (2 Dec 2026): developer’s decision: pastors and counsellors can now sign in (email code, Supabase) and connect Calendly (helperLogin). Their profile is hidden from students until a verifier approves them in the Supabase dashboard. Students still have no account; Find someone reads the approved helpers’ free times and opens the helper’s Calendly page to book. Steady never sees what the student enters on Calendly. This needs the team lead’s and the content reviewer’s sign-off (docs/MATCHING_PLAN.md section 1), and a privacy check.",
     "DRAFT for reviewer (2 Dec 2026): developer’s decision: helper sign-in is hidden from students. There is no visible link any more; three quick taps on the YOUiKI logo and then, within 10 seconds, three on the golden fish on Check in open it, and helpers can also open the steady://helper link. helperLogin.entry is no longer shown. Hiding is not security: helpers only appear in Find someone after a verifier approves them.",
-    "DRAFT for reviewer (2 Dec 2026): the helper server is now live (Supabase project youiki). Free Supabase projects can’t change their email wording, so helpers get Supabase’s standard sign-in email and tap its link on their phone, which opens YOUiKI and signs them in. The code box stays for emails that show a code. Please check the new helper sign-in wording (helperLogin: sendCode, codeSent, codeLabel, linkFailed)."
+    "DRAFT for reviewer (2 Dec 2026): the helper server is now live (Supabase project youiki). Free Supabase projects can’t change their email wording, so helpers get Supabase’s standard sign-in email and tap its link on their phone, which opens YOUiKI and signs them in. The code box stays for emails that show a code. Please check the new helper sign-in wording (helperLogin: sendCode, codeSent, codeLabel, linkFailed).",
+    "DRAFT for reviewer (2 Dec 2026): Stories from Abel's interactive-stories branch: five stories (worry, down, faith, lonely, grades), each as Read through (one page) and Walk through with Maya and Pip (step by step, typed answers checked for crisis words and never kept). Wording copied word for word from Abel's branch; the Read throughs were approved by Abel, Maya and Pip had the counsellor's go-ahead, the walk-through wording and the nine extra Pip lines still need the counsellor's sign-off, Bible references need the pastor's check, and the names Maya and Pip are placeholders.",
+    "DRAFT for reviewer (2 Dec 2026): correction to the Stories note above. Abel approved how the Read throughs are laid out, but his reads-content.js marks some words as new or changed for the Read through page and not yet reviewed by the counsellor. Those marks were taken out when the words moved here, so they are listed now; each needs the counsellor's sign-off (they sit in stories.list[].read: section headings h, pip, lede, end and blocks; some appear in several stories): “Tell one person”; “If no one comes to mind, that”; “You can read”; “Let's look at the worry together, one leaf at a time.”; “Let's go through it”; “What's on your mind most”; “It might be one of these. Read the one that sounds like you.”; “Where you feel it”; “Skip to writing it down, just below.”; “Write it down”; “Paper or your notes app is fine.”; “Look at it”; “If faith is part of your life”; “No rush. We'll go one leaf at a time.”; “What feels hardest”; “And if not right now, that's”; “Name the smallest piece.”; “If it's lasted a while”; “A couple of weeks or more?”; “Read Psalm 13”; “When God seems silent”; “Put one of your questions into words.”; “I'll guard the snacks.”; “I'll sit with you while you read.”; “What it can look like”; “tell them:”; “What's weighing on you”; “You could write:”; “And for this week”. Read through buttons find where to go by their label (Talk to someone, I don't feel safe right now, Open Untangle, or a label starting Breathe); a Draft: prefix is fine, but if you reword one, please tell the developer so the safety button keeps working (a test checks this)."
   ],
   "common": {
     "back": "Back",
@@ -2089,5 +2091,3583 @@
     "signOut": "Sign out",
     "error": "Draft: something went wrong: {message}",
     "linkFailed": "Draft: that sign-in link didn’t work. It may have expired, so ask for a new one."
+  },
+  "stories": {
+    "ui": {
+      "tag": "Draft: Walk through it",
+      "listHeading": "Draft: Which feels closest right now?",
+      "listIntro": "Draft: A few short steps at a time. What you choose shapes the next step, and you can stop whenever you like.",
+      "draftNote": "Draft: Each one can be read on one page, or walked through step by step with {companion} and {pip}. Draft wording, not yet reviewed. Nothing you type is saved or sent anywhere.",
+      "forFeeling": "Draft: For feeling:",
+      "forWhen": "Draft: For when you feel: {feelings}",
+      "howQ": "Draft: How would you like to go through it?",
+      "readTitle": "Draft: Read through",
+      "readBody": "Draft: The whole thing on one page, at your own pace.",
+      "readMeta": "Draft: About {min} min · no typing",
+      "walkTitle": "Draft: Walk through with {companion} and {pip}",
+      "walkBody": "Draft: One step at a time. Your choices shape the next step.",
+      "walkMeta": "Draft: 3–5 min",
+      "allStories": "Draft: All stories",
+      "allTools": "Draft: All tools",
+      "walkInstead": "Draft: Walk through it instead",
+      "welcomeBack": "Draft: Welcome back.",
+      "carryOnQ": "Draft: Would you like to carry on where you left off?",
+      "carryOn": "Draft: Carry on",
+      "chooseAgain": "Draft: Choose again",
+      "step": "Draft: Step {i} of {n}",
+      "backStep": "Draft: Back a step",
+      "continue": "Draft: Continue",
+      "next": "Draft: Next",
+      "skip": "Draft: Skip",
+      "imBack": "Draft: I'm back",
+      "inputNote": "Draft: Nothing you type is saved or sent anywhere. It's gone when you close this.",
+      "youWrote": "Draft: You wrote: “{text}”",
+      "messageLabel": "Draft: Message you could send",
+      "shareMessage": "Draft: Send…",
+      "shareHint": "Draft: Opens your phone’s share menu. You choose who gets it.",
+      "toolStart": "Draft: Start",
+      "toolTalk": "Draft: Call or message",
+      "getReady": "Draft: Get ready",
+      "breatheIn": "Draft: Breathe in · {i} of {n}",
+      "breatheOut": "Draft: Breathe out",
+      "breatheDone": "Draft: Done",
+      "youCouldSay": "Draft: You could say",
+      "breathHint": "Draft: In as it grows, out as it shrinks.",
+      "verseOpen": "Draft: Opens this part",
+      "verseClose": "Draft: Closes this part",
+      "resultsHeading": "Draft: Walk through it with a story"
+    },
+    "cast": {
+      "companion": {
+        "name": "Maya",
+        "alt": "Maya, a student with long dark hair and an orange sweater, smiling and holding a book"
+      },
+      "pip": {
+        "name": "Pip",
+        "alt": "Pip, a small round blue bird with a yellow scarf, sitting on a branch"
+      }
+    },
+    "list": [
+      {
+        "id": "worry",
+        "title": "Draft: When worry won't stop",
+        "intro": "Draft: When your mind keeps going round",
+        "feelings": {
+          "main": [
+            "anxious"
+          ],
+          "also": [
+            "stressed",
+            "overwhelmed",
+            "unsure"
+          ],
+          "writings": [
+            "anxious.worries",
+            "anxious.future"
+          ]
+        },
+        "beats": [
+          "Arrive",
+          "Name it",
+          "Body or head",
+          "Write it",
+          "Look at it",
+          "Faith",
+          "Reach out",
+          "Check out"
+        ],
+        "start": "w.start",
+        "nodes": {
+          "w.start": {
+            "beat": "Arrive",
+            "say": [
+              [
+                "companion",
+                "Hi, I'm Maya."
+              ],
+              [
+                "companion",
+                "Worry can take up a lot of room."
+              ],
+              [
+                "companion",
+                "Worry follows me around too, especially before exams."
+              ],
+              [
+                "companion",
+                "Let's go one small step at a time. You can stop whenever you like."
+              ],
+              [
+                "pip",
+                "And I'm Pip! The small one. Mostly feathers."
+              ]
+            ],
+            "choices": [
+              [
+                "Let's start",
+                "w.what"
+              ]
+            ],
+            "scene": true
+          },
+          "w.what": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "What's on your mind most right now?"
+              ],
+              [
+                "pip",
+                "Mine is usually where the next crumb is coming from."
+              ]
+            ],
+            "choices": [
+              [
+                "Studies or exams",
+                "w.study"
+              ],
+              [
+                "Family",
+                "w.family"
+              ],
+              [
+                "Friends or relationships",
+                "w.friends"
+              ],
+              [
+                "The future",
+                "w.future"
+              ],
+              [
+                "Everything at once",
+                "w.all"
+              ],
+              [
+                "Something else",
+                "w.otherType"
+              ]
+            ]
+          },
+          "w.otherType": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "What's on your mind?"
+              ],
+              [
+                "companion",
+                "Write it the way it sounds in your head."
+              ]
+            ],
+            "input": {
+              "placeholder": "In your own words…",
+              "to": "w.otherSaid",
+              "optional": true
+            }
+          },
+          "w.otherSaid": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "Thank you for putting it into words."
+              ],
+              [
+                "companion",
+                "We'll take it one small step at a time."
+              ]
+            ],
+            "next": "w.where",
+            "echo": true
+          },
+          "w.study": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "Exams and deadlines can fill every thought."
+              ],
+              [
+                "companion",
+                "That's a lot to carry."
+              ]
+            ],
+            "next": "w.where"
+          },
+          "w.family": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "Worrying about family can feel heavy, especially from far away or when you can't fix things."
+              ]
+            ],
+            "next": "w.where"
+          },
+          "w.friends": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "Relationships matter, so worry about them can follow you everywhere."
+              ]
+            ],
+            "next": "w.where"
+          },
+          "w.future": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "Thinking about the future can make today feel heavier."
+              ],
+              [
+                "companion",
+                "We'll stay with today for a few minutes."
+              ]
+            ],
+            "next": "w.where"
+          },
+          "w.all": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "When it's everything at once, it's hard to know where to start."
+              ],
+              [
+                "companion",
+                "We'll pick just one piece."
+              ]
+            ],
+            "next": "w.where"
+          },
+          "w.where": {
+            "beat": "Body or head",
+            "say": [
+              [
+                "companion",
+                "Where do you feel it most right now?"
+              ],
+              [
+                "pip",
+                "Mine goes straight to my feathers. They puff right up."
+              ]
+            ],
+            "choices": [
+              [
+                "In my body: tight chest, racing heart",
+                "w.breathe"
+              ],
+              [
+                "In my head: thoughts going round",
+                "w.write"
+              ],
+              [
+                "I'm not sure",
+                "w.write"
+              ]
+            ]
+          },
+          "w.breathe": {
+            "beat": "Body or head",
+            "say": [
+              [
+                "companion",
+                "Let's slow your body down first."
+              ],
+              [
+                "pip",
+                "In: puff up. Out: back to normal size."
+              ],
+              [
+                "companion",
+                "Three slow breaths. Follow the circle."
+              ]
+            ],
+            "next": "w.after",
+            "breathe": 3
+          },
+          "w.after": {
+            "beat": "Body or head",
+            "say": [
+              [
+                "companion",
+                "Your thoughts can wait a minute."
+              ],
+              [
+                "companion",
+                "Now let's look at the worry itself."
+              ],
+              [
+                "pip",
+                "Your shoulders came down a bit. Mine did too. I don't really have shoulders."
+              ]
+            ],
+            "next": "w.write",
+            "scene": true
+          },
+          "w.write": {
+            "beat": "Write it",
+            "say": [
+              [
+                "companion",
+                "Write down the one worry that's loudest."
+              ],
+              [
+                "companion",
+                "A few words is enough."
+              ],
+              [
+                "pip",
+                "I'd help, but my handwriting is mostly footprints."
+              ]
+            ],
+            "input": {
+              "placeholder": "I'm worried that…",
+              "to": "w.today"
+            }
+          },
+          "w.today": {
+            "beat": "Look at it",
+            "say": [
+              [
+                "pip",
+                "There. Now it's on paper, not only in your head."
+              ],
+              [
+                "companion",
+                "Is this something you can do something about today?"
+              ]
+            ],
+            "choices": [
+              [
+                "Yes, a little",
+                "w.small"
+              ],
+              [
+                "Not today",
+                "w.wait"
+              ],
+              [
+                "I'm not sure",
+                "w.unsure"
+              ]
+            ],
+            "echo": true
+          },
+          "w.small": {
+            "beat": "Look at it",
+            "say": [
+              [
+                "companion",
+                "Pick the smallest piece of it."
+              ],
+              [
+                "companion",
+                "Something you could finish in about ten minutes."
+              ],
+              [
+                "pip",
+                "Ten minutes. I can count to ten. Mostly."
+              ]
+            ],
+            "input": {
+              "placeholder": "My ten-minute step is…",
+              "to": "w.faith",
+              "optional": true
+            }
+          },
+          "w.wait": {
+            "beat": "Look at it",
+            "say": [
+              [
+                "companion",
+                "Then it can wait. You've written it down, so you don't have to keep holding it."
+              ],
+              [
+                "companion",
+                "It's okay to put it down for now."
+              ],
+              [
+                "pip",
+                "I'll sit on it for you. I'm good at sitting."
+              ]
+            ],
+            "next": "w.faith",
+            "scene": true
+          },
+          "w.unsure": {
+            "beat": "Look at it",
+            "say": [
+              [
+                "companion",
+                "That's okay. Worries often mix what we know with what we're guessing."
+              ],
+              [
+                "companion",
+                "Untangle can help you sort the two."
+              ],
+              [
+                "pip",
+                "Untangle is great with knots. I once got stuck in a shoelace for an hour."
+              ]
+            ],
+            "choices": [
+              [
+                "Open Untangle",
+                "@untangle:w.faith"
+              ],
+              [
+                "Skip for now",
+                "w.faith"
+              ]
+            ]
+          },
+          "w.faith": {
+            "beat": "Faith",
+            "say": [
+              [
+                "companion",
+                "Would a short Bible verse help right now?"
+              ]
+            ],
+            "choices": [
+              [
+                "Yes",
+                "w.verse"
+              ],
+              [
+                "Not now",
+                "w.reach"
+              ]
+            ]
+          },
+          "w.verse": {
+            "beat": "Faith",
+            "say": [
+              [
+                "companion",
+                "You don't need perfect words to be honest with God."
+              ]
+            ],
+            "next": "w.reach",
+            "verse": {
+              "ref": "1 Peter 5:7",
+              "quote": "Cast all your anxiety on him because he cares for you."
+            }
+          },
+          "w.reach": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "One more step. Things often feel lighter when someone else knows."
+              ],
+              [
+                "companion",
+                "Who could you tell, even in one line?"
+              ]
+            ],
+            "choices": [
+              [
+                "A friend",
+                "w.msg"
+              ],
+              [
+                "Family",
+                "w.msg"
+              ],
+              [
+                "A pastor or counsellor",
+                "@talk:w.check"
+              ],
+              [
+                "Someone else",
+                "w.who"
+              ],
+              [
+                "No one comes to mind",
+                "w.noone"
+              ]
+            ]
+          },
+          "w.who": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "Who could it be?"
+              ],
+              [
+                "companion",
+                "Just a name or a few words. It's only for you."
+              ]
+            ],
+            "input": {
+              "placeholder": "Someone I could tell is…",
+              "to": "w.msg",
+              "optional": true
+            }
+          },
+          "w.msg": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "You could send this, or say it your own way:"
+              ]
+            ],
+            "choices": [
+              [
+                "I'll send it",
+                "w.check"
+              ],
+              [
+                "Maybe later",
+                "w.check"
+              ]
+            ],
+            "copy": "I've been worrying a lot lately. Can we talk?"
+          },
+          "w.noone": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "That happens to a lot of people, and it's okay."
+              ],
+              [
+                "companion",
+                "There are pastors and counsellors who are there for this. You can call or message one now."
+              ]
+            ],
+            "choices": [
+              [
+                "Talk to someone now",
+                "@talk:w.check"
+              ],
+              [
+                "Not now",
+                "w.check"
+              ]
+            ]
+          },
+          "w.check": {
+            "beat": "Check out",
+            "say": [
+              [
+                "companion",
+                "How do you feel now?"
+              ],
+              [
+                "companion",
+                "Whatever the answer is, it's okay."
+              ]
+            ],
+            "choices": [
+              [
+                "A little lighter",
+                "w.better"
+              ],
+              [
+                "Still heavy",
+                "w.heavy"
+              ]
+            ]
+          },
+          "w.better": {
+            "beat": "Check out",
+            "say": [
+              [
+                "companion",
+                "I'm glad."
+              ],
+              [
+                "companion",
+                "It may come back, and that's normal. You can walk through this again whenever you need to."
+              ],
+              [
+                "pip",
+                "Proud of you. In a small, round way."
+              ]
+            ],
+            "end": [
+              [
+                "Back to Home",
+                "@home"
+              ]
+            ]
+          },
+          "w.heavy": {
+            "beat": "Check out",
+            "say": [
+              [
+                "companion",
+                "Thank you for being honest."
+              ],
+              [
+                "companion",
+                "Some things take longer than a few minutes. You don't have to hold this alone."
+              ]
+            ],
+            "end": [
+              [
+                "Talk to someone now",
+                "@talk:@home"
+              ],
+              [
+                "Breathe for a minute",
+                "@breathe:@home"
+              ],
+              [
+                "I don't feel safe right now",
+                "@help"
+              ],
+              [
+                "Back to Home",
+                "@home"
+              ]
+            ]
+          }
+        },
+        "read": {
+          "tab": "Worry",
+          "kicker": "Read through · about 2 min",
+          "minutes": 2,
+          "pip": "Let's look at the worry together, one leaf at a time.",
+          "lede": [
+            "Worry can take up a lot of room.",
+            "Let's go through it one small step at a time. You can stop whenever you like."
+          ],
+          "secs": [
+            {
+              "h": "What's on your mind most",
+              "blocks": [
+                {
+                  "text": "It might be one of these. Read the one that sounds like you."
+                },
+                {
+                  "twigs": [
+                    [
+                      "Studies or exams",
+                      "Exams and deadlines can fill every thought. That's a lot to carry."
+                    ],
+                    [
+                      "Family",
+                      "Worrying about family can feel heavy, especially from far away or when you can't fix things."
+                    ],
+                    [
+                      "Friends or relationships",
+                      "Relationships matter, so worry about them can follow you everywhere."
+                    ],
+                    [
+                      "The future",
+                      "Thinking about the future can make today feel heavier. We'll stay with today for a few minutes."
+                    ],
+                    [
+                      "Everything at once",
+                      "When it's everything at once, it's hard to know where to start. We'll pick just one piece."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "h": "Where you feel it",
+              "blocks": [
+                {
+                  "ask": "Where do you feel it most right now?"
+                },
+                {
+                  "twigs": [
+                    [
+                      "In my body: tight chest, racing heart",
+                      "Let's slow your body down first. Your thoughts can wait a minute."
+                    ],
+                    [
+                      "In my head: thoughts going round",
+                      "Skip to writing it down, just below."
+                    ]
+                  ]
+                },
+                {
+                  "try": {
+                    "label": "Try this",
+                    "lines": [
+                      "Three slow breaths. Follow the circle."
+                    ],
+                    "breathe": true
+                  }
+                }
+              ]
+            },
+            {
+              "h": "Write it down",
+              "blocks": [
+                {
+                  "text": "Now let's look at the worry itself."
+                },
+                {
+                  "try": {
+                    "label": "Try this",
+                    "lines": [
+                      "Write down the one worry that's loudest.",
+                      "A few words is enough. Paper or your notes app is fine."
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "h": "Look at it",
+              "blocks": [
+                {
+                  "ask": "Is this something you can do something about today?"
+                },
+                {
+                  "twigs": [
+                    [
+                      "Yes, a little",
+                      "Pick the smallest piece of it. Something you could finish in about ten minutes."
+                    ],
+                    [
+                      "Not today",
+                      "Then it can wait. You've written it down, so you don't have to keep holding it. It's okay to put it down for now."
+                    ],
+                    [
+                      "I'm not sure",
+                      "That's okay. Worries often mix what we know with what we're guessing. Untangle can help you sort the two.",
+                      "Open Untangle"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "h": "Faith",
+              "optional": true,
+              "blocks": [
+                {
+                  "verse": {
+                    "label": "If faith is part of your life",
+                    "ref": "1 Peter 5:7",
+                    "quote": "Cast all your anxiety on him because he cares for you.",
+                    "lines": [
+                      "You don't need perfect words to be honest with God."
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "h": "Tell one person",
+              "blocks": [
+                {
+                  "text": "Things often feel lighter when someone else knows."
+                },
+                {
+                  "ask": "Who could you tell, even in one line?"
+                },
+                {
+                  "say": {
+                    "before": "You could send this, or say it your own way:",
+                    "msg": "I've been worrying a lot lately. Can we talk?"
+                  }
+                },
+                {
+                  "text": "If no one comes to mind, that happens to a lot of people, and it's okay. There are pastors and counsellors who are there for this. You can call or message one now."
+                },
+                {
+                  "btns": [
+                    "Talk to someone"
+                  ]
+                }
+              ]
+            }
+          ],
+          "end": [
+            "It may come back, and that's normal. You can read this again whenever you need to.",
+            "Some things take longer than a few minutes. You don't have to hold this alone."
+          ]
+        }
+      },
+      {
+        "id": "down",
+        "title": "Draft: When you're feeling down",
+        "intro": "Draft: When everything takes more effort",
+        "feelings": {
+          "main": [
+            "down"
+          ],
+          "also": [
+            "overwhelmed",
+            "lonely"
+          ],
+          "writings": [
+            "down.low"
+          ]
+        },
+        "beats": [
+          "Arrive",
+          "Name it",
+          "Body first",
+          "Make it smaller",
+          "How long",
+          "Faith",
+          "Reach out",
+          "Check out"
+        ],
+        "start": "d.start",
+        "nodes": {
+          "d.start": {
+            "beat": "Arrive",
+            "say": [
+              [
+                "companion",
+                "Hi, I'm Maya."
+              ],
+              [
+                "companion",
+                "Some days feel heavier than others."
+              ],
+              [
+                "companion",
+                "I've had days like that. Some weeks, lots of them."
+              ],
+              [
+                "companion",
+                "You don't need the right words, or a clear reason, to deserve care."
+              ],
+              [
+                "pip",
+                "I'm Pip. I'll just sit here with you. No rush."
+              ]
+            ],
+            "choices": [
+              [
+                "Let's start",
+                "d.what"
+              ]
+            ],
+            "scene": true
+          },
+          "d.what": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "What feels hardest today?"
+              ]
+            ],
+            "choices": [
+              [
+                "Getting started: bed, messages, anything",
+                "d.starting"
+              ],
+              [
+                "Keeping up with classes",
+                "d.classes"
+              ],
+              [
+                "Feeling alone",
+                "d.alone"
+              ],
+              [
+                "I just feel low and don't know why",
+                "d.unknown"
+              ],
+              [
+                "Something else",
+                "d.otherType"
+              ]
+            ]
+          },
+          "d.otherType": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "What feels hardest?"
+              ],
+              [
+                "companion",
+                "Write it however it comes."
+              ]
+            ],
+            "input": {
+              "placeholder": "In your own words…",
+              "to": "d.otherSaid",
+              "optional": true
+            }
+          },
+          "d.otherSaid": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "Thank you for telling me."
+              ],
+              [
+                "companion",
+                "Let's look after you a little first."
+              ]
+            ],
+            "next": "d.body",
+            "echo": true
+          },
+          "d.starting": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "When everything takes extra effort, small things count."
+              ],
+              [
+                "companion",
+                "Opening this counts too."
+              ]
+            ],
+            "next": "d.body"
+          },
+          "d.classes": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "When classes pile up, it's easy to feel behind on everything."
+              ],
+              [
+                "companion",
+                "We'll make it smaller in a minute."
+              ]
+            ],
+            "next": "d.body"
+          },
+          "d.alone": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "Feeling alone can make everything heavier."
+              ],
+              [
+                "companion",
+                "Before we finish, we'll think about one person you could reach."
+              ]
+            ],
+            "next": "d.body"
+          },
+          "d.unknown": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "You don't need a reason. Low days happen."
+              ]
+            ],
+            "next": "d.body"
+          },
+          "d.body": {
+            "beat": "Body first",
+            "say": [
+              [
+                "companion",
+                "Let's start with your body. Could you do one of these now?"
+              ],
+              [
+                "pip",
+                "I vote for the window. Great views. Sometimes birds."
+              ]
+            ],
+            "choices": [
+              [
+                "Drink some water",
+                "d.pause"
+              ],
+              [
+                "Step outside for a few minutes",
+                "d.pause"
+              ],
+              [
+                "Stretch or open a window",
+                "d.pause"
+              ],
+              [
+                "Something else",
+                "d.bodyType"
+              ],
+              [
+                "Not right now",
+                "d.notnow"
+              ]
+            ]
+          },
+          "d.bodyType": {
+            "beat": "Body first",
+            "say": [
+              [
+                "companion",
+                "What could you do for your body right now?"
+              ],
+              [
+                "companion",
+                "Something small is enough."
+              ]
+            ],
+            "input": {
+              "placeholder": "For example: eat something small",
+              "to": "d.pause",
+              "optional": true
+            }
+          },
+          "d.pause": {
+            "beat": "Body first",
+            "say": [
+              [
+                "companion",
+                "Go ahead. Take your time."
+              ],
+              [
+                "companion",
+                "This will be here when you're back."
+              ],
+              [
+                "pip",
+                "I'll keep your spot warm."
+              ]
+            ],
+            "choices": [
+              [
+                "I'm back",
+                "d.task"
+              ],
+              [
+                "Skip",
+                "d.task"
+              ]
+            ],
+            "pause": true,
+            "scene": true
+          },
+          "d.notnow": {
+            "beat": "Body first",
+            "say": [
+              [
+                "companion",
+                "That's okay. Reading this far is a step too."
+              ],
+              [
+                "pip",
+                "Fair. I'm staying right here too."
+              ]
+            ],
+            "next": "d.task"
+          },
+          "d.task": {
+            "beat": "Make it smaller",
+            "say": [
+              [
+                "companion",
+                "Is there one task sitting on you today?"
+              ]
+            ],
+            "choices": [
+              [
+                "Yes",
+                "d.smaller"
+              ],
+              [
+                "Not really",
+                "d.howlong"
+              ]
+            ]
+          },
+          "d.smaller": {
+            "beat": "Make it smaller",
+            "say": [
+              [
+                "companion",
+                "Let's shrink it. Not “study for the exam”, but “open my notes and read one page”."
+              ],
+              [
+                "companion",
+                "What's the smallest piece?"
+              ],
+              [
+                "pip",
+                "Tiny steps are my speciality. Look at my legs."
+              ]
+            ],
+            "input": {
+              "placeholder": "The smallest piece is…",
+              "to": "d.step"
+            }
+          },
+          "d.step": {
+            "beat": "Make it smaller",
+            "say": [
+              [
+                "companion",
+                "That's your next step."
+              ],
+              [
+                "companion",
+                "It's okay if that's all you manage today."
+              ],
+              [
+                "pip",
+                "I'm counting it. I'm a very generous counter."
+              ]
+            ],
+            "next": "d.howlong",
+            "echo": true
+          },
+          "d.howlong": {
+            "beat": "How long",
+            "say": [
+              [
+                "companion",
+                "How long has it felt like this?"
+              ]
+            ],
+            "choices": [
+              [
+                "A few days",
+                "d.faith"
+              ],
+              [
+                "A couple of weeks or more",
+                "d.longer"
+              ],
+              [
+                "It's getting heavier",
+                "d.longer"
+              ]
+            ]
+          },
+          "d.longer": {
+            "beat": "How long",
+            "say": [
+              [
+                "companion",
+                "Thank you for telling me."
+              ],
+              [
+                "companion",
+                "When a low feeling lasts or keeps getting heavier, it's a good time to talk to a university counsellor or another qualified professional."
+              ]
+            ],
+            "choices": [
+              [
+                "Talk to someone now",
+                "@talk:d.faith"
+              ],
+              [
+                "Continue",
+                "d.faith"
+              ]
+            ]
+          },
+          "d.faith": {
+            "beat": "Faith",
+            "say": [
+              [
+                "companion",
+                "If faith is part of your life, would a short reading help?"
+              ]
+            ],
+            "choices": [
+              [
+                "Yes",
+                "d.verse"
+              ],
+              [
+                "Not now",
+                "d.reach"
+              ]
+            ]
+          },
+          "d.verse": {
+            "beat": "Faith",
+            "say": [
+              [
+                "companion",
+                "An honest prayer from someone in distress, asking God to hear them."
+              ],
+              [
+                "companion",
+                "You can come to God as you are. You don't have to force yourself to feel hopeful."
+              ]
+            ],
+            "next": "d.reach",
+            "verse": {
+              "ref": "Psalm 13"
+            }
+          },
+          "d.reach": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "One more step. Things often feel lighter when someone else knows."
+              ],
+              [
+                "companion",
+                "Who could you tell, even in one line?"
+              ]
+            ],
+            "choices": [
+              [
+                "A friend",
+                "d.msg"
+              ],
+              [
+                "Family",
+                "d.msg"
+              ],
+              [
+                "A pastor or counsellor",
+                "@talk:d.check"
+              ],
+              [
+                "Someone else",
+                "d.who"
+              ],
+              [
+                "No one comes to mind",
+                "d.noone"
+              ]
+            ]
+          },
+          "d.who": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "Who could it be?"
+              ],
+              [
+                "companion",
+                "Just a name or a few words. It's only for you."
+              ]
+            ],
+            "input": {
+              "placeholder": "Someone I could tell is…",
+              "to": "d.msg",
+              "optional": true
+            }
+          },
+          "d.msg": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "You could send this, or say it your own way:"
+              ]
+            ],
+            "choices": [
+              [
+                "I'll send it",
+                "d.check"
+              ],
+              [
+                "Maybe later",
+                "d.check"
+              ]
+            ],
+            "copy": "I've been feeling low lately. Could we talk?"
+          },
+          "d.noone": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "That happens to a lot of people, and it's okay."
+              ],
+              [
+                "companion",
+                "There are pastors and counsellors who are there for this. You can call or message one now."
+              ]
+            ],
+            "choices": [
+              [
+                "Talk to someone now",
+                "@talk:d.check"
+              ],
+              [
+                "Not now",
+                "d.check"
+              ]
+            ]
+          },
+          "d.check": {
+            "beat": "Check out",
+            "say": [
+              [
+                "companion",
+                "How do you feel now?"
+              ],
+              [
+                "companion",
+                "Whatever the answer is, it's okay."
+              ]
+            ],
+            "choices": [
+              [
+                "A little lighter",
+                "d.better"
+              ],
+              [
+                "Still heavy",
+                "d.heavy"
+              ]
+            ]
+          },
+          "d.better": {
+            "beat": "Check out",
+            "say": [
+              [
+                "companion",
+                "I'm glad."
+              ],
+              [
+                "companion",
+                "It may come back, and that's normal. You can walk through this again whenever you need to."
+              ],
+              [
+                "pip",
+                "Proud of you. In a small, round way."
+              ]
+            ],
+            "end": [
+              [
+                "Back to Home",
+                "@home"
+              ]
+            ]
+          },
+          "d.heavy": {
+            "beat": "Check out",
+            "say": [
+              [
+                "companion",
+                "Thank you for being honest."
+              ],
+              [
+                "companion",
+                "Some things take longer than a few minutes. You don't have to hold this alone."
+              ]
+            ],
+            "end": [
+              [
+                "Talk to someone now",
+                "@talk:@home"
+              ],
+              [
+                "Breathe for a minute",
+                "@breathe:@home"
+              ],
+              [
+                "I don't feel safe right now",
+                "@help"
+              ],
+              [
+                "Back to Home",
+                "@home"
+              ]
+            ]
+          }
+        },
+        "read": {
+          "tab": "Feeling down",
+          "kicker": "Read through · about 2 min",
+          "minutes": 2,
+          "pip": "No rush. We'll go one leaf at a time.",
+          "lede": [
+            "Some days feel heavier than others.",
+            "You don't need the right words, or a clear reason, to deserve care."
+          ],
+          "secs": [
+            {
+              "h": "What feels hardest",
+              "blocks": [
+                {
+                  "ask": "What feels hardest today?"
+                },
+                {
+                  "twigs": [
+                    [
+                      "Getting started: bed, messages, anything",
+                      "When everything takes extra effort, small things count. Opening this counts too."
+                    ],
+                    [
+                      "Keeping up with classes",
+                      "When classes pile up, it's easy to feel behind on everything. We'll make it smaller in a minute."
+                    ],
+                    [
+                      "Feeling alone",
+                      "Feeling alone can make everything heavier. Before we finish, we'll think about one person you could reach."
+                    ],
+                    [
+                      "I just feel low and don't know why",
+                      "You don't need a reason. Low days happen."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "h": "Body first",
+              "blocks": [
+                {
+                  "text": "Let's start with your body. Could you do one of these now?"
+                },
+                {
+                  "try": {
+                    "label": "Try this",
+                    "list": [
+                      "Drink some water",
+                      "Step outside for a few minutes",
+                      "Stretch or open a window"
+                    ],
+                    "lines": [
+                      "Go ahead. Take your time. This will be here when you're back."
+                    ]
+                  }
+                },
+                {
+                  "text": "And if not right now, that's okay. Reading this far is a step too."
+                }
+              ]
+            },
+            {
+              "h": "Make it smaller",
+              "blocks": [
+                {
+                  "ask": "Is there one task sitting on you today?"
+                },
+                {
+                  "text": "Let's shrink it. Not “study for the exam”, but “open my notes and read one page”."
+                },
+                {
+                  "try": {
+                    "label": "Try this",
+                    "lines": [
+                      "Name the smallest piece. That's your next step.",
+                      "It's okay if that's all you manage today."
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "h": "If it's lasted a while",
+              "blocks": [
+                {
+                  "safe": {
+                    "label": "A couple of weeks or more?",
+                    "lines": [
+                      "When a low feeling lasts or keeps getting heavier, it's a good time to talk to a university counsellor or another qualified professional."
+                    ],
+                    "btns": [
+                      "Talk to someone"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "h": "Faith",
+              "optional": true,
+              "blocks": [
+                {
+                  "verse": {
+                    "label": "If faith is part of your life",
+                    "ref": "Psalm 13",
+                    "lines": [
+                      "An honest prayer from someone in distress, asking God to hear them.",
+                      "You can come to God as you are. You don't have to force yourself to feel hopeful."
+                    ],
+                    "open": "Read Psalm 13"
+                  }
+                }
+              ]
+            },
+            {
+              "h": "Tell one person",
+              "blocks": [
+                {
+                  "text": "Things often feel lighter when someone else knows."
+                },
+                {
+                  "ask": "Who could you tell, even in one line?"
+                },
+                {
+                  "say": {
+                    "before": "You could send this, or say it your own way:",
+                    "msg": "I've been feeling low lately. Could we talk?"
+                  }
+                },
+                {
+                  "text": "If no one comes to mind, that happens to a lot of people, and it's okay. There are pastors and counsellors who are there for this. You can call or message one now."
+                },
+                {
+                  "btns": [
+                    "Talk to someone"
+                  ]
+                }
+              ]
+            }
+          ],
+          "end": [
+            "It may come back, and that's normal. You can read this again whenever you need to.",
+            "Some things take longer than a few minutes. You don't have to hold this alone."
+          ]
+        }
+      },
+      {
+        "id": "faith",
+        "title": "Draft: Questions about faith or doubt",
+        "intro": "Draft: When God feels distant",
+        "feelings": {
+          "main": [
+            "faith"
+          ],
+          "also": [],
+          "writings": [
+            "faith.doubt",
+            "faith.distant"
+          ]
+        },
+        "beats": [
+          "Arrive",
+          "Name it",
+          "Elijah",
+          "God's quiet voice",
+          "Your questions",
+          "A little break",
+          "Remember",
+          "Reach out",
+          "Check out"
+        ],
+        "start": "f.start",
+        "nodes": {
+          "f.start": {
+            "beat": "Arrive",
+            "say": [
+              [
+                "companion",
+                "Have you ever felt like the world is getting too loud, but God seems distant?"
+              ]
+            ],
+            "choices": [
+              [
+                "Yes, that's how it feels",
+                "f.silent"
+              ],
+              [
+                "Sometimes",
+                "f.silent"
+              ],
+              [
+                "I'm not sure",
+                "f.silent"
+              ]
+            ]
+          },
+          "f.silent": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "It’s like He sees everything you're going through but remains silent."
+              ],
+              [
+                "companion",
+                "You have so many questions, yet no answers, and all you want to do is sleep it away, drown it out with music, or bury yourself in work."
+              ],
+              [
+                "companion",
+                "Which sounds most like you?"
+              ]
+            ],
+            "choices": [
+              [
+                "Sleep it away",
+                "f.sleep"
+              ],
+              [
+                "Drown it out with music",
+                "f.music"
+              ],
+              [
+                "Bury myself in work",
+                "f.work"
+              ],
+              [
+                "Something else",
+                "f.otherType"
+              ]
+            ]
+          },
+          "f.otherType": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "What do you find yourself doing?"
+              ],
+              [
+                "companion",
+                "Write it in your own words."
+              ]
+            ],
+            "input": {
+              "placeholder": "In your own words…",
+              "to": "f.other",
+              "optional": true
+            }
+          },
+          "f.sleep": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "Sleep can feel like the only break from the questions."
+              ]
+            ],
+            "next": "f.elijah"
+          },
+          "f.music": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "Music can fill the quiet when the quiet feels too heavy."
+              ]
+            ],
+            "next": "f.elijah"
+          },
+          "f.work": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "Keeping busy can feel easier than sitting with the questions."
+              ]
+            ],
+            "next": "f.elijah"
+          },
+          "f.other": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "Whatever you reach for, it makes sense that you want some relief."
+              ]
+            ],
+            "next": "f.elijah",
+            "echo": true
+          },
+          "f.elijah": {
+            "beat": "Elijah",
+            "say": [
+              [
+                "companion",
+                "You're not alone in feeling this way."
+              ],
+              [
+                "companion",
+                "Even Elijah, a man of God, reached a point where he felt so overwhelmed that he wanted everything to end (1 Kings 19:1–18)."
+              ]
+            ],
+            "choices": [
+              [
+                "Continue",
+                "f.elijah2"
+              ],
+              [
+                "I've felt like that too",
+                "f.felt"
+              ]
+            ]
+          },
+          "f.felt": {
+            "beat": "Elijah",
+            "say": [
+              [
+                "companion",
+                "Thank you for telling me."
+              ],
+              [
+                "companion",
+                "If you are thinking about ending your life, or you can't keep yourself safe, please reach out to someone now."
+              ]
+            ],
+            "choices": [
+              [
+                "I don't feel safe right now",
+                "@help"
+              ],
+              [
+                "Talk to someone now",
+                "@talk:f.elijah2"
+              ],
+              [
+                "Keep reading",
+                "f.elijah2"
+              ]
+            ]
+          },
+          "f.elijah2": {
+            "beat": "Elijah",
+            "say": [
+              [
+                "companion",
+                "He withdrew from the chaos, exhausted and desperate for rest."
+              ],
+              [
+                "companion",
+                "But God didn't scold him or demand more from him."
+              ]
+            ],
+            "next": "f.elijah3"
+          },
+          "f.elijah3": {
+            "beat": "Elijah",
+            "say": [
+              [
+                "companion",
+                "Instead, He sent an angel to provide food and strength."
+              ],
+              [
+                "companion",
+                "And when God finally spoke, He did so in a gentle whisper."
+              ]
+            ],
+            "next": "f.quiet"
+          },
+          "f.quiet": {
+            "beat": "God's quiet voice",
+            "say": [
+              [
+                "companion",
+                "God's voice is quiet because He doesn't want to add to the world's noise and chaos."
+              ],
+              [
+                "companion",
+                "Sometimes we can miss it amidst the chaos."
+              ]
+            ],
+            "next": "f.there"
+          },
+          "f.there": {
+            "beat": "God's quiet voice",
+            "say": [
+              [
+                "companion",
+                "Even when He seems silent, He is still there, supporting you, understanding your struggles, and reminding you that you don't have to carry everything alone."
+              ],
+              [
+                "companion",
+                "His plans include you and your needs, too."
+              ]
+            ],
+            "next": "f.questions"
+          },
+          "f.questions": {
+            "beat": "Your questions",
+            "say": [
+              [
+                "companion",
+                "He will never push away your questions; He will always answer them."
+              ],
+              [
+                "companion",
+                "In fact, that’s what Jesus did His whole life!"
+              ],
+              [
+                "companion",
+                "Would you like to put one of your questions into words?"
+              ]
+            ],
+            "choices": [
+              [
+                "Yes",
+                "f.ask"
+              ],
+              [
+                "Not now",
+                "f.break"
+              ]
+            ]
+          },
+          "f.ask": {
+            "beat": "Your questions",
+            "say": [
+              [
+                "companion",
+                "Write it the way it sounds in your head."
+              ],
+              [
+                "companion",
+                "It doesn't have to be tidy."
+              ]
+            ],
+            "input": {
+              "placeholder": "My question is…",
+              "to": "f.asked"
+            }
+          },
+          "f.asked": {
+            "beat": "Your questions",
+            "say": [
+              [
+                "companion",
+                "You can bring this question to God just as it is."
+              ],
+              [
+                "companion",
+                "A pastor you trust can sit with it with you too."
+              ]
+            ],
+            "next": "f.break",
+            "echo": true
+          },
+          "f.break": {
+            "beat": "A little break",
+            "say": [
+              [
+                "companion",
+                "So give yourself a little break!"
+              ],
+              [
+                "companion",
+                "Take a nap, grab a snack as a reward, or simply take five minutes to breathe and unwind before getting back to your day."
+              ],
+              [
+                "companion",
+                "Never underestimate the power of a snack and some good rest!"
+              ],
+              [
+                "pip",
+                "I'll guard the snacks."
+              ]
+            ],
+            "choices": [
+              [
+                "Take a nap",
+                "f.rest"
+              ],
+              [
+                "Grab a snack",
+                "f.rest"
+              ],
+              [
+                "Take five minutes to breathe",
+                "@breathe:f.remember"
+              ],
+              [
+                "Something else",
+                "f.restType"
+              ],
+              [
+                "Maybe later",
+                "f.remember"
+              ]
+            ],
+            "scene": true
+          },
+          "f.restType": {
+            "beat": "A little break",
+            "say": [
+              [
+                "companion",
+                "What would give you a little break?"
+              ],
+              [
+                "pip",
+                "Bird tip: a sunny window ledge works wonders."
+              ]
+            ],
+            "input": {
+              "placeholder": "In your own words…",
+              "to": "f.rest",
+              "optional": true
+            }
+          },
+          "f.rest": {
+            "beat": "A little break",
+            "say": [
+              [
+                "companion",
+                "Go ahead. Take your time."
+              ],
+              [
+                "companion",
+                "This will be here when you're back."
+              ],
+              [
+                "pip",
+                "Take your time. I'll be on my branch."
+              ]
+            ],
+            "choices": [
+              [
+                "I'm back",
+                "f.remember"
+              ],
+              [
+                "Skip",
+                "f.remember"
+              ]
+            ],
+            "pause": true
+          },
+          "f.remember": {
+            "beat": "Remember",
+            "say": [
+              [
+                "companion",
+                "Remember, you are never alone."
+              ],
+              [
+                "companion",
+                "God has not left you to carry your burdens by yourself (Matthew 11:28; Numbers 11:10-17)."
+              ]
+            ],
+            "next": "f.reach",
+            "scene": true
+          },
+          "f.reach": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "One more step. Things often feel lighter when someone else knows."
+              ],
+              [
+                "companion",
+                "Who could you tell, even in one line?"
+              ]
+            ],
+            "choices": [
+              [
+                "A friend",
+                "f.msg"
+              ],
+              [
+                "Family",
+                "f.msg"
+              ],
+              [
+                "A pastor or counsellor",
+                "@talk:f.check"
+              ],
+              [
+                "Someone else",
+                "f.who"
+              ],
+              [
+                "No one comes to mind",
+                "f.noone"
+              ]
+            ]
+          },
+          "f.who": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "Who could it be?"
+              ],
+              [
+                "companion",
+                "Just a name or a few words. It's only for you."
+              ]
+            ],
+            "input": {
+              "placeholder": "Someone I could tell is…",
+              "to": "f.msg",
+              "optional": true
+            }
+          },
+          "f.msg": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "You could send this, or say it your own way:"
+              ]
+            ],
+            "choices": [
+              [
+                "I'll send it",
+                "f.check"
+              ],
+              [
+                "Maybe later",
+                "f.check"
+              ]
+            ],
+            "copy": "I've had a lot of questions about my faith lately. Could we talk?"
+          },
+          "f.noone": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "That happens to a lot of people, and it's okay."
+              ],
+              [
+                "companion",
+                "There are pastors and counsellors who are there for this. You can call or message one now."
+              ]
+            ],
+            "choices": [
+              [
+                "Talk to someone now",
+                "@talk:f.check"
+              ],
+              [
+                "Not now",
+                "f.check"
+              ]
+            ]
+          },
+          "f.check": {
+            "beat": "Check out",
+            "say": [
+              [
+                "companion",
+                "How do you feel now?"
+              ],
+              [
+                "companion",
+                "Whatever the answer is, it's okay."
+              ]
+            ],
+            "choices": [
+              [
+                "A little lighter",
+                "f.better"
+              ],
+              [
+                "Still heavy",
+                "f.heavy"
+              ]
+            ]
+          },
+          "f.better": {
+            "beat": "Check out",
+            "say": [
+              [
+                "companion",
+                "I'm glad."
+              ],
+              [
+                "companion",
+                "It may come back, and that's normal. You can walk through this again whenever you need to."
+              ],
+              [
+                "pip",
+                "Proud of you. In a small, round way."
+              ]
+            ],
+            "end": [
+              [
+                "Back to Home",
+                "@home"
+              ]
+            ]
+          },
+          "f.heavy": {
+            "beat": "Check out",
+            "say": [
+              [
+                "companion",
+                "Thank you for being honest."
+              ],
+              [
+                "companion",
+                "Some things take longer than a few minutes. You don't have to hold this alone."
+              ]
+            ],
+            "end": [
+              [
+                "Talk to someone now",
+                "@talk:@home"
+              ],
+              [
+                "Breathe for a minute",
+                "@breathe:@home"
+              ],
+              [
+                "I don't feel safe right now",
+                "@help"
+              ],
+              [
+                "Back to Home",
+                "@home"
+              ]
+            ]
+          }
+        },
+        "read": {
+          "tab": "Faith or doubt",
+          "kicker": "Read through · about 3 min",
+          "minutes": 3,
+          "pip": null,
+          "lede": [
+            "Have you ever felt like the world is getting too loud, but God seems distant?"
+          ],
+          "secs": [
+            {
+              "h": "When God seems silent",
+              "blocks": [
+                {
+                  "text": "It’s like He sees everything you're going through but remains silent."
+                },
+                {
+                  "text": "You have so many questions, yet no answers, and all you want to do is sleep it away, drown it out with music, or bury yourself in work."
+                }
+              ]
+            },
+            {
+              "h": "Elijah",
+              "blocks": [
+                {
+                  "text": "You're not alone in feeling this way."
+                },
+                {
+                  "text": "Even Elijah, a man of God, reached a point where he felt so overwhelmed that he wanted everything to end (1 Kings 19:1–18)."
+                },
+                {
+                  "safe": {
+                    "label": "If you don't feel safe",
+                    "lines": [
+                      "If you are thinking about ending your life, or you can't keep yourself safe, please reach out to someone now."
+                    ],
+                    "btns": [
+                      "I don't feel safe right now"
+                    ]
+                  }
+                },
+                {
+                  "text": "He withdrew from the chaos, exhausted and desperate for rest."
+                },
+                {
+                  "text": "But God didn't scold him or demand more from him."
+                },
+                {
+                  "text": "Instead, He sent an angel to provide food and strength."
+                },
+                {
+                  "pull": "And when God finally spoke, He did so in a gentle whisper."
+                }
+              ]
+            },
+            {
+              "h": "God's quiet voice",
+              "blocks": [
+                {
+                  "text": "God's voice is quiet because He doesn't want to add to the world's noise and chaos. Sometimes we can miss it amidst the chaos."
+                },
+                {
+                  "text": "Even when He seems silent, He is still there, supporting you, understanding your struggles, and reminding you that you don't have to carry everything alone."
+                },
+                {
+                  "text": "His plans include you and your needs, too."
+                }
+              ]
+            },
+            {
+              "h": "Your questions",
+              "blocks": [
+                {
+                  "text": "He will never push away your questions; He will always answer them."
+                },
+                {
+                  "text": "In fact, that’s what Jesus did His whole life!"
+                },
+                {
+                  "try": {
+                    "label": "Try this",
+                    "lines": [
+                      "Put one of your questions into words. Write it the way it sounds in your head. It doesn't have to be tidy.",
+                      "A pastor you trust can sit with it with you too."
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "h": "A little break",
+              "blocks": [
+                {
+                  "text": "So give yourself a little break!"
+                },
+                {
+                  "try": {
+                    "label": "Try this",
+                    "lines": [
+                      "Take a nap, grab a snack as a reward, or simply take five minutes to breathe and unwind before getting back to your day."
+                    ],
+                    "breathe": true
+                  }
+                },
+                {
+                  "text": "Never underestimate the power of a snack and some good rest!"
+                },
+                {
+                  "pip": "I'll guard the snacks."
+                }
+              ]
+            },
+            {
+              "h": "Remember",
+              "blocks": [
+                {
+                  "verse": {
+                    "always": true,
+                    "label": "Remember",
+                    "lines": [
+                      "Remember, you are never alone.",
+                      "God has not left you to carry your burdens by yourself (Matthew 11:28; Numbers 11:10-17)."
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "h": "Tell one person",
+              "blocks": [
+                {
+                  "text": "Things often feel lighter when someone else knows."
+                },
+                {
+                  "ask": "Who could you tell, even in one line?"
+                },
+                {
+                  "say": {
+                    "before": "You could send this, or say it your own way:",
+                    "msg": "I've had a lot of questions about my faith lately. Could we talk?"
+                  }
+                },
+                {
+                  "text": "If no one comes to mind, that happens to a lot of people, and it's okay. There are pastors and counsellors who are there for this. You can call or message one now."
+                },
+                {
+                  "btns": [
+                    "Talk to someone"
+                  ]
+                }
+              ]
+            }
+          ],
+          "end": [
+            "It may come back, and that's normal. You can read this again whenever you need to.",
+            "Some things take longer than a few minutes. You don't have to hold this alone."
+          ]
+        }
+      },
+      {
+        "id": "lonely",
+        "title": "Draft: When you feel isolated",
+        "intro": "Draft: When you feel alone, even around people",
+        "feelings": {
+          "main": [
+            "lonely"
+          ],
+          "also": [
+            "rejected"
+          ],
+          "writings": [
+            "rejected.social"
+          ]
+        },
+        "beats": [
+          "Arrive",
+          "Name it",
+          "What it means",
+          "One small step",
+          "Faith",
+          "Reach out",
+          "Check out"
+        ],
+        "start": "l.start",
+        "nodes": {
+          "l.start": {
+            "beat": "Arrive",
+            "say": [
+              [
+                "companion",
+                "Hi, I'm Maya."
+              ],
+              [
+                "companion",
+                "You might be around people every day and still feel alone."
+              ],
+              [
+                "companion",
+                "I've felt that too. Let's take it one small step at a time. You can stop whenever you like."
+              ],
+              [
+                "pip",
+                "And I'm Pip! The small one. Mostly feathers."
+              ]
+            ],
+            "choices": [
+              [
+                "Let's start",
+                "l.what"
+              ]
+            ],
+            "scene": true
+          },
+          "l.what": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "Which sounds most like you right now?"
+              ]
+            ],
+            "choices": [
+              [
+                "Others are making plans without me",
+                "l.plans"
+              ],
+              [
+                "I'm not sure where I fit",
+                "l.fit"
+              ],
+              [
+                "I don't have a friend I can talk to right now",
+                "l.nofriend"
+              ],
+              [
+                "I'm far from home",
+                "l.home"
+              ],
+              [
+                "Something else",
+                "l.otherType"
+              ]
+            ]
+          },
+          "l.otherType": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "What does it feel like? Write it the way it sounds in your head."
+              ]
+            ],
+            "input": {
+              "placeholder": "In your own words…",
+              "to": "l.otherSaid",
+              "optional": true
+            }
+          },
+          "l.otherSaid": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "Thank you for putting it into words."
+              ],
+              [
+                "companion",
+                "Feeling alone is hard, and it makes sense that it weighs on you."
+              ]
+            ],
+            "next": "l.means",
+            "echo": true
+          },
+          "l.plans": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "Perhaps you see others making plans or sharing inside jokes, while you're unsure where you fit."
+              ],
+              [
+                "companion",
+                "For me it was photos from a weekend trip I wasn't asked on."
+              ],
+              [
+                "pip",
+                "Mind if I sit with you for a bit?"
+              ]
+            ],
+            "next": "l.means",
+            "scene": true
+          },
+          "l.fit": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "Not knowing where you fit can make every day feel longer."
+              ],
+              [
+                "companion",
+                "A lot of students feel this, even when it looks like no one else does."
+              ]
+            ],
+            "next": "l.means"
+          },
+          "l.nofriend": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "If you don't have a friend you can talk to right now, reaching out may feel awkward or tiring."
+              ],
+              [
+                "companion",
+                "I know. I've had weeks like that."
+              ]
+            ],
+            "next": "l.means"
+          },
+          "l.home": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "Being far from home can make the quiet moments the loneliest."
+              ],
+              [
+                "companion",
+                "Missing people is a sign of how much they matter to you."
+              ],
+              [
+                "pip",
+                "I'm far from my nest too. We can be far from home together."
+              ]
+            ],
+            "next": "l.means",
+            "scene": true
+          },
+          "l.means": {
+            "beat": "What it means",
+            "say": [
+              [
+                "companion",
+                "I used to think it meant something was wrong with me."
+              ],
+              [
+                "companion",
+                "That doesn't mean you're unlikeable or that things can't change."
+              ],
+              [
+                "companion",
+                "It means you deserve support as you look for connection."
+              ]
+            ],
+            "next": "l.small"
+          },
+          "l.small": {
+            "beat": "One small step",
+            "say": [
+              [
+                "companion",
+                "Is there one small way to be around people this week? It doesn't have to be a conversation yet."
+              ],
+              [
+                "pip",
+                "Tip: sit near the snacks. People always end up near the snacks."
+              ]
+            ],
+            "choices": [
+              [
+                "Study somewhere busy, like the library",
+                "l.picked"
+              ],
+              [
+                "Say hi to one person in class",
+                "l.picked"
+              ],
+              [
+                "Go to one society or church event",
+                "l.picked"
+              ],
+              [
+                "Something else",
+                "l.smallType"
+              ],
+              [
+                "Not this week",
+                "l.notyet"
+              ]
+            ],
+            "scene": true
+          },
+          "l.smallType": {
+            "beat": "One small step",
+            "say": [
+              [
+                "companion",
+                "What could you try? Something small is enough."
+              ]
+            ],
+            "input": {
+              "placeholder": "This week I could…",
+              "to": "l.picked",
+              "optional": true
+            }
+          },
+          "l.picked": {
+            "beat": "One small step",
+            "say": [
+              [
+                "companion",
+                "Building connection can take time, and small steps add up."
+              ],
+              [
+                "pip",
+                "See? Small. Like me. Still counts."
+              ]
+            ],
+            "next": "l.faith",
+            "scene": true
+          },
+          "l.notyet": {
+            "beat": "One small step",
+            "say": [
+              [
+                "companion",
+                "That's okay. Reaching out may feel awkward or tiring right now."
+              ],
+              [
+                "companion",
+                "There's another way to start, coming up."
+              ]
+            ],
+            "next": "l.faith"
+          },
+          "l.faith": {
+            "beat": "Faith",
+            "say": [
+              [
+                "companion",
+                "If Christian faith is part of your life, would a short verse help?"
+              ]
+            ],
+            "choices": [
+              [
+                "Yes",
+                "l.verse"
+              ],
+              [
+                "Not now",
+                "l.service"
+              ]
+            ]
+          },
+          "l.verse": {
+            "beat": "Faith",
+            "say": [
+              [
+                "companion",
+                "You are seen, even when you feel unnoticed."
+              ],
+              [
+                "companion",
+                "Building connection can take time, and you don't have to work it out alone."
+              ]
+            ],
+            "next": "l.service",
+            "verse": {
+              "ref": "Psalm 139:1 (NIV)",
+              "quote": "You have searched me, LORD, and you know me."
+            }
+          },
+          "l.service": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "Here's what helped me most. Contact your university's student support or counselling service and tell them, “I've been feeling isolated and would like help finding a way to connect.”"
+              ],
+              [
+                "companion",
+                "You don't need to know exactly what to ask for; you can begin with how things have been feeling."
+              ]
+            ],
+            "choices": [
+              [
+                "Help me with the words",
+                "l.msg"
+              ],
+              [
+                "Tell someone else first",
+                "l.reach"
+              ],
+              [
+                "Talk to someone now",
+                "@talk:l.check"
+              ]
+            ]
+          },
+          "l.reach": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "One more step. Things often feel lighter when someone else knows."
+              ],
+              [
+                "companion",
+                "Who could you tell, even in one line?"
+              ]
+            ],
+            "choices": [
+              [
+                "A friend",
+                "l.msg"
+              ],
+              [
+                "Family",
+                "l.msg"
+              ],
+              [
+                "A pastor or counsellor",
+                "@talk:l.check"
+              ],
+              [
+                "Someone else",
+                "l.who"
+              ],
+              [
+                "No one comes to mind",
+                "l.noone"
+              ]
+            ]
+          },
+          "l.who": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "Who could it be?"
+              ],
+              [
+                "companion",
+                "Just a name or a few words. It's only for you."
+              ]
+            ],
+            "input": {
+              "placeholder": "Someone I could tell is…",
+              "to": "l.msg",
+              "optional": true
+            }
+          },
+          "l.msg": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "You could send this, or say it your own way:"
+              ]
+            ],
+            "choices": [
+              [
+                "I'll send it",
+                "l.check"
+              ],
+              [
+                "Maybe later",
+                "l.check"
+              ]
+            ],
+            "copy": "I've been feeling isolated and would like help finding a way to connect."
+          },
+          "l.noone": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "That happens to a lot of people, and it's okay."
+              ],
+              [
+                "companion",
+                "There are pastors and counsellors who are there for this. You can call or message one now."
+              ]
+            ],
+            "choices": [
+              [
+                "Talk to someone now",
+                "@talk:l.check"
+              ],
+              [
+                "Not now",
+                "l.check"
+              ]
+            ]
+          },
+          "l.check": {
+            "beat": "Check out",
+            "say": [
+              [
+                "companion",
+                "How do you feel now?"
+              ],
+              [
+                "companion",
+                "Whatever the answer is, it's okay."
+              ]
+            ],
+            "choices": [
+              [
+                "A little lighter",
+                "l.better"
+              ],
+              [
+                "Still heavy",
+                "l.heavy"
+              ]
+            ]
+          },
+          "l.better": {
+            "beat": "Check out",
+            "say": [
+              [
+                "companion",
+                "I'm glad."
+              ],
+              [
+                "companion",
+                "It may come back, and that's normal. You can walk through this again whenever you need to."
+              ],
+              [
+                "pip",
+                "Proud of you. In a small, round way."
+              ]
+            ],
+            "end": [
+              [
+                "Back to Home",
+                "@home"
+              ]
+            ]
+          },
+          "l.heavy": {
+            "beat": "Check out",
+            "say": [
+              [
+                "companion",
+                "Thank you for being honest."
+              ],
+              [
+                "companion",
+                "Some things take longer than a few minutes. You don't have to hold this alone."
+              ]
+            ],
+            "end": [
+              [
+                "Talk to someone now",
+                "@talk:@home"
+              ],
+              [
+                "Breathe for a minute",
+                "@breathe:@home"
+              ],
+              [
+                "I don't feel safe right now",
+                "@help"
+              ],
+              [
+                "Back to Home",
+                "@home"
+              ]
+            ]
+          }
+        },
+        "read": {
+          "tab": "Feeling isolated",
+          "kicker": "Read through · about 2 min",
+          "minutes": 2,
+          "pip": "I'll sit with you while you read.",
+          "lede": [
+            "You might be around people every day and still feel alone."
+          ],
+          "secs": [
+            {
+              "h": "What it can look like",
+              "blocks": [
+                {
+                  "twigs": [
+                    [
+                      "Others are making plans without me",
+                      "Perhaps you see others making plans or sharing inside jokes, while you're unsure where you fit."
+                    ],
+                    [
+                      "I'm not sure where I fit",
+                      "Not knowing where you fit can make every day feel longer. A lot of students feel this, even when it looks like no one else does."
+                    ],
+                    [
+                      "I don't have a friend I can talk to right now",
+                      "If you don't have a friend you can talk to right now, reaching out may feel awkward or tiring."
+                    ],
+                    [
+                      "I'm far from home",
+                      "Being far from home can make the quiet moments the loneliest. Missing people is a sign of how much they matter to you."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "h": "What it means",
+              "blocks": [
+                {
+                  "pull": "That doesn't mean you're unlikeable or that things can't change."
+                },
+                {
+                  "text": "It means you deserve support as you look for connection."
+                }
+              ]
+            },
+            {
+              "h": "One small step",
+              "blocks": [
+                {
+                  "text": "Is there one small way to be around people this week? It doesn't have to be a conversation yet."
+                },
+                {
+                  "try": {
+                    "label": "Try this",
+                    "list": [
+                      "Study somewhere busy, like the library",
+                      "Say hi to one person in class",
+                      "Go to one society or church event"
+                    ],
+                    "lines": [
+                      "Building connection can take time, and small steps add up."
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "h": "Faith",
+              "optional": true,
+              "blocks": [
+                {
+                  "verse": {
+                    "label": "If Christian faith is part of your life",
+                    "ref": "Psalm 139:1 (NIV)",
+                    "quote": "You have searched me, LORD, and you know me.",
+                    "lines": [
+                      "You are seen, even when you feel unnoticed.",
+                      "Building connection can take time, and you don't have to work it out alone."
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "h": "Reach out",
+              "blocks": [
+                {
+                  "text": "Contact your university's student support or counselling service and tell them:"
+                },
+                {
+                  "say": {
+                    "msg": "I've been feeling isolated and would like help finding a way to connect."
+                  }
+                },
+                {
+                  "text": "You don't need to know exactly what to ask for; you can begin with how things have been feeling."
+                },
+                {
+                  "btns": [
+                    "Talk to someone"
+                  ]
+                }
+              ]
+            }
+          ],
+          "end": [
+            "It may come back, and that's normal. You can read this again whenever you need to.",
+            "Some things take longer than a few minutes. You don't have to hold this alone."
+          ]
+        }
+      },
+      {
+        "id": "grades",
+        "title": "Draft: When your grades aren't going well",
+        "intro": "Draft: When a result knocks you",
+        "feelings": {
+          "main": [
+            "stressed"
+          ],
+          "also": [
+            "anxious",
+            "insecure"
+          ],
+          "writings": [
+            "stressed.grades"
+          ]
+        },
+        "beats": [
+          "Arrive",
+          "Name it",
+          "Slow down",
+          "The whole story",
+          "Next step",
+          "Faith",
+          "Reach out",
+          "Check out"
+        ],
+        "start": "g.start",
+        "nodes": {
+          "g.start": {
+            "beat": "Arrive",
+            "say": [
+              [
+                "companion",
+                "Hi, I'm Maya."
+              ],
+              [
+                "companion",
+                "Seeing a low grade can feel frightening."
+              ],
+              [
+                "companion",
+                "Let's slow down and take this one step at a time."
+              ],
+              [
+                "pip",
+                "I'm Pip. I'll sit on the grade for you, so you don't have to look at it right now."
+              ]
+            ],
+            "choices": [
+              [
+                "Let's start",
+                "g.what"
+              ]
+            ],
+            "scene": true
+          },
+          "g.what": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "What's weighing on you most about it?"
+              ]
+            ],
+            "choices": [
+              [
+                "Disappointing my family",
+                "g.family"
+              ],
+              [
+                "Falling behind",
+                "g.behind"
+              ],
+              [
+                "What it means for my future",
+                "g.future"
+              ],
+              [
+                "Feeling like I've failed",
+                "g.failed"
+              ],
+              [
+                "Something else",
+                "g.otherType"
+              ]
+            ]
+          },
+          "g.otherType": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "What's weighing on you? Write it however it comes."
+              ]
+            ],
+            "input": {
+              "placeholder": "In your own words…",
+              "to": "g.otherSaid",
+              "optional": true
+            }
+          },
+          "g.otherSaid": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "Thank you for telling me."
+              ],
+              [
+                "companion",
+                "Let's take it one piece at a time."
+              ]
+            ],
+            "next": "g.slow",
+            "echo": true
+          },
+          "g.family": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "You might worry about disappointing your family."
+              ],
+              [
+                "companion",
+                "That worry shows how much you care about them."
+              ]
+            ],
+            "next": "g.slow"
+          },
+          "g.behind": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "You might worry about falling behind."
+              ],
+              [
+                "companion",
+                "It can feel like everyone else is ahead. Usually they're not as far ahead as it looks."
+              ]
+            ],
+            "next": "g.slow"
+          },
+          "g.future": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "You might worry about what this means for your future."
+              ],
+              [
+                "companion",
+                "Let's stay with today for a minute."
+              ]
+            ],
+            "next": "g.slow"
+          },
+          "g.failed": {
+            "beat": "Name it",
+            "say": [
+              [
+                "companion",
+                "One result can make you feel like you've failed."
+              ],
+              [
+                "companion",
+                "Feeling it doesn't make it true."
+              ]
+            ],
+            "next": "g.slow"
+          },
+          "g.slow": {
+            "beat": "Slow down",
+            "say": [
+              [
+                "companion",
+                "It can be hard to think clearly when all those worries arrive at once."
+              ],
+              [
+                "pip",
+                "I'm basically a balloon. Breathe with me?"
+              ]
+            ],
+            "choices": [
+              [
+                "Breathe for a minute first",
+                "g.breathe"
+              ],
+              [
+                "I'm okay to keep going",
+                "g.whole"
+              ]
+            ],
+            "scene": true
+          },
+          "g.breathe": {
+            "beat": "Slow down",
+            "say": [
+              [
+                "pip",
+                "In: puff up. Out: back to normal size."
+              ],
+              [
+                "companion",
+                "Three slow breaths. Follow the circle."
+              ]
+            ],
+            "next": "g.whole",
+            "breathe": 3
+          },
+          "g.whole": {
+            "beat": "The whole story",
+            "say": [
+              [
+                "companion",
+                "A grade matters, but it does not tell the whole story of who you are or what you can do next."
+              ]
+            ],
+            "next": "g.next"
+          },
+          "g.next": {
+            "beat": "Next step",
+            "say": [
+              [
+                "companion",
+                "What would help most next?"
+              ]
+            ],
+            "choices": [
+              [
+                "Understand what went wrong",
+                "g.contact"
+              ],
+              [
+                "Plan the rest of the semester",
+                "g.plan"
+              ],
+              [
+                "I'm not sure yet",
+                "g.unsure"
+              ],
+              [
+                "Something else",
+                "g.nextType"
+              ]
+            ]
+          },
+          "g.nextType": {
+            "beat": "Next step",
+            "say": [
+              [
+                "companion",
+                "What would help? A few words is enough."
+              ]
+            ],
+            "input": {
+              "placeholder": "What would help is…",
+              "to": "g.contact",
+              "optional": true
+            }
+          },
+          "g.plan": {
+            "beat": "Next step",
+            "say": [
+              [
+                "companion",
+                "Pick one small thing for this week. Reading the feedback, or choosing one topic to go over, is enough."
+              ]
+            ],
+            "input": {
+              "placeholder": "This week I'll…",
+              "to": "g.contact",
+              "optional": true
+            }
+          },
+          "g.unsure": {
+            "beat": "Next step",
+            "say": [
+              [
+                "companion",
+                "That's okay. Worries often mix what we know with what we're guessing."
+              ],
+              [
+                "companion",
+                "Untangle can help you sort the two."
+              ]
+            ],
+            "choices": [
+              [
+                "Open Untangle",
+                "@untangle:g.contact"
+              ],
+              [
+                "Skip for now",
+                "g.contact"
+              ]
+            ]
+          },
+          "g.contact": {
+            "beat": "Next step",
+            "say": [
+              [
+                "companion",
+                "Choose one person at your university to contact today—a lecturer, academic adviser, or student support staff member."
+              ],
+              [
+                "companion",
+                "You don't have to solve the whole semester before asking for help."
+              ]
+            ],
+            "next": "g.say"
+          },
+          "g.say": {
+            "beat": "Next step",
+            "say": [
+              [
+                "companion",
+                "This is what I wrote to my lecturer. You could send it too:"
+              ]
+            ],
+            "choices": [
+              [
+                "I'll send it",
+                "g.sent"
+              ],
+              [
+                "Maybe later",
+                "g.faith"
+              ]
+            ],
+            "copy": "I'm worried about my grades. Can we talk about what I should focus on next?"
+          },
+          "g.sent": {
+            "beat": "Next step",
+            "say": [
+              [
+                "companion",
+                "That's the hardest part done."
+              ],
+              [
+                "pip",
+                "Brave! I'd clap, but, wings."
+              ]
+            ],
+            "next": "g.faith",
+            "scene": true
+          },
+          "g.faith": {
+            "beat": "Faith",
+            "say": [
+              [
+                "companion",
+                "If Christian faith is part of your life, would a short verse help?"
+              ]
+            ],
+            "choices": [
+              [
+                "Yes",
+                "g.verse"
+              ],
+              [
+                "Not now",
+                "g.reach"
+              ]
+            ]
+          },
+          "g.verse": {
+            "beat": "Faith",
+            "say": [
+              [
+                "companion",
+                "You can ask for wisdom while also taking a practical next step."
+              ],
+              [
+                "companion",
+                "One grade does not define your worth or decide your whole future."
+              ]
+            ],
+            "next": "g.reach",
+            "verse": {
+              "ref": "James 1:5 (NIV)",
+              "quote": "If any of you lacks wisdom, you should ask God, who gives generously to all without finding fault."
+            }
+          },
+          "g.reach": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "One more step. Things often feel lighter when someone else knows."
+              ],
+              [
+                "companion",
+                "Who could you tell, even in one line?"
+              ]
+            ],
+            "choices": [
+              [
+                "A friend",
+                "g.msg"
+              ],
+              [
+                "Family",
+                "g.msg"
+              ],
+              [
+                "A pastor or counsellor",
+                "@talk:g.check"
+              ],
+              [
+                "Someone else",
+                "g.who"
+              ],
+              [
+                "No one comes to mind",
+                "g.noone"
+              ]
+            ]
+          },
+          "g.who": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "Who could it be?"
+              ],
+              [
+                "companion",
+                "Just a name or a few words. It's only for you."
+              ]
+            ],
+            "input": {
+              "placeholder": "Someone I could tell is…",
+              "to": "g.msg",
+              "optional": true
+            }
+          },
+          "g.msg": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "You could send this, or say it your own way:"
+              ]
+            ],
+            "choices": [
+              [
+                "I'll send it",
+                "g.check"
+              ],
+              [
+                "Maybe later",
+                "g.check"
+              ]
+            ],
+            "copy": "I got a grade I'm really upset about. Could we talk it through?"
+          },
+          "g.noone": {
+            "beat": "Reach out",
+            "say": [
+              [
+                "companion",
+                "That happens to a lot of people, and it's okay."
+              ],
+              [
+                "companion",
+                "There are pastors and counsellors who are there for this. You can call or message one now."
+              ]
+            ],
+            "choices": [
+              [
+                "Talk to someone now",
+                "@talk:g.check"
+              ],
+              [
+                "Not now",
+                "g.check"
+              ]
+            ]
+          },
+          "g.check": {
+            "beat": "Check out",
+            "say": [
+              [
+                "companion",
+                "How do you feel now?"
+              ],
+              [
+                "companion",
+                "Whatever the answer is, it's okay."
+              ]
+            ],
+            "choices": [
+              [
+                "A little lighter",
+                "g.better"
+              ],
+              [
+                "Still heavy",
+                "g.heavy"
+              ]
+            ]
+          },
+          "g.better": {
+            "beat": "Check out",
+            "say": [
+              [
+                "companion",
+                "I'm glad."
+              ],
+              [
+                "companion",
+                "It may come back, and that's normal. You can walk through this again whenever you need to."
+              ],
+              [
+                "pip",
+                "Proud of you. In a small, round way."
+              ]
+            ],
+            "end": [
+              [
+                "Back to Home",
+                "@home"
+              ]
+            ]
+          },
+          "g.heavy": {
+            "beat": "Check out",
+            "say": [
+              [
+                "companion",
+                "Thank you for being honest."
+              ],
+              [
+                "companion",
+                "Some things take longer than a few minutes. You don't have to hold this alone."
+              ]
+            ],
+            "end": [
+              [
+                "Talk to someone now",
+                "@talk:@home"
+              ],
+              [
+                "Breathe for a minute",
+                "@breathe:@home"
+              ],
+              [
+                "I don't feel safe right now",
+                "@help"
+              ],
+              [
+                "Back to Home",
+                "@home"
+              ]
+            ]
+          }
+        },
+        "read": {
+          "tab": "Grades",
+          "kicker": "Read through · about 2 min",
+          "minutes": 2,
+          "pip": "I'll sit on the grade for you. You don't have to look at it right now.",
+          "lede": [
+            "Seeing a low grade can feel frightening.",
+            "Let's slow down and take this one step at a time."
+          ],
+          "secs": [
+            {
+              "h": "What's weighing on you",
+              "blocks": [
+                {
+                  "twigs": [
+                    [
+                      "Disappointing my family",
+                      "You might worry about disappointing your family. That worry shows how much you care about them."
+                    ],
+                    [
+                      "Falling behind",
+                      "You might worry about falling behind. It can feel like everyone else is ahead. Usually they're not as far ahead as it looks."
+                    ],
+                    [
+                      "What it means for my future",
+                      "You might worry about what this means for your future. Let's stay with today for a minute."
+                    ],
+                    [
+                      "Feeling like I've failed",
+                      "One result can make you feel like you've failed. Feeling it doesn't make it true."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "h": "Slow down",
+              "blocks": [
+                {
+                  "text": "It can be hard to think clearly when all those worries arrive at once."
+                },
+                {
+                  "try": {
+                    "label": "Try this",
+                    "lines": [
+                      "Three slow breaths. Follow the circle."
+                    ],
+                    "breathe": true
+                  }
+                }
+              ]
+            },
+            {
+              "h": "The whole story",
+              "blocks": [
+                {
+                  "pull": "A grade matters, but it does not tell the whole story of who you are or what you can do next."
+                }
+              ]
+            },
+            {
+              "h": "Next step",
+              "blocks": [
+                {
+                  "text": "Choose one person at your university to contact today—a lecturer, academic adviser, or student support staff member."
+                },
+                {
+                  "text": "You don't have to solve the whole semester before asking for help."
+                },
+                {
+                  "say": {
+                    "before": "You could write:",
+                    "msg": "I'm worried about my grades. Can we talk about what I should focus on next?"
+                  }
+                },
+                {
+                  "try": {
+                    "label": "And for this week",
+                    "lines": [
+                      "Pick one small thing for this week. Reading the feedback, or choosing one topic to go over, is enough."
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "h": "Faith",
+              "optional": true,
+              "blocks": [
+                {
+                  "verse": {
+                    "label": "If Christian faith is part of your life",
+                    "ref": "James 1:5 (NIV)",
+                    "quote": "If any of you lacks wisdom, you should ask God, who gives generously to all without finding fault.",
+                    "lines": [
+                      "You can ask for wisdom while also taking a practical next step.",
+                      "One grade does not define your worth or decide your whole future."
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "end": [
+            "It may come back, and that's normal. You can read this again whenever you need to.",
+            "Some things take longer than a few minutes. You don't have to hold this alone."
+          ]
+        }
+      }
+    ]
   }
 }

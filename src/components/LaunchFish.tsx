@@ -1,9 +1,11 @@
 import {
   Atlas,
+  BlurMask,
   Canvas,
   Circle,
   createPicture,
   Group,
+  Oval,
   Path,
   Picture,
   Skia,
@@ -39,13 +41,15 @@ const STEM_W = 100 * ICON;
 const STEM_TOP = -79 * ICON;
 const STEM_H = 288 * ICON;
 
-// Vortex, light theme.
-const INK = [8, 76, 76]; // #084C4C
-const WARM = [
-  [229, 169, 0], // #E5A900
-  [217, 130, 11], // #D9820B
-  [240, 189, 29], // #F0BD1D
-];
+// The storybook palette: three teals, and the gold fish's orange to yellow. Kept as tints for the grey sprites
+// below: the wanted body colour divided by the sprites' body grey.
+const BODY = 0.9;
+const tint = (hex: string) => [1, 3, 5].map((i) => Math.min(1, parseInt(hex.slice(i, i + 2), 16) / 255 / BODY));
+const INK = ['#2F7C78', '#3D8F8A', '#5AA29D'].map(tint);
+const WARM = ['#E07A3A', '#EFA23A', '#F4C75A'].map(tint);
+// Halfway from teal to gold a straight mix turns brown, so the change goes by a pale sunny yellow instead:
+// teal, then sage, pale yellow, then the fish's own gold.
+const MID = tint('#F2DC8C');
 
 // Timeline, in seconds.
 const DOT_GOES = [0.1, 0.35]; // the dot shrinks into the first fish
@@ -194,48 +198,150 @@ function schoolFor(f: Frame): Vortex {
   return v;
 }
 
-// One Vortex fish (the team's risograph shape, head pointing right, centred on 0,0) with its tail at a given wag.
-function fishPath(len: number, wag: number) {
-  const w = len * 0.27;
-  const tail = wag * len * 0.16;
-  const mid = wag * len * 0.05;
-  const b = Skia.PathBuilder.Make();
-  b.moveTo(len * 0.48, 0);
-  b.quadTo(len * 0.12, -w + mid, -len * 0.3, tail * 0.45);
-  b.lineTo(-len * 0.52, -w * 0.85 + tail);
-  b.lineTo(-len * 0.4, tail * 0.72);
-  b.lineTo(-len * 0.52, w * 0.85 + tail);
-  b.lineTo(-len * 0.3, tail * 0.45);
-  b.quadTo(len * 0.12, w + mid, len * 0.48, 0);
-  b.close();
-  return { body: b.detach(), mid };
+// The storybook fish (the approved hand-drawn look, to sit with Abel's Maya and Pip), in its own units: about 124
+// long, nose at x = 54, head pointing right. t is the tail's sway in those units (wag * 24, as in the app).
+type Pt = [number, number];
+type Seg = [Pt, Pt, Pt, Pt];
+function bodySegs(t: number): Seg[] {
+  const m = t * 0.25;
+  const raw: [Pt | null, Pt, Pt, Pt][] = [
+    [[54, m * 0.2], [51, -9 + m * 0.3], [36, -26.5 + m * 0.5], [14, -27 + m * 0.6]],
+    [null, [-6, -27.5 + m], [-22, -16 + t * 0.25], [-33, -3.5 + t * 0.42]],
+    [null, [-44, -19 + t * 0.7], [-55, -30 + t * 0.9], [-66, -32 + t]],
+    [null, [-69, -32.5 + t], [-70.5, -30 + t], [-69.5, -28 + t * 0.98]],
+    [null, [-63, -12 + t * 0.85], [-56, -2 + t * 0.75], [-51, t * 0.72]],
+    [null, [-56, 2 + t * 0.75], [-63, 12 + t * 0.85], [-69.5, 28 + t * 0.98]],
+    [null, [-70.5, 30 + t], [-69, 32.5 + t], [-66, 32 + t]],
+    [null, [-55, 30 + t * 0.9], [-44, 19 + t * 0.7], [-33, 3.5 + t * 0.42]],
+    [null, [-22, 16 + t * 0.25], [-6, 27.5 + m], [14, 27 + m * 0.6]],
+    [null, [36, 26.5 + m * 0.5], [51, 9 + m * 0.3], [54, m * 0.2]],
+  ];
+  let prev: Pt = raw[0][0]!;
+  return raw.map(([p0, c1, c2, p3]) => {
+    const seg: Seg = [p0 ?? prev, c1, c2, p3];
+    prev = p3;
+    return seg;
+  });
 }
 
-// The fish are drawn once into a sheet of sprites (white, one per tail position), then stamped 176 times a frame
-// in a single draw, each turned, sized and tinted. Far lighter than drawing every fish, so it stays smooth.
+function bodyPath(segs: Seg[]) {
+  const b = Skia.PathBuilder.Make();
+  b.moveTo(segs[0][0][0], segs[0][0][1]);
+  for (const [, c1, c2, p3] of segs) b.cubicTo(c1[0], c1[1], c2[0], c2[1], p3[0], p3[1]);
+  b.close();
+  return b.detach();
+}
+
+// A point on a cubic and its direction.
+function bez([p0, p1, p2, p3]: Seg, u: number) {
+  const a = (1 - u) ** 3;
+  const b = 3 * (1 - u) ** 2 * u;
+  const c = 3 * (1 - u) * u * u;
+  const d = u ** 3;
+  return {
+    x: a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0],
+    y: a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1],
+    dx: 3 * (1 - u) ** 2 * (p1[0] - p0[0]) + 6 * (1 - u) * u * (p2[0] - p1[0]) + 3 * u * u * (p3[0] - p2[0]),
+    dy: 3 * (1 - u) ** 2 * (p1[1] - p0[1]) + 6 * (1 - u) * u * (p2[1] - p1[1]) + 3 * u * u * (p3[1] - p2[1]),
+  };
+}
+
+// The pencil outline, as a filled ring: it thins near the nose, the tail notch and the tail tips, and its width
+// drifts a little, like a hand-drawn line. The small dots fill the gaps where the tail curves meet.
+function pencilLine(segs: Seg[], width: number, seed: number, t: number) {
+  const keys = [
+    [54, 0, 0.6],
+    [-51, t * 0.72, 0.6],
+    [-68, -31 + t, 0.7],
+    [-68, 31 + t, 0.7],
+  ];
+  const rand = rng(seed);
+  const ph = [rand() * 6.283, rand() * 6.283];
+  const outer: { x: number; y: number }[] = [];
+  const inner: { x: number; y: number }[] = [];
+  const dots = Skia.PathBuilder.Make();
+  let len = 0;
+  let last: { x: number; y: number } | null = null;
+  const N = 36;
+  for (const seg of segs) {
+    for (let i = 0; i < N; i++) {
+      const { x, y, dx, dy } = bez(seg, i / N);
+      if (last) len += Math.hypot(x - last.x, y - last.y);
+      last = { x, y };
+      const l = Math.hypot(dx, dy) || 1;
+      const nx = -dy / l;
+      const ny = dx / l;
+      let taper = 1;
+      for (const [kx, ky, k] of keys) {
+        taper = Math.min(taper, 1 - (1 - k) * Math.exp(-((Math.hypot(x - kx, y - ky) / 7) ** 2)));
+      }
+      const wobble = Math.sin(len / 9 + ph[0]) * 0.6 + Math.sin(len / 4.1 + ph[1]) * 0.4;
+      const w = (width * taper * (1 + 0.16 * wobble)) / 2;
+      outer.push({ x: x + nx * w, y: y + ny * w });
+      inner.push({ x: x - nx * w, y: y - ny * w });
+      if (i === 0 && keys.slice(1).some(([kx, ky]) => Math.hypot(x - kx, y - ky) < 3)) dots.addCircle(x, y, w);
+    }
+  }
+  const ring = Skia.PathBuilder.Make();
+  ring.addPoly(outer, true);
+  ring.addPoly(inner.reverse(), true);
+  return { ring: ring.detach(), dots: dots.detach() };
+}
+
+// The fish are drawn once into a sheet of sprites (one per tail position), then stamped 176 times a frame in a
+// single draw, each turned, sized and tinted. Far lighter than drawing every fish, so it stays smooth.
+// The sprites are greys, and the tint multiplies them: the body is light grey, the belly white (so it comes out
+// lighter than the body), the pencil line mid-grey (a darker shade of the fish's colour) and the eye near black.
+// The eye's highlight is white in the sheet, so on screen it is a glint of the fish's own colour.
 const SPRITE = 96; // fish length in the sheet
 const CELL_W = SPRITE * 1.12;
-const CELL_H = SPRITE * 0.8;
+const CELL_H = SPRITE * 0.9;
 const WAGS = 9; // tail positions, from -0.78 to 0.78 (Vortex's tail beat)
 const WAG_AMP = 0.78;
 const wagOf = (k: number) => -WAG_AMP + (2 * WAG_AMP * k) / (WAGS - 1);
+const UNIT = SPRITE / 124.5; // the storybook fish is 124.5 units long, nose to tail tips
+const grey = (v: number) => {
+  const g = Math.round(v * 255);
+  return `rgb(${g}, ${g}, ${g})`;
+};
+// The small-fish look (the opening's fish are 21 to 39 points long): a thicker line, no eye ring, a bigger eye with
+// one highlight, no gill, fin or paper texture. The line is a little thicker than the 48-point reference, so it
+// still reads at this size.
+const LINE_W = 3.2;
+const EYE_R = 6.4 * 1.1 * 1.12;
 
 function SpriteSheet() {
   return (
     <Group>
       {Array.from({ length: WAGS }, (_, k) => {
-        const { body, mid } = fishPath(SPRITE, wagOf(k));
-        const len = SPRITE;
-        const w = len * 0.27;
+        const t = wagOf(k) * 24;
+        const segs = bodySegs(t);
+        const body = bodyPath(segs);
+        const line = pencilLine(segs, LINE_W, 11 + k, t);
         return (
-          <Group key={k} transform={[{ translateX: k * CELL_W + CELL_W / 2 }, { translateY: CELL_H / 2 }]}>
-            <Path path={body} color="white" />
-            {/* Vortex's three risograph dots: see-through, so the paper shows through them. */}
-            <Group blendMode="dstOut">
-              <Circle cx={len * 0.16} cy={-w * 0.12} r={len * 0.045} color="rgba(0,0,0,0.52)" />
-              <Circle cx={len * 0.02} cy={mid * 0.4} r={len * 0.04} color="rgba(0,0,0,0.52)" />
-              <Circle cx={-len * 0.12} cy={mid * 0.6} r={len * 0.035} color="rgba(0,0,0,0.52)" />
+          <Group
+            key={k}
+            transform={[
+              { translateX: k * CELL_W + CELL_W / 2 },
+              { translateY: CELL_H / 2 },
+              { scale: UNIT },
+              { translateX: 8.25 }, // centre the fish in its cell
+            ]}
+          >
+            <Path path={body} color={grey(BODY)} />
+            {/* Watercolour inside the body: colour pooled at the edge, and a soft lighter belly. */}
+            <Group clip={body}>
+              <Path path={body} style="stroke" strokeWidth={8} color={grey(0.72)} opacity={0.45}>
+                <BlurMask blur={2} style="normal" />
+              </Path>
+              <Oval x={6 - 34} y={14 - 8.5} width={68} height={17} color="white" opacity={0.6}>
+                <BlurMask blur={7} style="normal" />
+              </Oval>
             </Group>
+            <Path path={line.ring} color={grey(0.5)} />
+            <Path path={line.dots} color={grey(0.5)} />
+            <Circle cx={30} cy={-7} r={EYE_R} color={grey(0.12)} />
+            <Circle cx={32.1} cy={-9.3} r={EYE_R * 0.34} color="white" />
           </Group>
         );
       })}
@@ -314,10 +420,14 @@ export function LaunchFish({ width, height, onDone }: Props) {
     const age = t - school.birth[i];
     const wave = GOLD_PEAK * span(t, GOLD_IN) * (1 - span(t, EXHALE));
     const gold = school.gold[i] ? 1 : clamp01((wave - school.colorOrder[i]) / 0.24);
+    const ink = INK[school.warm[i]];
     const warm = WARM[school.warm[i]];
-    c[0] = lerp(INK[0], warm[0], gold) / 255;
-    c[1] = lerp(INK[1], warm[1], gold) / 255;
-    c[2] = lerp(INK[2], warm[2], gold) / 255;
+    const from = gold < 0.5 ? ink : MID;
+    const to = gold < 0.5 ? MID : warm;
+    const k = gold < 0.5 ? gold * 2 : gold * 2 - 1;
+    c[0] = lerp(from[0], to[0], k);
+    c[1] = lerp(from[1], to[1], k);
+    c[2] = lerp(from[2], to[2], k);
     c[3] = age <= 0 ? 0 : school.opacity[i] * clamp01(age / 0.15);
   });
 

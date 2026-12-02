@@ -7,6 +7,7 @@ import { FeaturedTool, OtherTool, ToolRow } from '@/components/ToolCard';
 import { type ClassifierCategory, content, type LibraryItem, type Tag, type ToolId } from '@/content/types';
 import { matchable } from '@/lib/demo';
 import { groupFor, pickCards } from '@/lib/matching';
+import { categoriesForPage, storiesFor } from '@/lib/stories';
 import { colors, fonts, space, text, type } from '@/theme';
 
 // Only ids that exist in the taxonomy are used; anything else in the link is ignored.
@@ -46,6 +47,7 @@ export default function Results() {
 
   const [first, ...others] = group.tools;
   const readings = [...pickCards(tags).main, ...pickCards(tags).more].filter((i) => i.type === 'reading');
+  const stories = storiesFor(categoriesForPage({ c, r, f })); // Abel's walk-through stories for this feeling
 
   return (
     <Screen back>
@@ -104,6 +106,23 @@ export default function Results() {
         <Text style={text.body}>
           {category ? fp.noWriting.replace('{label}', category.soundsLike) : fp.noWritingGeneral}
         </Text>
+      )}
+      {stories.length > 0 && (
+        <View style={styles.list}>
+          <Text style={[text.note, styles.orTry]}>{content.stories.ui.resultsHeading}</Text>
+          {stories.map((story) => (
+            <ToolRow
+              key={story.id}
+              icon="read"
+              tint={colors.reachOut}
+              ink={colors.reachOutInk}
+              title={story.title}
+              body={story.intro}
+              a11yLabel={`${story.title}, ${story.intro}`}
+              onPress={() => router.push({ pathname: '/story', params: { id: story.id } })}
+            />
+          ))}
+        </View>
       )}
       {matchable().length > 0 && (
         <BigButton
