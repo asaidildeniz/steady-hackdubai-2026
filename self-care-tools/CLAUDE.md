@@ -13,6 +13,7 @@
 - Live at https://steady-selfcare-demo.netlify.app (Netlify, manual CLI deploy). Deploy with `sh build.sh` and then `netlify deploy --prod --dir dist --no-build`. See DEPLOYMENT.md. Committing does not deploy.
 - `_headers` sets a strict CSP: no inline scripts, `connect-src 'none'`, and fonts and styles from this site only. New external resources must be added to it.
 - Need help now and Talk to someone never dial: this is a demo, as in the app's demo mode. Urgent choices open Talk to someone directly, not Reach Out.
+- Each story's `feelings` (in `stories-content.js`) uses Feelings match's category and sub-topic ids from `js/emotion-data.js`. If the app renames or adds feelings, update them here too.
 - Typed "Something else" text (Walk through it, Reach Out) is checked with `Steady.emotion.understand`: the exact crisis phrases plus the model's safety net. `SteadyStories.isCrisis` is only the fallback (and the check used by the walkthroughs page).
 
 | File | What |

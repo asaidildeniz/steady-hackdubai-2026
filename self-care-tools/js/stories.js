@@ -16,6 +16,14 @@
     lonely: "When you feel alone, even around people",
     grades: "When a result knocks you"
   };
+  // The feelings a story is for, named as Feelings match names them (labels from js/emotion-data.js).
+  function feelingNames(id) {
+    const cats = (window.SteadyEmotionData && window.SteadyEmotionData.classifier.categories) || [];
+    const f = STORIES[id].feelings;
+    return f.main.concat(f.also).map(k => (cats.find(c => c.id === k) || { label: k }).label);
+  }
+  const feelingChips = id => `<span class="feel-chips"><span class="visually-hidden">For feeling: </span>${feelingNames(id).map(n => `<i>${esc(n)}</i>`).join("")}</span>`;
+
   // Hand-offs open the real tools on this site.
   const TOOLS = {
     breathe: { name: "Breathe", route: "breathe" },
@@ -84,7 +92,7 @@
         <p class="muted">A few short steps at a time. What you choose shapes the next step, and you can stop whenever you like.</p>
         <div class="choice-group">
           ${Object.entries(STORIES).map(([id, st]) => `
-            <button class="choice" data-story="${id}"><strong>${esc(st.title)}</strong><span>${esc(intro[id])}</span></button>`).join("")}
+            <button class="choice" data-story="${id}"><strong>${esc(st.title)}</strong><span>${esc(intro[id])}</span>${feelingChips(id)}</button>`).join("")}
         </div>
         <p class="small muted" style="margin-top:22px">Each one can be read on one page, or walked through step by step with ${esc(CAST.companion.name)} and Pip. Draft wording, not yet reviewed. Nothing you type is saved or sent anywhere.</p>
         <div class="btn-row"><a class="btn btn-link" href="#/">← All tools</a></div>
@@ -102,6 +110,7 @@
       <section class="view panel">
         <span class="tag">Walk through it</span>
         <h2>${esc(STORIES[id].title)}</h2>
+        <p class="small muted feel-for">For when you feel: ${esc(feelingNames(id).join(", "))}</p>
         <p class="muted">How would you like to go through it?</p>
         <div class="rt-choices">
           <a class="rt-choice" href="#/stories/${id}/read">

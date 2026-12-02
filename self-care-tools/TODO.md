@@ -41,6 +41,7 @@ _None open._ (Fixed 2026-12-02: on scene screens Pip waited off the right edge b
     - the shared check-out `*.check` ("A little lighter / Still heavy"), which needs "Something in between / Something else" in all five walk-throughs.
 
 ## 🔵 Nice-to-Have / Later
+- **Feelings match → stories:** after a match, offer the stories for that feeling (`SteadyStories.forFeeling(id)`), with Read through or Walk through. Not built yet.
 - **Comics** (Abel, 2026-11-24): a creative, visual way to tell the same topics. A short comic of 4–6 panels per topic, following the same arc as its story (feeling, small step, reaching out).
   - **The same characters** as the interactive formats (see the next item), so comics, stories and walk-throughs feel like one world.
   - **Text alternative:** every panel has alt text, and the comic has a plain-text version, for screen readers and slow connections.
@@ -68,6 +69,7 @@ _None open._ (Fixed 2026-12-02: on scene screens Pip waited off the right edge b
 - Offline support via a service worker (PWA).
 
 ## ✅ Completed
+- 2026-12-02: Each story now says which Feelings match feelings it's for (`feelings` in `js/stories-content.js`, using the matcher's own ids: `main`, `also`, and the sub-topic `writings` it answers), shown as chips on the story list and on the choice screen. `SteadyStories.forFeeling(id)` lists the stories for a feeling, ready for linking Feelings match to them. Stories cover 9 of the 15 feelings; Grieving, Guilty or ashamed, Angry or resentful, Bullied and Okay have none yet (Insecure has grades only as a secondary).
 - 2026-12-02: Read through and Walk through approved (Read throughs by Abel; Maya and Pip by the counsellor). `read-and-walk` (kept as its own branch, not merged into `main`) pushed to GitHub (`asaidildeniz/steady-hackdubai-2026`, branch `interactive-stories`, folder `self-care-tools/`). Not deployed.
 - 2026-12-02: Nine more light Pip lines on worry, down and faith at Abel's request (listed in the plan §5b). A script confirmed he's still silent on every serious screen.
 - 2026-12-02 (branch `read-and-walk`, not on `main`, not deployed): every story in Walk through it now opens on a choice: **Read through** (one branch-style page, `js/reads.js`, wording in `js/reads-content.js`, shared with the mock-up) or **Walk through with Maya and Pip**. Worry, feeling down and faith are now told by Maya and Pip; the readings' own lines are unchanged (checked by script), and Pip stays silent on the faith reading up to "a little break", on "low for weeks", on verses and on "Still heavy". New routes: `#/stories/<id>`, `/read`, `/walk`. Also fixed Pip widening the page on scene screens.

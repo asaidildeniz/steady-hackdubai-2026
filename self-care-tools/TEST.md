@@ -23,6 +23,7 @@
 - [User] **Chime and vibrate.** In Breathe, turn on Soft chime (and Vibrate on Android). Expected: a soft tone or buzz at each phase change, nothing harsh.
 
 ## ✅ Tested & Working
+- [Claude] 2026-12-02: Story feelings. A script found every feeling id and sub-topic id in `STORIES[*].feelings` exists in the matcher's categories (`js/emotion-data.js`). In the browser, the story list shows each story's feelings as chips with the matcher's own names, and the choice screen shows "For when you feel: …". No console errors, no sideways scroll at 375px.
 - [Claude] 2026-12-02 (branch `read-and-walk`, browser preview):
   - **Links:** a script over `STORIES` found every link in all five paths resolves, and no screen is unreachable.
   - **Pip's lines:** Pip never speaks on faith from `f.start` to `f.there`, on `d.longer`, on any verse, or on "Still heavy".

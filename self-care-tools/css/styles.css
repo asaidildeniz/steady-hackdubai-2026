@@ -438,3 +438,8 @@ textarea { min-height: 110px; }
   .rt-dot { animation: none; }
   .rt-sec, .rt-sec.rt-pending { transition: none; opacity: 1; transform: none; }
 }
+
+/* Walk through it: which Feelings match feelings a story is for (STORIES[id].feelings) */
+.feel-chips, .choice .feel-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.feel-chips i { font-style: normal; font-size: 13px; line-height: 18px; padding: 3px 10px; border-radius: 999px; background: var(--walk); color: var(--walk-ink); }
+.feel-for { margin: -4px 0 8px; }

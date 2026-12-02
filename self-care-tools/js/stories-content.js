@@ -39,9 +39,13 @@
       end: [["Talk to someone now", "@talk:@home"], ["Breathe for a minute", "@breathe:@home"], ["I don't feel safe right now", "@help"], ["Back to Home", "@home"]] },
   });
 
+  // `feelings` says which Feelings match feelings each story is for, using the matcher's own ids
+  // (js/emotion-data.js, classifier.categories, from the app's content.json): `main` is what the story is written for,
+  // `also` is where it helps too, and `writings` are the matcher's sub-topics it answers. Keep the ids in step with the app.
   const STORIES = {
     worry: {
       title: "When worry won't stop",
+      feelings: { main: ["anxious"], also: ["stressed", "overwhelmed", "unsure"], writings: ["anxious.worries", "anxious.future"] },
       beats: ["Arrive", "Name it", "Body or head", "Write it", "Look at it", "Faith", "Reach out", "Check out"],
       optional: ["Faith"],
       start: "w.start",
@@ -73,6 +77,7 @@
     },
     down: {
       title: "When you're feeling down",
+      feelings: { main: ["down"], also: ["overwhelmed", "lonely"], writings: ["down.low"] },
       beats: ["Arrive", "Name it", "Body first", "Make it smaller", "How long", "Faith", "Reach out", "Check out"],
       optional: ["Make it smaller", "Faith"],
       start: "d.start",
@@ -104,6 +109,7 @@
     },
     faith: {
       title: "Questions about faith or doubt",
+      feelings: { main: ["faith"], also: [], writings: ["faith.doubt", "faith.distant"] },
       beats: ["Arrive", "Name it", "Elijah", "God's quiet voice", "Your questions", "A little break", "Remember", "Reach out", "Check out"],
       optional: [],
       start: "f.start",
@@ -143,6 +149,7 @@
     // lightness and never speaks on a serious line. Screens marked `added` are new for the branches.
     lonely: {
       title: "When you feel isolated",
+      feelings: { main: ["lonely"], also: ["rejected"], writings: ["rejected.social"] },
       cast: true,
       beats: ["Arrive", "Name it", "What it means", "One small step", "Faith", "Reach out", "Check out"],
       optional: ["One small step", "Faith"],
@@ -191,6 +198,7 @@
     // From STEADY-Content #1, "When Your Grades Are Not Going Well" (Abel, 2026-11-24). Same rules as above.
     grades: {
       title: "When your grades aren't going well",
+      feelings: { main: ["stressed"], also: ["anxious", "insecure"], writings: ["stressed.grades"] },
       cast: true,
       beats: ["Arrive", "Name it", "Slow down", "The whole story", "Next step", "Faith", "Reach out", "Check out"],
       optional: ["Slow down", "Faith"],
@@ -255,5 +263,9 @@
   // A line is a string, or [speaker, text] on the paths with the characters. Plain text for the review page.
   const plain = say => (say || []).map(t => Array.isArray(t) ? CAST[t[0]].name + ": " + t[1] : t);
 
-  window.SteadyStories = { STORIES, CAST, plain, isCrisis };
+  // Which stories fit a feeling from Feelings match: the ones made for it first, then the ones that also help.
+  const forFeeling = id => Object.keys(STORIES).filter(k => STORIES[k].feelings.main.includes(id))
+    .concat(Object.keys(STORIES).filter(k => STORIES[k].feelings.also.includes(id)));
+
+  window.SteadyStories = { STORIES, CAST, plain, isCrisis, forFeeling };
 })();
