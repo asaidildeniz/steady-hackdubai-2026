@@ -32,7 +32,7 @@ if (bundles.length !== 1) throw new Error(`Expected one web bundle, found ${bund
 let js = fs.readFileSync(path.join(jsDir, bundles[0]), 'utf8');
 
 // Inline every asset the bundle points to. The model is never inlined: it isn't used on the web, and the real one is 90 MB.
-const types = { ttf: 'font/ttf', otf: 'font/otf', png: 'image/png', jpg: 'image/jpeg', svg: 'image/svg+xml' };
+const types = { ttf: 'font/ttf', otf: 'font/otf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', svg: 'image/svg+xml' };
 for (const ref of new Set(js.match(/"\/assets\/[^"]+"/g) || [])) {
   const url = ref.slice(1, -1);
   const ext = url.split('.').pop();
