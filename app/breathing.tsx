@@ -6,7 +6,7 @@ import { Chip } from '@/components/Bits';
 import { BreathPattern } from '@/components/BreathPattern';
 import { Droplet } from '@/components/Droplet';
 import { Icon, type IconName } from '@/components/Icon';
-import { BreathOrb } from '@/components/BreathOrb';
+import { BreathOrb, Light } from '@/components/BreathOrb';
 import { Screen } from '@/components/Screen';
 import { content } from '@/content/types';
 import { cycleSeconds, cyclesFor, safePhases, stepAt, totalSeconds } from '@/lib/breathing';
@@ -20,16 +20,16 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
 export default function Breathing() {
   useKeepAwake(undefined, { suppressDeactivateWarnings: true }); // only while this screen is open; a browser may refuse the lock
   const c = content.breathing;
-  const { phases, short } = breathingTiming(); // shortened only in demo mode
+  const { phases, short, cycles: demoCycles } = breathingTiming(); // shortened only in demo mode
   const [minutes, setMinutes] = useState<number | null>(short ? null : c.defaultMinutes);
-  const [cycles, setCycles] = useState(() => (short ? 1 : cyclesFor(phases, c.defaultMinutes)));
+  const [cycles, setCycles] = useState(() => (short ? demoCycles : cyclesFor(phases, c.defaultMinutes)));
   const [elapsed, setElapsed] = useState(0);
   const [paused, setPaused] = useState(false); // the Pause button
   const [away, setAway] = useState(false); // the phone is locked or the app is in the background
   const [restarts, setRestarts] = useState(0);
   const [choosing, setChoosing] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
-  const { width, fontScale } = useWindowDimensions();
+  const { width, height, fontScale } = useWindowDimensions();
   const pattern = safePhases(phases); // the steps of one breath, with the seconds actually used
   const step = stepAt(phases, cycles, elapsed);
   const done = step === null;
@@ -105,6 +105,8 @@ export default function Breathing() {
 
   // Smaller on narrow phones and at large text, so the words still fit above the controls.
   const size = Math.min(260, width * 0.66) * (fontScale > 1.3 ? 0.7 : 1);
+  // The team's Light design fills the whole screen, so the fish have room; the words sit over its calm lower part.
+  const Scene = step && !reduceMotion ? Light : null;
   const option = (m: number) => c.lengthOption.replace('{n}', String(m));
 
   return (
@@ -113,6 +115,21 @@ export default function Breathing() {
       back
       title={c.title}
       pinActions
+      scene={
+        Scene && step
+          ? (area) => (
+              <Scene
+                full
+                motion={step.phase.motion}
+                seconds={step.phase.seconds}
+                step={`${step.index}-${restarts}`}
+                paused={!running}
+                width={area.width}
+                height={area.height}
+              />
+            )
+          : undefined
+      }
       actions={
         <View style={styles.bottom}>
           {choosing && (
@@ -145,6 +162,9 @@ export default function Breathing() {
         <View style={styles.exercise}>
           {reduceMotion ? (
             <Droplet size={size * 0.7} />
+          ) : Scene ? (
+            // The Light scene is the screen's background (see Screen's scene); this keeps its upper part clear.
+            <View style={[styles.sky, { minHeight: height * 0.3 }]} />
           ) : (
             <BreathOrb
               motion={step.phase.motion}
@@ -195,6 +215,7 @@ function RoundButton({ icon, label, hint, onPress, main }: RoundProps) {
 
 const styles = StyleSheet.create({
   exercise: { alignItems: 'center', gap: space.gap, paddingTop: space.screen, flexGrow: 1 },
+  sky: { flexGrow: 1, alignSelf: 'stretch' },
   centred: { textAlign: 'center' },
   soft: { color: colors.muted },
   bottom: { gap: space.gap },

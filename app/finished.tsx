@@ -1,11 +1,11 @@
 import { router, useFocusEffect } from 'expo-router';
 import { type ComponentRef, useCallback, useEffect, useRef } from 'react';
-import { AccessibilityInfo, findNodeHandle, Platform, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, findNodeHandle, Platform, StyleSheet, Text } from 'react-native';
 import { BigButton } from '@/components/BigButton';
-import { LivingDroplet } from '@/components/BreathOrb';
+import { LivingFish } from '@/components/BreathOrb';
 import { Screen } from '@/components/Screen';
 import { content, type FinishedOption } from '@/content/types';
-import { colors, space, text } from '@/theme';
+import { colors, text } from '@/theme';
 
 // Routing lives in each option's `next` in content.json; anything unexpected goes to a person, the safe side.
 const go = (next: FinishedOption['next']) =>
@@ -55,9 +55,7 @@ export default function Finished() {
         />
       ))}
     >
-      <View style={styles.hero}>
-        <LivingDroplet size={130} />
-      </View>
+      <LivingFish />
       <Text ref={question} accessibilityRole="header" style={[text.heading, styles.center]}>
         {c.prompt}
       </Text>
@@ -67,7 +65,7 @@ export default function Finished() {
 }
 
 const styles = StyleSheet.create({
-  hero: { alignItems: 'center', paddingTop: space.screen * 2, paddingBottom: space.gap },
+  // Edge to edge, so the light runs off the screen rather than ending in a line.
   center: { textAlign: 'center' },
   soft: { color: colors.muted },
 });

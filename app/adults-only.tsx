@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { BigButton } from '@/components/BigButton';
-import { LivingDroplet } from '@/components/BreathOrb';
+import { LivingFish } from '@/components/BreathOrb';
 import { Screen } from '@/components/Screen';
 import { content } from '@/content/types';
 import { colors, radius, space, text } from '@/theme';
@@ -13,9 +13,7 @@ export default function AdultsOnly() {
   const goBack = () => router.replace('/welcome');
   return (
     <Screen calm back={goBack} actions={<BigButton secondary label={c.goBack} onPress={goBack} />}>
-      <View style={styles.hero}>
-        <LivingDroplet size={110} />
-      </View>
+      <LivingFish dropletSize={110} />
       <Text accessibilityRole="header" style={[text.heading, styles.center]}>
         {c.message}
       </Text>
@@ -31,7 +29,6 @@ export default function AdultsOnly() {
 }
 
 const styles = StyleSheet.create({
-  hero: { alignItems: 'center', paddingVertical: space.gap },
   center: { textAlign: 'center' },
   soft: { color: colors.muted },
   card: { backgroundColor: colors.reachOut, borderRadius: radius.card, padding: space.screen, gap: space.gap / 2 },

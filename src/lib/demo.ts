@@ -4,12 +4,13 @@ import { type Contact, content } from '@/content/types';
 // An object, so tests can switch it on.
 export const demo = { on: process.env.EXPO_PUBLIC_DEMO === '1' };
 
-// The same breathing steps and words, one short round, so a live demo reaches Finished quickly.
+// The same breathing steps and words, a few short rounds (about 15 seconds), so a live demo reaches Finished quickly.
 export function breathingTiming() {
   const { phases } = content.breathing;
-  if (!demo.on) return { phases, short: false };
+  if (!demo.on) return { phases, short: false, cycles: 0 };
   const seconds = content.demo.breathingSeconds;
-  return { phases: phases.map((p, i) => ({ ...p, seconds: seconds[i] ?? p.seconds })), short: true };
+  const cycles = content.demo.breathingCycles ?? 1;
+  return { phases: phases.map((p, i) => ({ ...p, seconds: seconds[i] ?? p.seconds })), short: true, cycles };
 }
 
 // The example contacts. A private number in .env.local (EXPO_PUBLIC_DEMO_PHONE, never committed, from someone
@@ -17,6 +18,11 @@ export function breathingTiming() {
 export function demoContacts(): (Contact & { tappable?: boolean })[] {
   const phone = process.env.EXPO_PUBLIC_DEMO_PHONE?.trim();
   return content.demo.contacts.map((c) => (c.tappable && phone ? { ...c, phone, verified: true, tappable: false } : c));
+}
+
+// People who have signed up for matching (Find someone for me). Only the demo examples have a profile for now.
+export function matchable(): Contact[] {
+  return (demo.on ? demoContacts() : (content.talkToSomeone.contacts ?? [])).filter((p) => !!p.match);
 }
 
 // Demo mode shows the wording as meant, without the "Draft:" label the reviewer still needs.

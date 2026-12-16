@@ -28,9 +28,9 @@ beforeEach(() => AsyncStorage.clear());
 afterEach(() => jest.clearAllMocks());
 
 describe('the topic list', () => {
-  test('content has five topics with unique ids and something to read', () => {
-    expect(t.list).toHaveLength(5);
-    expect(new Set(t.list.map((x) => x.id)).size).toBe(5);
+  test('content has seven topics (grief and guilt added 2 Dec) with unique ids and something to read', () => {
+    expect(t.list).toHaveLength(7);
+    expect(new Set(t.list.map((x) => x.id)).size).toBe(7);
     for (const x of t.list) {
       expect(x.label.trim()).not.toBe('');
       expect(x.opening.trim()).not.toBe('');

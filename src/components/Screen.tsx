@@ -1,9 +1,9 @@
 import { router } from 'expo-router';
-import { type ReactNode, useId } from 'react';
+import { type ReactNode, useId, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
-import { BackButton } from '@/components/Bits';
+import { BackButton, LogoRow } from '@/components/Bits';
 import { content } from '@/content/types';
 import { colors, fonts, radius, space, type } from '@/theme';
 
@@ -16,12 +16,16 @@ type Props = {
   calm?: boolean; // the soft off-white to sage gradient of the calmer screens
   centered?: boolean; // centre the content column (Welcome, age question)
   noHelpLink?: boolean; // only Need help now itself and the presenter's Demo screen
+  logo?: boolean; // the YOUiKI wordmark, top left, on the same line as Need help now (Welcome, Home)
+  // A decorative scene drawn behind everything, edge to edge (Breathe's Light): given the screen's size.
+  scene?: (size: { width: number; height: number }) => ReactNode;
 };
 
 // v3 frame: optional back button and title on top, content that scrolls, actions at the bottom.
 // Need help now is one tap away on every screen (checklist 04, decided 11 Nov): a quiet link, top right.
-export function Screen({ children, actions, pinActions, back, title, calm, centered, noHelpLink }: Props) {
+export function Screen({ children, actions, pinActions, back, title, calm, centered, noHelpLink, scene, logo }: Props) {
   const uid = useId().replace(/\W/g, ''); // SVG ids must be unique per page on the web
+  const [area, setArea] = useState<{ width: number; height: number } | null>(null);
   return (
     <SafeAreaView style={styles.safe}>
       {calm && (
@@ -35,9 +39,25 @@ export function Screen({ children, actions, pinActions, back, title, calm, cente
           <Rect width="100%" height="100%" fill={`url(#calm${uid})`} />
         </Svg>
       )}
-      {(back || title || !noHelpLink) && (
+      {scene && (
+        <View
+          style={StyleSheet.absoluteFill}
+          pointerEvents="none"
+          importantForAccessibility="no-hide-descendants"
+          onLayout={(e) => setArea({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}
+        >
+          {area && scene(area)}
+        </View>
+      )}
+      {(back || title || logo || !noHelpLink) && (
         <View style={[styles.top, styles.column]}>
-          {back ? <BackButton onPress={typeof back === 'function' ? back : undefined} /> : <View style={styles.spacer} />}
+          {back ? (
+            <BackButton onPress={typeof back === 'function' ? back : undefined} />
+          ) : logo ? (
+            <LogoRow />
+          ) : (
+            <View style={styles.spacer} />
+          )}
           {title ? (
             <Text accessibilityRole="header" style={styles.title} numberOfLines={1}>
               {title}

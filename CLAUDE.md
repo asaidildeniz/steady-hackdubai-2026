@@ -2,6 +2,7 @@
 Expo + TypeScript + Expo Router prototype for a gentle student well-being app. Full brief: docs/STEADY_BUILD_GUIDE.md.
 
 Hard rules: adults only (18+), no accounts, no network calls, no analytics, nothing leaves the phone.
+Exception (developer's decision 2026-12-02, matching plan docs/MATCHING_PLAN.md): pastors and counsellors may sign in (Supabase email code) and connect Calendly. All network code stays in src/lib/server.ts (privacy.test.ts enforces it), Calendly secrets live only in Supabase functions, the sign-in is kept in memory, and students still have no account and send nothing (they only read approved helpers' free times and book on Calendly). Still needs the team lead's, content reviewer's and a privacy sign-off before real use.
 Only persisted value is the AsyncStorage key steady.welcomeSeen. Never store mood, age answer or any text.
 All wording, moods, contacts and helplines live in src/content/content.json (reviewer edits it, not code).
 Never show an unverified or empty phone number as tappable, and never invent realistic numbers.
@@ -10,6 +11,7 @@ No streaks, points, badges, push notifications or pop-ups. Tone: honest, gentle,
 Do not add dependencies beyond the guide without asking.
 Exception: test devDependencies jest, jest-expo, @types/jest, @testing-library/react-native.
 Approved by the developer (2026-10-29): expo-keep-awake, used only on the Breathing screen.
+Approved by the developer (2026-12-02): @supabase/supabase-js, react-native-url-polyfill, expo-web-browser (helper sign-in and Calendly).
 Approved by the developer (2026-11): react-native-executorch, react-native-blob-util, react-native-worklets, expo-asset, expo-dev-client, expo-build-properties (on-phone matching model); react-native-svg and expo-font with bundled DM Sans (v3 design); @shopify/react-native-skia and react-native-reanimated for the water-orb shader (Steady's own SkSL, no third-party shader code).
 No real student stories or personal data in any file (PRODUCT.md, specs and plans included).
 
