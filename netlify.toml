@@ -1,0 +1,24 @@
+# Netlify: builds the whole Steady app as one web page, in demo mode (no number ever dials).
+# Base directory: repo root. Netlify runs `npm ci` first, then this command.
+[build]
+  command = "EXPO_PUBLIC_DEMO=1 npm run web:demo && cp dist-web-demo/steady.html dist-web-demo/index.html"
+  publish = "dist-web-demo"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Every address opens the app; the page itself starts at the first screen.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Same spirit as self-care-tools: the page can't send data anywhere.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; frame-ancestors 'none'"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

@@ -131,3 +131,12 @@ src/content/         content.json and its types
 src/components/      Screen, BigButton, NeedHelpButton, BreathingCircle
 src/lib/             storage, phone links, breathing timing, and the tests
 ```
+
+## Deploying the full app to Netlify
+
+`netlify.toml` builds the whole app as one page in demo mode (`npm run web:demo`) and publishes `dist-web-demo/`.
+
+- **From Git:** in Netlify, link this repo, pick the `netlify-full-app` branch and leave the base directory empty. Netlify reads `netlify.toml`.
+- **By hand:** `EXPO_PUBLIC_DEMO=1 npm run web:demo && cp dist-web-demo/steady.html dist-web-demo/index.html`, then `netlify deploy --prod --dir dist-web-demo --no-build`. Netlify reads the headers and redirect from `netlify.toml`.
+
+The on-phone model doesn't run in a browser, so typed text uses keywords only. Deploying to the `steady-self-care` site **replaces** the self-care tools demo there; use a new site to keep both.
